@@ -1,3 +1,25 @@
+# My Courses — thirayume.github.io/ai2026
+
+หน้ารายการคอร์สของ Thirayu Meererksom (เดิมคือ AI Workshop Hub) — เชื่อมกับ Portfolio ที่ https://thirayume.github.io/
+
+## โครงสร้าง (ธ.ค. 2026)
+
+```text
+index.html                      หน้ารายการคอร์ส (อ่าน courses/index.json + course.md ของแต่ละคอร์ส)
+courses/index.json              ลำดับ slug ของคอร์สที่แสดง
+courses/<slug>/course.md        ข้อมูลคอร์ส (front-matter: title, title_en, summary, level, audience,
+                                duration, access = free|paid, status = open|soon, cover, url, order)
+courses/smart-teacher-day0/     คอร์สแรก = แอป AI Workshop Hub เดิมทั้งชุด (Day 0, Bug Spotter, AR Lab)
+examples/*.html                 หน้า redirect ไปตำแหน่งใหม่ (กันลิงก์/QR เดิมเสีย)
+service-worker.js               ล้าง service worker เดิมของ root แล้วถอนตัวเอง
+```
+
+- ลิงก์เดิม `/ai2026/#game`, `?room=PIN-xxxx`, `?doc=...` จะถูกส่งต่อไป `courses/smart-teacher-day0/` อัตโนมัติ
+- **ห้ามใส่เนื้อหาคอร์สเสียเงินใน repo นี้** (GitHub Pages เป็นสาธารณะ) — คอร์ส `access: paid` มีแค่การ์ดและปุ่มสมัครทาง LINE OA
+- เพิ่มคอร์สใหม่: สร้าง `courses/<slug>/course.md` แล้วเพิ่ม slug ใน `courses/index.json`
+
+---
+
 # AI Workshop Hub — Day 0 Edition
 
 Static web app สำหรับ GitHub Pages พัฒนาต่อจากโครงเดิม **AI Workshop Hub + AI Bug Spotter** และเพิ่ม Day 0 สำหรับ Workshop ครู + นักเรียนแกนนำ 4 ชั่วโมง

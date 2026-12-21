@@ -1,366 +1,180 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="default" name="apple-mobile-web-app-status-bar-style"/>
-<meta content="#153a63" name="theme-color"/>
-<meta content="AI Workshop Hub สำหรับครูและนักเรียนแกนนำ พร้อม Day 0, Prompt Library, AI Bug Spotter และ AR Lab" name="description"/>
-<title>AI Workshop Hub — Day 0 Creator &amp; AR Lab</title>
-<link href="manifest.webmanifest" rel="manifest"/>
-<link href="style.css" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-<script defer="" src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" rel="stylesheet">
-<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script defer="" src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
-<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script defer="" src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
-<script defer="" src="app.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Courses — คอร์สเรียน AI และทักษะดิจิทัล | Thirayu Meererksom</title>
+<meta name="description" content="คอร์สเรียน AI และทักษะดิจิทัลโดย ถิรายุ มีฤกษ์สม สำหรับครู ผู้ประกอบการ และบุคลากรสาธารณสุข มีทั้งคอร์สฟรีและคอร์สเสียเงิน">
+<meta name="theme-color" content="#0b1626">
+<link rel="canonical" href="https://thirayume.github.io/ai2026/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="My Courses — คอร์สเรียน AI และทักษะดิจิทัล">
+<meta property="og:description" content="คอร์สเรียน AI และทักษะดิจิทัล สำหรับครู ผู้ประกอบการ และบุคลากรสาธารณสุข">
+<meta property="og:url" content="https://thirayume.github.io/ai2026/">
+<meta property="og:image" content="https://thirayume.github.io/ai2026/assets/og-courses.png">
+<meta property="og:locale" content="th_TH">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+// Old links (/ai2026/#game, ?room=PIN-1234, ?doc=...) belonged to the Day 0 app, which now lives in courses/smart-teacher-day0/.
+(function () {
+  function fwd() {
+    var h = location.hash.replace('#', ''), q = location.search;
+    if (/^(home|gems|prompts|game|lab)$/.test(h) || /[?&](room|doc)=/.test(q)) {
+      location.replace('courses/smart-teacher-day0/' + q + location.hash);
+    }
+  }
+  fwd(); window.addEventListener('hashchange', fwd);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens shared with the portfolio — see cv_build/portfolio/DESIGN.md */
+:root{--bg:#0b1626;--bg2:#0f2038;--card:#13243f;--ink:#eaf1fb;--soft:#9fb3cf;--mut:#6f86a6;--accent:#3b8fe0;--accent2:#5fd0c8;
+  --line:rgba(255,255,255,.09);--r:18px;--maxw:1120px;--sans:'Noto Sans Thai','Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--soft);font-size:14.5px;font-weight:500}
+.back:hover{color:var(--ink)}
+.brand{font-weight:800;font-size:17px}.brand span{color:var(--accent2)}
+.line-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600}
+.line-btn:hover{border-color:var(--accent2)}
+.hero{padding:64px 0 28px}
+.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.lead{color:var(--soft);max-width:680px;margin-top:14px;font-size:17px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 22px}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--soft);padding:8px 16px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.filters button.active,.filters button:hover{background:var(--accent);border-color:transparent;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:72px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.course:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.cover{aspect-ratio:16/9;background:linear-gradient(135deg,#12324f,#0f2038);display:grid;place-items:center;color:var(--accent2);font-weight:800;font-size:15px;letter-spacing:.08em}
+.cover img{width:100%;height:100%;object-fit:cover}
+.cbody{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.b{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.b.free{color:#0b1626;background:var(--accent2);border-color:transparent}
+.b.paid{color:#fff;background:var(--accent);border-color:transparent}
+.b.soon{color:var(--accent2);border-color:color-mix(in srgb,var(--accent2) 50%,var(--line))}
+.course h2{font-size:19px;line-height:1.35;font-weight:700}
+.course .en{color:var(--mut);font-size:13px;margin-top:2px}
+.course p{color:var(--soft);font-size:14.5px;margin-top:10px}
+.meta{color:var(--mut);font-size:13px;margin-top:12px}
+.cta{margin-top:auto;padding-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--bg2)}
+.btn.primary{background:var(--accent);border-color:transparent;color:#fff}
+.btn:hover{filter:brightness(1.08)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13.5px}
+.empty{color:var(--soft);padding:30px 0}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.hero{padding-top:40px}.line-btn .t{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-<body><a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
-<div aria-live="polite" class="toast" id="toast" role="status">สำเร็จ</div>
-<div aria-labelledby="modal-title" aria-modal="true" class="modal-backdrop hidden" id="feedback-modal" role="dialog">
-<div class="modal-card">
-<div class="modal-icon" id="modal-icon"></div>
-<h3 id="modal-title">ผลการตรวจสอบ</h3>
-<p class="modal-text" id="modal-explanation"></p>
-<div class="modal-points" id="modal-points"></div>
-<button class="btn btn-primary" id="btn-modal-next">ข้อถัดไป <i class="fa-solid fa-arrow-right"></i></button>
-</div>
-</div>
-<header class="navbar">
-<button aria-label="กลับหน้า Day 0" class="brand-button" data-target="home-view">
-<i class="fa-solid fa-brain"></i>
-<span class="brand-name">AI Workshop Hub <span class="badge-tag">Full Production v4.11</span></span>
-</button>
-<nav aria-label="เมนูหลัก" class="top-nav">
-<button aria-label="Day 0" class="nav-btn active" data-target="home-view"><i class="fa-solid fa-rocket"></i><span class="nav-label">Day 0</span></button>
-<button aria-label="Special Gemini Gems" class="nav-btn gems-nav-btn" data-target="gems-view"><i class="fa-solid fa-gem"></i><span class="nav-label nav-label-desktop">Special Gemini Gems</span><span class="nav-label nav-label-mobile">Gems</span></button>
-<button aria-label="คลังเนื้อหา" class="nav-btn" data-target="prompts-view"><i class="fa-solid fa-book-bookmark"></i><span class="nav-label">คลังเนื้อหา</span></button>
-<button aria-label="AI Bug Spotter" class="nav-btn" data-target="game-view"><i class="fa-solid fa-gamepad"></i><span class="nav-label">AI Bug Spotter</span></button>
-<button aria-label="AR / Game Lab" class="nav-btn" data-target="lab-view"><i class="fa-solid fa-vr-cardboard"></i><span class="nav-label">AR / Game Lab</span></button>
-</nav>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="back" href="/">&larr; Portfolio</a>
+    <div class="brand">My <span>Courses</span></div>
+    <a class="line-btn" href="https://lin.ee/O83WAG3" target="_blank" rel="noopener" aria-label="สอบถามทาง LINE">💬 <span class="t">สอบถามทาง LINE</span></a>
+  </div>
 </header>
-<main class="container" id="main-content">
-<section class="view active" id="home-view">
-<div class="hero-panel">
-<div class="hero-copy">
-<span class="eyebrow"><i class="fa-solid fa-school"></i> Train-the-Trainer · ครู + นักเรียนแกนนำ</span>
-<h1>DAY 0 — AI Creator &amp; AR Game Workshop</h1>
-<p>AI Workshop Hub ฉบับ Full Production: Day 0 Workshop, Prompt Library พร้อม Assets/ตัวอย่าง, AI Bug Spotter, AR Lab, Marketing Strategy และ Music/MV Production ด้วย Suno + Google Flow</p>
-<div class="hero-actions">
-<button class="btn btn-primary btn-lg quick-nav" data-open-doc="content/day0.md" data-target="prompts-view"><i class="fa-solid fa-book-open"></i> เปิดคู่มือ Day 0</button>
-<button class="btn btn-accent btn-lg quick-nav" data-target="lab-view"><i class="fa-solid fa-camera"></i> ทดลอง AR Lab</button>
-<button class="btn btn-secondary btn-lg quick-nav" data-open-doc="content/prompt-marketing-brand-pack.md" data-target="prompts-view"><i class="fa-solid fa-chart-line"></i> เปิด Marketing Pack</button>
-<button class="btn btn-secondary btn-lg quick-nav" data-open-doc="content/prompt-music-mv-pack.md" data-target="prompts-view"><i class="fa-solid fa-music"></i> Music + MV</button>
-<button class="btn btn-secondary btn-lg quick-nav" data-open-doc="content/prompt-web-landing-pack.md" data-target="prompts-view"><i class="fa-solid fa-window-maximize"></i> Landing Page</button>
-</div>
-<div class="hero-meta"><span>⏱ 4 ชั่วโมง</span><span>🧩 6 Missions</span><span>🎮 Web + AR</span><span>📱 Responsive</span><span>🌐 GitHub Pages</span></div>
-</div>
-<div class="hero-media">
-<video autoplay="" loop="" muted="" playsinline="" poster="assets/day0/01-workshop-map.png" preload="metadata" src="assets/day0/workshop-intro.mp4"></video>
-</div>
-</div>
-<div class="section-heading">
-<div><span class="eyebrow">WORKSHOP MAP</span><h2>เส้นทาง 4 ชั่วโมง</h2></div>
-<div class="progress-summary"><strong id="mission-progress-text">0/6 Missions</strong><div class="mini-progress"><span id="mission-progress-bar"></span></div></div>
-</div>
-<div class="timeline-grid" id="mission-grid">
-<article class="mission-card mission-open" data-mission="1" data-open-doc="content/prompt-safety-pack.md" data-find="AI Safety Check" role="button" tabindex="0" aria-label="เปิดเนื้อหา Mission 1: AI Safety">
-<span class="mission-time">00:00–00:20</span><div class="mission-num">01</div>
-<h3>AI Safety</h3><p>AI คืออะไร, Hallucination, Privacy, ตรวจสอบก่อนเชื่อ</p>
-<div class="mission-footer"><span class="mission-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> เปิด Prompt / กิจกรรม</span>
-<label><input class="mission-check" data-mission="1" type="checkbox"/> ทำ Mission นี้แล้ว</label></div>
-</article>
-<article class="mission-card mission-open" data-mission="2" data-open-doc="content/prompt-cards.md" data-find="Explain" role="button" tabindex="0" aria-label="เปิดเนื้อหา Mission 2: Prompt Power">
-<span class="mission-time">00:20–01:00</span><div class="mission-num">02</div>
-<h3>Prompt Power</h3><p>R-C-T-F-C และการปรับ Prompt ให้เหมาะกับประถม/มัธยม</p>
-<div class="mission-footer"><span class="mission-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> เปิด Prompt / กิจกรรม</span>
-<label><input class="mission-check" data-mission="2" type="checkbox"/> ทำ Mission นี้แล้ว</label></div>
-</article>
-<article class="mission-card mission-open" data-mission="3" data-open-doc="content/prompt-visual-story-pack.md" data-find="Storyboard 6 Scenes" role="button" tabindex="0" aria-label="เปิดเนื้อหา Mission 3: Visual Story">
-<span class="mission-time">01:00–01:40</span><div class="mission-num">03</div>
-<h3>Visual Story</h3><p>Character Continuity → Storyboard → Image/Motion Prompt</p>
-<div class="mission-footer"><span class="mission-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> เปิด Prompt / กิจกรรม</span>
-<label><input class="mission-check" data-mission="3" type="checkbox"/> ทำ Mission นี้แล้ว</label></div>
-</article>
-<article class="mission-card mission-open" data-mission="4" data-open-doc="content/prompt-game-pack.md" data-find="Web Quiz Adventure" role="button" tabindex="0" aria-label="เปิดเนื้อหา Mission 4: Web Game">
-<span class="mission-time">01:50–02:35</span><div class="mission-num">04</div>
-<h3>Web Game</h3><p>Learning Goal → Game Loop → Score → Feedback → Test</p>
-<div class="mission-footer"><span class="mission-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> เปิด Prompt / กิจกรรม</span>
-<label><input class="mission-check" data-mission="4" type="checkbox"/> ทำ Mission นี้แล้ว</label></div>
-</article>
-<article class="mission-card mission-open" data-mission="5" data-open-doc="content/prompt-ar-pack.md" data-find="Camera AR Learning Hunt" role="button" tabindex="0" aria-label="เปิดเนื้อหา Mission 5: AR Challenge">
-<span class="mission-time">02:35–03:25</span><div class="mission-num">05</div>
-<h3>AR Challenge</h3><p>Camera + Overlay + Interaction; Advanced: Gesture/Three.js</p>
-<div class="mission-footer"><span class="mission-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> เปิด Prompt / กิจกรรม</span>
-<label><input class="mission-check" data-mission="5" type="checkbox"/> ทำ Mission นี้แล้ว</label></div>
-</article>
-<article class="mission-card mission-open" data-mission="6" data-open-doc="content/prompt-review-pack.md" data-find="UX Test" role="button" tabindex="0" aria-label="เปิดเนื้อหา Mission 6: Test & Teach Back">
-<span class="mission-time">03:25–04:00</span><div class="mission-num">06</div>
-<h3>Test & Teach Back</h3><p>Review, Debug, Showcase และสอนต่อด้วยสูตร 5 นาที</p>
-<div class="mission-footer"><span class="mission-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> เปิด Prompt / กิจกรรม</span>
-<label><input class="mission-check" data-mission="6" type="checkbox"/> ทำ Mission นี้แล้ว</label></div>
-</article>
-</div><div class="dashboard-grid">
-<article class="card asset-card">
-<div class="card-title-row"><h3><i class="fa-solid fa-diagram-project"></i> Prompt Formula</h3><button class="btn btn-secondary btn-small quick-nav" data-open-doc="content/prompt-cards.md" data-target="prompts-view">Prompt Cards</button></div>
-<div class="formula-native" aria-label="Prompt Formula R-C-T-F-C">
-  <div class="formula-title">Prompt Formula: R-C-T-F-C</div>
-  <div class="formula-grid">
-    <div class="formula-step"><b>R</b><strong>ROLE</strong><span>บทบาท</span><small>ให้ AI รับบทอะไร</small></div>
-    <div class="formula-step"><b>C</b><strong>CONTEXT</strong><span>บริบท</span><small>สอนใคร เรื่องอะไร</small></div>
-    <div class="formula-step"><b>T</b><strong>TASK</strong><span>งาน</span><small>ต้องการให้ทำอะไร</small></div>
-    <div class="formula-step"><b>F</b><strong>FORMAT</strong><span>รูปแบบ</span><small>อยากได้ผลลัพธ์แบบไหน</small></div>
-    <div class="formula-step"><b>C</b><strong>CHECK</strong><span>ตรวจสอบ</span><small>ข้อจำกัด + ตรวจคุณภาพ</small></div>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">My Courses</div>
+    <h1>คอร์สเรียน AI และทักษะดิจิทัล</h1>
+    <p class="lead">คอร์สสำหรับครู ผู้ประกอบการ และบุคลากรสาธารณสุข จากประสบการณ์สอนและพัฒนาระบบจริง มีทั้งคอร์สฟรีและคอร์สเสียเงิน สมัครหรือสอบถามได้ทาง LINE</p>
+  </section>
+
+  <div class="filters" id="filters" role="group" aria-label="กรองคอร์ส"></div>
+  <div class="grid" id="grid" aria-live="polite">
+    <noscript><p class="empty">เปิด JavaScript เพื่อดูรายการคอร์ส หรือเข้าคอร์สแรกได้ที่ <a href="courses/smart-teacher-day0/">SMART TEACHER SMART KIDS WITH AI — Day 0</a></p></noscript>
   </div>
-  <p class="formula-caption"><strong>สูตรจำง่าย:</strong> บอกบทบาท → ให้บริบท → สั่งงาน → ระบุรูปแบบ → กำหนดข้อจำกัดและวิธีตรวจ</p>
-</div>
-</article>
-<article class="card asset-card">
-<div class="card-title-row"><h3><i class="fa-solid fa-shield-halved"></i> AI Safety Check</h3><button class="btn btn-secondary btn-small quick-nav" data-target="game-view">เล่น Bug Spotter</button></div>
-<div class="safety-native" aria-label="AI Safety Check">
-  <h4>AI Safety Check — 5 ข้อก่อนกดส่ง / เผยแพร่</h4>
-  <ol>
-    <li>ไม่มีข้อมูลส่วนบุคคลที่ไม่จำเป็น</li>
-    <li>ตรวจข้อเท็จจริงสำคัญกับแหล่งที่เหมาะสม</li>
-    <li>แยกให้ออกว่าอะไรเป็นภาพ/เสียงที่ AI สร้าง</li>
-    <li>เคารพลิขสิทธิ์และให้เครดิตแหล่งข้อมูล</li>
-    <li>ผู้เรียนต้องอธิบายสิ่งที่สร้างและสิ่งที่แก้เองได้</li>
-  </ol>
-</div>
-</article>
-
-<article class="card asset-card marketing-home-card">
-<div class="card-title-row">
-  <h3><i class="fa-solid fa-chart-line"></i> Marketing & Brand Strategy</h3>
-  <button class="btn btn-secondary btn-small quick-nav" data-open-doc="content/prompt-marketing-brand-pack.md" data-target="prompts-view">เปิด Pack</button>
-</div>
-<div class="marketing-flow">
-  <span>Research</span><i class="fa-solid fa-arrow-right"></i>
-  <span>Strategy</span><i class="fa-solid fa-arrow-right"></i>
-  <span>Persona</span><i class="fa-solid fa-arrow-right"></i>
-  <span>USP</span><i class="fa-solid fa-arrow-right"></i>
-  <span>Content</span><i class="fa-solid fa-arrow-right"></i>
-  <span>KV / Jingle</span>
-</div>
-<p>Prompt พร้อมใช้สำหรับ Research Demand, Competitor, Business Brain, Brand Value, Positioning, Persona, Pain Point, USP, Social Content, KV และ Suno Jingle พร้อม Mock Assets สำหรับ Workshop</p>
-</article>
-
-</div>
-</section>
-
-<section class="view" id="gems-view">
-  <div class="gems-hero">
-    <div class="gems-hero-copy">
-      <span class="eyebrow"><i class="fa-solid fa-gem"></i> EXTERNAL GEMINI RESOURCES</span>
-      <h2>Special Gemini Gems</h2>
-      <p id="gems-description">รวม Gemini Gems พิเศษสำหรับ Workshop และงานสร้างสรรค์ คลิกเพื่อเปิดในแท็บใหม่</p>
-      <div class="gems-meta">
-        <span class="soft-badge"><i class="fa-solid fa-link"></i> External Links</span>
-        <span class="soft-badge" id="gems-count"><i class="fa-solid fa-gem"></i> กำลังโหลด...</span>
-        <span class="soft-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> เปิด New Tab</span>
-      </div>
-    </div>
-    <div class="gems-hero-icon" aria-hidden="true">
-      <i class="fa-solid fa-gem"></i>
-    </div>
-  </div>
-
-  <div class="gems-toolbar card">
-    <label class="gems-search-wrap" for="gem-search">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <input id="gem-search" type="search" placeholder="ค้นหา Gemini Gem..." autocomplete="off"/>
-    </label>
-    <button class="btn btn-secondary" id="reload-gems" type="button">
-      <i class="fa-solid fa-rotate"></i> รีเฟรชรายการ
-    </button>
-  </div>
-
-  <div class="gems-grid" id="gems-grid" aria-live="polite">
-    <article class="gem-link-card gem-loading-card">
-      <div class="gem-card-icon"><i class="fa-solid fa-spinner fa-spin"></i></div>
-      <div><h3>กำลังโหลด Gemini Gems...</h3><p>อ่านข้อมูลจากไฟล์ภายนอกของระบบ</p></div>
-    </article>
-  </div>
-
-  <div class="card gems-empty hidden" id="gems-empty">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <h3>ไม่พบรายการ</h3>
-    <p>ลองเปลี่ยนคำค้น หรือเพิ่มรายการในไฟล์ข้อมูล</p>
-  </div>
-
-  <div class="gems-source-note">
-    <i class="fa-solid fa-database"></i>
-    <span>รายการอ่านแบบ Dynamic จาก <code>data/special-gemini-gems.json</code> — เพิ่มลิงก์ใหม่ในอนาคตได้โดยไม่ต้องแก้ HTML</span>
-  </div>
-</section>
-
-<section class="view" id="prompts-view">
-<div class="sidebar-layout">
-<aside class="sidebar">
-<div class="sidebar-title"><h3>คลังเนื้อหา</h3><span class="soft-badge">Dynamic Markdown</span></div>
-<ul class="doc-list" id="dynamic-doc-list"><li class="loading-list">กำลังโหลด...</li></ul>
-<div class="quick-filter"><h4>ค้นหาในเอกสาร</h4><input id="prompt-search" placeholder="เช่น AR, Prompt, Safety..." type="search"/></div>
-<div class="category-filters" id="category-filters"><h4>กรองหัวข้อ</h4><button class="chip-filter active" data-filter="all">ทั้งหมด</button><button class="chip-filter" data-filter="Card">Cards</button><button class="chip-filter" data-filter="Game">Game</button><button class="chip-filter" data-filter="AR">AR</button><button class="chip-filter" data-filter="Storyboard">Story</button><button class="chip-filter" data-filter="Safety">Safety</button><button class="chip-filter" data-filter="Marketing">Marketing</button></div>
-</aside>
-<article class="content-area">
-<div class="content-header">
-<div><span class="soft-badge">Markdown</span><div class="document-breadcrumb" id="doc-breadcrumb-title">กำลังโหลด...</div></div>
-<div class="action-buttons"><button class="btn btn-secondary" id="reload-btn"><i class="fa-solid fa-arrows-rotate"></i> รีเฟรช</button><button class="btn btn-secondary" id="copy-doc-link"><i class="fa-solid fa-link"></i> ลิงก์เอกสาร</button></div>
-</div>
-<div class="loading-box hidden" id="loading-indicator"><i class="fa-solid fa-circle-notch fa-spin"></i> กำลังโหลดข้อมูล...</div>
-<div class="markdown-body" id="markdown-output"></div>
-</article>
-</div>
-</section>
-<section class="view" id="game-view">
-<div class="game-lobby card" id="game-lobby">
-<div class="lobby-badge"><i class="fa-solid fa-magnifying-glass"></i> AI Photo Hunt &amp; Fact Checking</div>
-<h2>AI Bug Spotter</h2>
-<p class="subtitle">กิจกรรม Kahoot-style จากระบบเดิม เพิ่มตัวอย่าง Hallucination, Privacy, Prompt และ Phishing พร้อมใช้ใน Day 0</p>
-<div class="mode-selection">
-<button class="mode-card" id="btn-mode-single"><i class="fa-solid fa-user-astronaut"></i><h3>Single Player</h3><p>เหมาะกับ Demo และการทดลองรายบุคคล</p></button>
-<button class="mode-card" id="btn-mode-multi"><i class="fa-solid fa-tower-broadcast"></i><h3>Live Classroom</h3><p>Host เปิดห้องและให้ผู้เรียน Join ผ่าน PIN/QR</p></button>
-</div>
-<div class="setup-box hidden" id="single-setup"><label for="player-name-single">ชื่อหรือรหัสผู้เล่น</label><input id="player-name-single" placeholder="ชื่อผู้เล่น..." type="text"><button class="btn btn-primary" id="btn-start-single"><i class="fa-solid fa-play"></i> เริ่มเกม</button></input></div>
-<div class="setup-box hidden" id="multi-setup">
-<div class="grid-2">
-<div class="sub-card"><div class="role-badge"><i class="fa-solid fa-chalkboard-user"></i> Host / วิทยากร</div><button class="btn btn-accent full-width" id="btn-create-room"><i class="fa-solid fa-plus-circle"></i> เปิดห้อง</button><div class="hidden room-info" id="room-info"><p><strong>Room PIN</strong></p><div class="copy-box"><input id="created-room-id" readonly="" type="text"><button class="btn btn-small btn-secondary" id="btn-copy-link"><i class="fa-regular fa-copy"></i> Copy Link</button></input></div><div class="qr-container"><p class="qr-label">QR เข้าห้อง</p><div id="qrcode-box"></div></div><div class="lobby-player-list"><h5>ผู้เล่น (<span id="player-count">0</span>)</h5><ul id="connected-players-list"></ul></div><button class="btn btn-primary full-width" id="btn-host-start-game"><i class="fa-solid fa-flag-checkered"></i> เริ่มพร้อมกัน</button></div></div>
-<div class="sub-card"><div class="role-badge role-student"><i class="fa-solid fa-user-graduate"></i> Join / ผู้เข้าอบรม</div><label>ชื่อผู้เล่น</label><input id="player-name-multi" placeholder="ชื่อเล่น" type="text"><label>PIN ห้อง</label><input id="join-room-id" placeholder="PIN-XXXX" type="text"><button class="btn btn-primary full-width" id="btn-join-room"><i class="fa-solid fa-right-to-bracket"></i> เข้าสู่เกม</button><p class="status-msg" id="join-status"></p></input></input></div>
-</div>
-<p class="notice"><i class="fa-solid fa-circle-info"></i> Live Classroom ใช้ PeerJS สำหรับ signaling/peer connection จึงต้องมีอินเทอร์เน็ต แม้เว็บหลักจะเป็น Static GitHub Pages</p>
-</div>
-</div>
-<div class="card hidden" id="game-play">
-<div class="game-header"><div><span class="badge" id="hud-mode">Single Player</span> <span class="badge" id="hud-question-index">ข้อที่ 1/x</span></div><div class="hud-timer"><i class="fa-regular fa-clock"></i> <span id="time-left">20</span> วินาที</div><div class="hud-score">คะแนน: <span id="current-score">0</span></div></div>
-<div class="progress-bar-container"><div class="progress-bar-fill" id="timer-bar"></div></div>
-<div class="scenario-box text-center"><div class="scenario-meta text-left"><span class="category-pill" id="scenario-title">หมวดหมู่</span></div><h3 class="prompt-instruction" id="scenario-prompt">โจทย์คำถาม...</h3><img alt="ภาพโจทย์สำหรับ AI Bug Spotter" class="hidden scenario-image" id="scenario-image" src=""><div class="ai-generated-box text-left hidden" id="text-scenario-box"><div class="ai-tag"><i class="fa-solid fa-robot"></i> ข้อมูลที่ AI สร้าง/ประมวลผล</div><p id="ai-response-text">ข้อความ...</p></div></img></div>
-<div class="question-options"><div class="kahoot-grid" id="options-container"></div></div>
-</div>
-<div class="card hidden" id="game-results"><div class="result-header text-center"><div class="trophy-icon">🏆</div><h2>สรุปผลการแข่งขัน</h2><div class="my-final-score">คะแนนของคุณ: <span id="final-score-val">0</span></div></div><div class="leaderboard-section"><table class="scoreboard-table" id="top5-table"><thead><tr><th>อันดับ</th><th>ชื่อผู้เล่น</th><th>คะแนน</th></tr></thead><tbody></tbody></table></div><div class="result-actions"><button class="btn btn-primary" id="btn-play-again"><i class="fa-solid fa-arrow-rotate-left"></i> กลับ Lobby</button></div></div>
-</section>
-<section class="view" id="lab-view">
-<div class="section-heading"><div><span class="eyebrow">DAY 0 LAB</span><h2>ตัวอย่างพร้อมทดลอง</h2><p class="subtitle">ใช้ Demo สำเร็จก่อน แล้วให้ทีมแก้ Content/Rule/UI เพื่อสร้างเวอร์ชันของตนเอง</p></div></div>
-<div class="lab-grid">
-<article class="lab-card"><div class="lab-icon"><i class="fa-solid fa-list-check"></i></div><h3>Interactive Quiz</h3><p>ตัวอย่างเกม AI Safety แบบ HTML ไฟล์เดียว เหมาะกับ Mission 4</p><div class="lab-actions"><button class="btn btn-primary open-demo" data-demo="examples/interactive-quiz.html" data-title="Interactive Quiz">เปิดในหน้านี้</button><a class="btn btn-secondary" href="examples/interactive-quiz.html" rel="noopener" target="_blank">เปิด Tab ใหม่</a></div></article>
-<article class="lab-card"><div class="lab-icon"><i class="fa-solid fa-camera-retro"></i></div><h3>AR Word Hunt</h3><p>Camera background + HTML overlay + Tap/Score เป็น Core AR ที่ทำได้ใน 4 ชั่วโมง</p><div class="lab-actions"><button class="btn btn-accent open-demo" data-demo="examples/ar-word-hunt.html" data-title="AR Word Hunt">เปิดในหน้านี้</button><a class="btn btn-secondary" href="examples/ar-word-hunt.html" rel="noopener" target="_blank">เปิด Tab ใหม่</a></div></article>
-<article class="lab-card"><div class="lab-icon"><i class="fa-solid fa-code"></i></div><h3>Advanced Challenge</h3><p>ต่อยอดด้วย MediaPipe Hands + Three.js + Gesture Control ตาม Prompt ใน Day 0</p><div class="lab-actions"><button class="btn btn-secondary quick-nav" data-find="Advanced Challenge" data-open-doc="content/day0.md" data-target="prompts-view">เปิด Prompt</button></div></article>
-
-
-
-<article class="lab-card flow-bonus-card">
-  <div class="lab-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-  <h3>Google Flow Bonus Challenge</h3>
-  <p>ONE Prompt · ONE Rule · ONE 10-second Video · Infinite Thai Possibilities</p>
-  <div class="lab-actions">
-    <button class="btn btn-primary quick-nav" data-open-doc="content/prompt-google-flow-bonus.md" data-target="prompts-view">
-      <i class="fa-solid fa-book-open"></i> เปิด Bonus Prompt
-    </button>
-    <a class="btn btn-accent" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">
-      <i class="fa-solid fa-film"></i> เปิด Google Flow
-    </a>
-  </div>
-</article>
-
-<article class="lab-card landing-card">
-  <div class="lab-icon"><i class="fa-solid fa-window-maximize"></i></div>
-  <h3>Claude Landing Page Artifact</h3>
-  <p>Brand Brief → Master Prompt → Artifact Preview → Responsive QA → GitHub Pages</p>
-  <div class="lab-actions">
-    <button class="btn btn-primary quick-nav" data-open-doc="content/prompt-web-landing-pack.md" data-target="prompts-view"><i class="fa-solid fa-book-open"></i> เปิด Prompt Pack</button>
-    <button class="btn btn-secondary open-demo" data-demo="examples/aroma-landing-page.html" data-title="Aroma Landing Page — Mock Prototype"><i class="fa-solid fa-eye"></i> Preview ตัวอย่าง</button>
-    <a class="btn btn-accent" href="https://claude.ai/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> เปิด Claude</a>
-  </div>
-</article>
-
-<article class="lab-card music-mv-card">
-  <div class="lab-icon"><i class="fa-solid fa-music"></i></div>
-  <h3>Suno → Google Flow MV</h3>
-  <p>วิเคราะห์ Reference DNA → สร้างเพลงต้นฉบับใน Suno → Export Audio → ทำ Music Video ใน Google Flow Music</p>
-  <div class="lab-actions">
-    <button class="btn btn-primary quick-nav" data-open-doc="content/prompt-music-mv-pack.md" data-target="prompts-view"><i class="fa-solid fa-book-open"></i> เปิด Workflow</button>
-    <a class="btn btn-secondary" href="https://suno.com/create" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Suno Create</a>
-    <a class="btn btn-accent" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener"><i class="fa-solid fa-film"></i> Google Flow</a>
-  </div>
-</article>
-
-<article class="lab-card gemini-card"><div class="lab-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3>สร้าง/แก้ AR ด้วย Gemini</h3><p>Copy Prompt → เปิด Google AI Studio Build → ให้ Gemini สร้างหรือ Import GitHub → ทดสอบ Live Preview แล้วค่อย Push กลับ GitHub</p><div class="lab-actions"><button class="btn btn-primary" id="copy-gemini-ar-prompt"><i class="fa-regular fa-copy"></i> Copy AR Prompt</button><a class="btn btn-accent" href="https://aistudio.google.com/apps" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> เปิด AI Studio Build</a></div></article>
-</div>
-
-
-<div class="music-workflow card">
-  <div class="card-title-row">
-    <div>
-      <span class="eyebrow">MUSIC + MV PRODUCTION</span>
-      <h3>Reference DNA → Suno → Final Audio → Google Flow Music → MV</h3>
-    </div>
-    <span class="soft-badge">v4.6</span>
-  </div>
-  <div class="music-steps">
-    <div><strong>1</strong><span>วิเคราะห์ Reference เฉพาะ Style DNA</span></div>
-    <div><strong>2</strong><span>ใช้ Lyrics ต้นฉบับ + Suno Custom</span></div>
-    <div><strong>3</strong><span>เลือก/แก้ Version แล้ว Export Audio</span></div>
-    <div><strong>4</strong><span>Flow Music → Add Audio → Generate MV</span></div>
-    <div><strong>5</strong><span>ตรวจ Continuity / Originality / QA</span></div>
-  </div>
-  <p class="gemini-note"><i class="fa-solid fa-circle-info"></i>
-    Reference YouTube ใช้เพื่อศึกษา Mood/Production ระดับสูงเท่านั้น ไม่ใช้ดาวน์โหลดเพื่อทำสำเนาเพลงเดิม
-    และไม่คัดลอก Melody, Lyrics, Hook, Voice identity หรือ MV แบบ shot-for-shot
-  </p>
-</div>
-
-<div class="gemini-workflow card">
-<div class="card-title-row"><div><span class="eyebrow">GEMINI BUILD WORKFLOW</span><h3>Prompt → Generate → Live Preview → Test → GitHub</h3></div><span class="soft-badge">Recommended</span></div>
-<div class="gemini-steps">
-<div><strong>1</strong><span>กด Copy AR Prompt</span></div>
-<div><strong>2</strong><span>เปิด Google AI Studio → Build</span></div>
-<div><strong>3</strong><span>Paste Prompt หรือ Import GitHub</span></div>
-<div><strong>4</strong><span>ทดสอบ Live Preview / เปิด Tab ใหม่เพื่อ Camera</span></div>
-<div><strong>5</strong><span>Export / Push กลับ GitHub</span></div>
-</div>
-<details class="prompt-details"><summary>ดู Prompt ที่เตรียมไว้</summary><textarea id="gemini-ar-prompt" readonly>แก้ไข/สร้างเกม AR สำหรับ Workshop การศึกษา โดยให้พร้อมทดสอบใน Browser
-
-เป้าหมาย:
-สร้างเกม "AR Word Hunt" สำหรับนักเรียนประถม/มัธยม โดยใช้กล้องจริงเป็นฉากหลัง และมีคำศัพท์ลอยบนหน้าจอ
-
-ข้อกำหนด:
-- Web app responsive ใช้ได้ Desktop / Tablet / Mobile
-- เปิดกล้องด้วย navigator.mediaDevices.getUserMedia หลังผู้ใช้กดปุ่มเท่านั้น
-- ไม่บันทึกและไม่อัปโหลดภาพจากกล้อง
-- คำเป้าหมาย: คำกริยา เช่น วิ่ง อ่าน เขียน เดิน นอน กระโดด ร้อง ว่ายน้ำ เต้น ยิ้ม
-- คำหลอก: ครู บ้าน โรงเรียน แมว หนังสือ โต๊ะ ดินสอ ต้นไม้ รถ ปลา
-- แต่ละรอบแสดง 3 คำ: คำกริยา 1 + คำหลอก 2
-- แตะคำกริยา: +10 และไปข้อต่อไปอัตโนมัติ
-- แตะคำหลอก: -5 แต่คะแนนไม่ต่ำกว่า 0 และไปข้อต่อไป
-- ทั้งหมด 10 รอบ
-- รองรับ mouse, touch, stylus ด้วย Pointer Events
-- ป้องกันการกดซ้ำระหว่างเปลี่ยนข้อ
-- มี feedback สีเขียว/แดงก่อนเปลี่ยนข้อ
-- ถ้ากล้องถูกปฏิเสธ ให้เกมเล่นต่อด้วย background สำรอง
-- UI ภาษาไทย ตัวอักษรใหญ่ อ่านง่าย
-- Accessibility: keyboard, aria-label, focus state
-- หลีกเลี่ยงการใช้ global variables จาก element id; ใช้ document.getElementById ชัดเจน
-- ถ้าฉัน Import GitHub repository นี้เข้ามา ให้รักษาโครงสร้าง Static GitHub Pages เดิม
-- ถ้าเป็นไปได้ใช้ HTML/CSS/JavaScript แบบ static ไม่มี backend และไม่มี build step
-
-หลังแก้ไข:
-1. ตรวจว่าแตะ "นอน" แล้วได้ +10 จริง
-2. ตรวจว่า score update ทันที
-3. ตรวจว่าเปลี่ยนรอบภายในประมาณ 0.8 วินาที
-4. ทดสอบ Desktop และ Mobile viewport
-5. สรุปไฟล์ที่แก้และเหตุผล</textarea></details>
-<p class="gemini-note"><i class="fa-solid fa-circle-info"></i> ระบบ Workshop นี้เป็น Static GitHub Pages จึงไม่ฝัง Gemini API key ไว้ในหน้าเว็บ แต่ใช้ AI Studio Build เป็นพื้นที่สร้างและทดสอบโค้ด แล้วนำผลลัพธ์กลับมาที่ Repository จะปลอดภัยและสอนต่อได้ง่ายกว่า</p>
-</div>
-
-<div class="demo-stage hidden" id="demo-stage"><div class="demo-toolbar"><div><strong id="demo-title">Demo</strong><span> · Live Preview (อนุญาต Camera)</span></div><button class="btn btn-secondary" id="close-demo"><i class="fa-solid fa-xmark"></i> ปิด</button></div><iframe allow="camera; microphone" id="demo-frame" loading="lazy" title="Workshop demo"></iframe></div>
-<div class="card tips-card"><h3><i class="fa-solid fa-lightbulb"></i> วิธีใช้ในห้องอบรม</h3><div class="tip-steps"><div><strong>1. Run</strong><span>เล่น Demo ก่อน</span></div><div><strong>2. Remix</strong><span>เปลี่ยนคำถาม/คำศัพท์</span></div><div><strong>3. Test</strong><span>Desktop + Mobile</span></div><div><strong>4. Explain</strong><span>อธิบาย Logic ให้เพื่อน</span></div></div></div>
-</section>
 </main>
-<footer class="footer"><span>AI Workshop Hub · Static Web for GitHub Pages</span><span id="offline-status"><i class="fa-solid fa-wifi"></i> Online</span></footer>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Thirayu Meererksom — ถิรายุ มีฤกษ์สม · <a href="/" style="color:var(--accent2)">Portfolio</a></div>
+</footer>
+
+<script>
+const LINE_URL = "https://lin.ee/O83WAG3";
+const FILTERS = [["all","ทั้งหมด"],["free","ฟรี"],["paid","เสียเงิน"],["soon","เร็วๆ นี้"]];
+let courses = [], current = "all";
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+
+function parseCourse(md, slug) {
+  const m = md.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
+  const meta = { slug, body: m ? m[2].trim() : md.trim() };
+  if (m) m[1].split(/\n/).forEach(line => {
+    const kv = line.match(/^([A-Za-z_]+):\s*(.*)$/);
+    if (kv) meta[kv[1]] = kv[2].trim().replace(/^"(.*)"$/, "$1").replace(/\\"/g, '"');
+  });
+  meta.order = Number(meta.order || 99);
+  return meta;
+}
+
+function card(c) {
+  const soon = c.status === "soon";
+  const badges = [];
+  if (c.access === "free") badges.push('<span class="b free">ฟรี</span>');
+  if (c.access === "paid") badges.push('<span class="b paid">เสียเงิน</span>');
+  if (soon) badges.push('<span class="b soon">เร็วๆ นี้</span>');
+  if (c.level) badges.push(`<span class="b">${esc(c.level)}</span>`);
+  const meta = [c.audience, c.duration].filter(Boolean).map(esc).join(" · ");
+  let cta;
+  if (!soon && c.access !== "paid" && c.url) cta = `<a class="btn primary" href="${esc(c.url)}">เข้าเรียน &rarr;</a>`;
+  else if (!soon && c.access === "paid") cta = `<a class="btn primary" href="${LINE_URL}" target="_blank" rel="noopener">สมัครเรียนทาง LINE &rarr;</a>`;
+  else cta = `<a class="btn" href="${LINE_URL}" target="_blank" rel="noopener">แจ้งความสนใจทาง LINE</a>`;
+  const cover = c.cover ? `<img src="${esc(c.cover)}" alt="" loading="lazy">` : esc(c.title_en || "COURSE").toUpperCase();
+  const link = (!soon && c.access !== "paid" && c.url) ? esc(c.url) : null;
+  return `<article class="course">
+    ${link ? `<a class="cover" href="${link}" tabindex="-1" aria-hidden="true">${cover}</a>` : `<div class="cover">${cover}</div>`}
+    <div class="cbody">
+      <div class="badges">${badges.join("")}</div>
+      <h2>${link ? `<a href="${link}">${esc(c.title)}</a>` : esc(c.title)}</h2>
+      ${c.title_en ? `<div class="en">${esc(c.title_en)}</div>` : ""}
+      <p>${esc(c.summary)}</p>
+      ${meta ? `<div class="meta">${meta}</div>` : ""}
+      <div class="cta">${cta}</div>
+    </div></article>`;
+}
+
+function render() {
+  const list = courses.filter(c => current === "all" || (current === "soon" ? c.status === "soon" : c.access === current && c.status !== "soon"));
+  document.getElementById("grid").innerHTML = list.length ? list.map(card).join("") : '<p class="empty">ยังไม่มีคอร์สในหมวดนี้</p>';
+  document.getElementById("filters").innerHTML = FILTERS.map(([k, t]) =>
+    `<button data-k="${k}" class="${k === current ? "active" : ""}" aria-pressed="${k === current}">${t}</button>`).join("");
+  document.querySelectorAll("#filters button").forEach(b => b.onclick = () => { current = b.dataset.k; render(); });
+}
+
+(async () => {
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  // retire the old root service worker of the Day 0 app (scope /ai2026/)
+  if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => {
+    if (new URL(r.scope).pathname.replace(/\/$/, "") === location.pathname.replace(/\/(index\.html)?$/, "")) r.unregister();
+  })).catch(() => {});
+  try {
+    const slugs = await (await fetch("courses/index.json", { cache: "no-store" })).json();
+    courses = (await Promise.all(slugs.map(async s => {
+      const r = await fetch(`courses/${s}/course.md`, { cache: "no-store" });
+      return r.ok ? parseCourse(await r.text(), s) : null;
+    }))).filter(Boolean).sort((a, b) => a.order - b.order);
+  } catch (e) { console.error(e); }
+  render();
+})();
+</script>
 </body>
 </html>

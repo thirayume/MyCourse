@@ -1628,3 +1628,9 @@ img, video, iframe { max-width: 100%; }
   .nav-btn{font-size:.58rem;padding-inline:2px}
   .gems-meta .soft-badge{font-size:.66rem}
 }
+
+/* ---- My Courses: back link to the catalog (added 2026-12) ---- */
+.nav-back{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;color:inherit;text-decoration:none;font-weight:600;font-size:14px;border:1px solid rgba(21,58,99,.18);margin-right:10px;white-space:nowrap}
+.nav-back:hover{background:rgba(21,58,99,.08)}
+.nav-back:focus-visible{outline:2px solid #3b8fe0;outline-offset:2px}
+@media(max-width:760px){.nav-back-label{display:none}.nav-back{padding:8px 10px;margin-right:6px}}
