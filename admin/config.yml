@@ -1,11 +1,12 @@
-# Sveltia CMS for the MyCourse LMS (public repo). Sign in with a fine-grained GitHub token
-# (Contents: Read and write, this repo only). Saving commits to main; .github/workflows/build.yml
+# Sveltia CMS for the MyCourse LMS (public repo). Sign in with GitHub through the
+# sveltia-cms-auth Cloudflare Worker (base_url), which holds the GitHub App secret. Saving commits to main; .github/workflows/build.yml
 # then regenerates the course pages, stats.json and sitemap.xml.
 # PUBLIC REPO: free lessons only. Paid lesson bodies live in Neon (lms_lessons), never here.
 backend:
   name: github
   repo: thirayume/MyCourse
   branch: main
+  base_url: https://sveltia-cms-auth.thirayu-m.workers.dev
   commit_messages:
     create: 'content: create {{collection}} “{{slug}}”'
     update: 'content: update {{collection}} “{{slug}}”'
