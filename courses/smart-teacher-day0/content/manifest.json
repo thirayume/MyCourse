@@ -25,7 +25,8 @@
     "order": 10,
     "group": "MISSIONS 1–6",
     "mission": 1,
-    "time": "00:00–00:20"
+    "time": "00:00–00:20",
+    "library": true
   },
   {
     "title": "M2 — Prompt Power",
@@ -40,7 +41,8 @@
     "order": 20,
     "group": "MISSIONS 1–6",
     "mission": 2,
-    "time": "00:20–01:00"
+    "time": "00:20–01:00",
+    "library": true
   },
   {
     "title": "M3 — Visual Story",
@@ -55,7 +57,8 @@
     "order": 30,
     "group": "MISSIONS 1–6",
     "mission": 3,
-    "time": "01:00–01:40"
+    "time": "01:00–01:40",
+    "library": true
   },
   {
     "title": "M4 — Web Game",
@@ -70,7 +73,8 @@
     "order": 40,
     "group": "MISSIONS 1–6",
     "mission": 4,
-    "time": "01:50–02:35"
+    "time": "01:50–02:35",
+    "library": true
   },
   {
     "title": "M5 — AR Challenge",
@@ -85,7 +89,8 @@
     "order": 50,
     "group": "MISSIONS 1–6",
     "mission": 5,
-    "time": "02:35–03:25"
+    "time": "02:35–03:25",
+    "library": true
   },
   {
     "title": "M6 — Test & Teach Back",
@@ -100,7 +105,8 @@
     "order": 60,
     "group": "MISSIONS 1–6",
     "mission": 6,
-    "time": "03:25–04:00"
+    "time": "03:25–04:00",
+    "library": true
   },
   {
     "title": "Facilitator Guide — DAY 0",
@@ -141,7 +147,8 @@
       "USP"
     ],
     "order": 90,
-    "group": "EXTENSION / BUSINESS"
+    "group": "EXTENSION / BUSINESS",
+    "library": true
   },
   {
     "title": "Extension — Web & Landing Page / Claude Artifacts",
@@ -157,7 +164,8 @@
       "GitHub Pages"
     ],
     "order": 92,
-    "group": "CREATIVE PRODUCTION"
+    "group": "CREATIVE PRODUCTION",
+    "library": true
   },
   {
     "title": "Extension — Music & MV Production",
@@ -173,7 +181,8 @@
       "Creative"
     ],
     "order": 95,
-    "group": "CREATIVE PRODUCTION"
+    "group": "CREATIVE PRODUCTION",
+    "library": true
   },
   {
     "title": "BONUS — Google Flow: Thai Infinite Challenge",
@@ -188,7 +197,8 @@
       "Bonus"
     ],
     "order": 98,
-    "group": "CREATIVE PRODUCTION"
+    "group": "CREATIVE PRODUCTION",
+    "library": true
   },
   {
     "title": "DAY 1 — AI เพื่อการศึกษา",

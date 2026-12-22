@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Courses — คอร์สเรียน AI และทักษะดิจิทัล | Thirayu Meererksom</title>
 <meta name="description" content="คอร์สเรียน AI และทักษะดิจิทัลโดย ถิรายุ มีฤกษ์สม สำหรับครู ผู้ประกอบการ และบุคลากรสาธารณสุข มีทั้งคอร์สฟรีและคอร์สเสียเงิน">
-<meta name="theme-color" content="#0b1626">
+<meta name="theme-color" content="#06131A">
 <link rel="canonical" href="https://thirayume.github.io/ai2026/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="My Courses — คอร์สเรียน AI และทักษะดิจิทัล">
@@ -15,6 +15,7 @@
 <meta property="og:locale" content="th_TH">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -29,91 +30,54 @@
   }
   fwd(); window.addEventListener('hashchange', fwd);
 })();
+(function(d){try{d.dataset.theme=localStorage.getItem("theme")||"dark";d.lang=localStorage.getItem("lang")||"th";}catch(e){}})(document.documentElement);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* Tokens shared with the portfolio — see cv_build/portfolio/DESIGN.md */
-:root{--bg:#0b1626;--bg2:#0f2038;--card:#13243f;--ink:#eaf1fb;--soft:#9fb3cf;--mut:#6f86a6;--accent:#3b8fe0;--accent2:#5fd0c8;
-  --line:rgba(255,255,255,.09);--r:18px;--maxw:1120px;--sans:'Noto Sans Thai','Inter',system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:8px}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.back{display:inline-flex;align-items:center;gap:8px;color:var(--soft);font-size:14.5px;font-weight:500}
-.back:hover{color:var(--ink)}
-.brand{font-weight:800;font-size:17px}.brand span{color:var(--accent2)}
-.line-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600}
-.line-btn:hover{border-color:var(--accent2)}
-.hero{padding:64px 0 28px}
-.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.15;font-weight:800;letter-spacing:-.01em}
-.lead{color:var(--soft);max-width:680px;margin-top:14px;font-size:17px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 22px}
-.filters button{border:1px solid var(--line);background:var(--card);color:var(--soft);padding:8px 16px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
-.filters button.active,.filters button:hover{background:var(--accent);border-color:transparent;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:72px}
-.course{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
-.course:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
-.cover{aspect-ratio:16/9;background:linear-gradient(135deg,#12324f,#0f2038);display:grid;place-items:center;color:var(--accent2);font-weight:800;font-size:15px;letter-spacing:.08em}
-.cover img{width:100%;height:100%;object-fit:cover}
-.cbody{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
-.badges{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
-.b{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
-.b.free{color:#0b1626;background:var(--accent2);border-color:transparent}
-.b.paid{color:#fff;background:var(--accent);border-color:transparent}
-.b.soon{color:var(--accent2);border-color:color-mix(in srgb,var(--accent2) 50%,var(--line))}
-.course h2{font-size:19px;line-height:1.35;font-weight:700}
-.course .en{color:var(--mut);font-size:13px;margin-top:2px}
-.course p{color:var(--soft);font-size:14.5px;margin-top:10px}
-.meta{color:var(--mut);font-size:13px;margin-top:12px}
-.cta{margin-top:auto;padding-top:16px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--bg2)}
-.btn.primary{background:var(--accent);border-color:transparent;color:#fff}
-.btn:hover{filter:brightness(1.08)}
-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13.5px}
-.empty{color:var(--soft);padding:30px 0}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.hero{padding-top:40px}.line-btn .t{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/aqua/aqua-theme.css">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header>
-  <div class="wrap bar">
-    <a class="back" href="/">&larr; Portfolio</a>
-    <div class="brand">My <span>Courses</span></div>
-    <a class="line-btn" href="https://lin.ee/O83WAG3" target="_blank" rel="noopener" aria-label="สอบถามทาง LINE">💬 <span class="t">สอบถามทาง LINE</span></a>
-  </div>
-</header>
+<header id="site-top" data-page="courses"></header>
 
-<main class="wrap">
-  <section class="hero">
-    <div class="eyebrow">My Courses</div>
-    <h1>คอร์สเรียน AI และทักษะดิจิทัล</h1>
-    <p class="lead">คอร์สสำหรับครู ผู้ประกอบการ และบุคลากรสาธารณสุข จากประสบการณ์สอนและพัฒนาระบบจริง มีทั้งคอร์สฟรีและคอร์สเสียเงิน สมัครหรือสอบถามได้ทาง LINE</p>
+<main class="aq-wrap site-main">
+  <section class="site-hero">
+    <span class="aq-pill" data-i18n="c.pill">My Courses</span>
+    <h1 data-i18n="c.title">คอร์สเรียน AI และทักษะดิจิทัล</h1>
+    <p class="aq-lead" data-i18n="c.lead">คอร์สสำหรับครู ผู้ประกอบการ และบุคลากรสาธารณสุข จากประสบการณ์สอนและพัฒนาระบบจริง มีทั้งคอร์สฟรีและคอร์สเสียเงิน สมัครหรือสอบถามได้ทาง LINE</p>
+    <div class="ctas">
+      <a class="aq-btn aq-btn--primary" href="https://lin.ee/O83WAG3" target="_blank" rel="noopener" data-i18n="line">สอบถามทาง LINE</a>
+      <a class="aq-btn" href="prompts.html"><span data-i18n="nav.prompts">Prompt Library</span> <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
-  <div class="filters" id="filters" role="group" aria-label="กรองคอร์ส"></div>
-  <div class="grid" id="grid" aria-live="polite">
-    <noscript><p class="empty">เปิด JavaScript เพื่อดูรายการคอร์ส หรือเข้าคอร์สแรกได้ที่ <a href="courses/smart-teacher-day0/">SMART TEACHER SMART KIDS WITH AI — Day 0</a></p></noscript>
+  <div class="site-chips" id="filters" role="group" aria-label="Filter"></div>
+  <div class="site-grid" id="grid" aria-live="polite">
+    <noscript><p class="site-empty">เปิด JavaScript เพื่อดูรายการคอร์ส หรือเข้าคอร์สแรกได้ที่ <a href="courses/smart-teacher-day0/">SMART TEACHER SMART KIDS WITH AI — Day 0</a></p></noscript>
   </div>
 </main>
 
-<footer>
-  <div class="wrap">© <span id="yr"></span> Thirayu Meererksom — ถิรายุ มีฤกษ์สม · <a href="/" style="color:var(--accent2)">Portfolio</a></div>
-</footer>
+<footer id="site-foot"></footer>
 
+<script src="assets/aqua/aqua-ui.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/aqua/ambient.js" defer></script>
 <script>
-const LINE_URL = "https://lin.ee/O83WAG3";
-const FILTERS = [["all","ทั้งหมด"],["free","ฟรี"],["paid","เสียเงิน"],["soon","เร็วๆ นี้"]];
+SITE.extend({
+  th: { "c.pill": "My Courses", "c.title": "คอร์สเรียน AI และทักษะดิจิทัล",
+    "c.lead": "คอร์สสำหรับครู ผู้ประกอบการ และบุคลากรสาธารณสุข จากประสบการณ์สอนและพัฒนาระบบจริง มีทั้งคอร์สฟรีและคอร์สเสียเงิน สมัครหรือสอบถามได้ทาง LINE",
+    "f.all": "ทั้งหมด", "f.free": "ฟรี", "f.paid": "เสียเงิน", "f.soon": "เร็วๆ นี้", "b.free": "ฟรี", "b.paid": "เสียเงิน", "b.soon": "เร็วๆ นี้",
+    "cta.learn": "เข้าเรียน", "cta.enrol": "สมัครเรียนทาง LINE", "cta.notify": "แจ้งความสนใจทาง LINE", "empty": "ยังไม่มีคอร์สในหมวดนี้" },
+  en: { "c.pill": "My Courses", "c.title": "AI & Digital-Skills Courses",
+    "c.lead": "Courses for teachers, entrepreneurs and health professionals, built from real teaching and real systems. Free and paid courses — enrol or ask on LINE.",
+    "f.all": "All", "f.free": "Free", "f.paid": "Paid", "f.soon": "Coming soon", "b.free": "Free", "b.paid": "Paid", "b.soon": "Coming soon",
+    "cta.learn": "Start learning", "cta.enrol": "Enrol on LINE", "cta.notify": "Notify me on LINE", "empty": "No courses in this category yet." }
+});
+const FILTERS = ["all", "free", "paid", "soon"];
 let courses = [], current = "all";
 const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const t = k => SITE.t(k);
 
 function parseCourse(md, slug) {
   const m = md.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
@@ -128,40 +92,44 @@ function parseCourse(md, slug) {
 
 function card(c) {
   const soon = c.status === "soon";
-  const badges = [];
-  if (c.access === "free") badges.push('<span class="b free">ฟรี</span>');
-  if (c.access === "paid") badges.push('<span class="b paid">เสียเงิน</span>');
-  if (soon) badges.push('<span class="b soon">เร็วๆ นี้</span>');
-  if (c.level) badges.push(`<span class="b">${esc(c.level)}</span>`);
+  const tags = [];
+  if (c.access === "free") tags.push(`<span class="aq-tag tag-free">${t("b.free")}</span>`);
+  if (c.access === "paid") tags.push(`<span class="aq-tag tag-paid">${t("b.paid")}</span>`);
+  if (soon) tags.push(`<span class="aq-tag tag-soon">${t("b.soon")}</span>`);
+  if (c.level) tags.push(`<span class="aq-tag">${esc(c.level)}</span>`);
   const meta = [c.audience, c.duration].filter(Boolean).map(esc).join(" · ");
   let cta;
-  if (!soon && c.access !== "paid" && c.url) cta = `<a class="btn primary" href="${esc(c.url)}">เข้าเรียน &rarr;</a>`;
-  else if (!soon && c.access === "paid") cta = `<a class="btn primary" href="${LINE_URL}" target="_blank" rel="noopener">สมัครเรียนทาง LINE &rarr;</a>`;
-  else cta = `<a class="btn" href="${LINE_URL}" target="_blank" rel="noopener">แจ้งความสนใจทาง LINE</a>`;
-  const cover = c.cover ? `<img src="${esc(c.cover)}" alt="" loading="lazy">` : esc(c.title_en || "COURSE").toUpperCase();
+  if (!soon && c.access !== "paid" && c.url) cta = `<a class="aq-btn aq-btn--primary aq-btn--sm" href="${esc(c.url)}">${t("cta.learn")} &rarr;</a>`;
+  else if (!soon && c.access === "paid") cta = `<a class="aq-btn aq-btn--primary aq-btn--sm" href="${SITE.line}" target="_blank" rel="noopener">${t("cta.enrol")} &rarr;</a>`;
+  else cta = `<a class="aq-btn aq-btn--sm" href="${SITE.line}" target="_blank" rel="noopener">${t("cta.notify")}</a>`;
+  const cover = c.cover ? `<img src="${esc(c.cover)}" alt="" loading="lazy">` : `<span>${esc(c.title_en || "COURSE").toUpperCase()}</span>`;
   const link = (!soon && c.access !== "paid" && c.url) ? esc(c.url) : null;
-  return `<article class="course">
+  const title = SITE.lang === "en" && c.title_en ? c.title_en : c.title;
+  const sub = SITE.lang === "en" ? (c.title_en && c.title_en !== c.title ? c.title : "") : c.title_en;
+  return `<article class="gcard course aq-glass aq-reveal" data-aq-tilt>
     ${link ? `<a class="cover" href="${link}" tabindex="-1" aria-hidden="true">${cover}</a>` : `<div class="cover">${cover}</div>`}
-    <div class="cbody">
-      <div class="badges">${badges.join("")}</div>
-      <h2>${link ? `<a href="${link}">${esc(c.title)}</a>` : esc(c.title)}</h2>
-      ${c.title_en ? `<div class="en">${esc(c.title_en)}</div>` : ""}
+    <div class="body">
+      <div class="tags">${tags.join("")}</div>
+      <h2>${link ? `<a href="${link}">${esc(title)}</a>` : esc(title)}</h2>
+      ${sub ? `<div class="sub">${esc(sub)}</div>` : ""}
       <p>${esc(c.summary)}</p>
       ${meta ? `<div class="meta">${meta}</div>` : ""}
-      <div class="cta">${cta}</div>
+      <div class="foot">${cta}</div>
     </div></article>`;
 }
 
 function render() {
   const list = courses.filter(c => current === "all" || (current === "soon" ? c.status === "soon" : c.access === current && c.status !== "soon"));
-  document.getElementById("grid").innerHTML = list.length ? list.map(card).join("") : '<p class="empty">ยังไม่มีคอร์สในหมวดนี้</p>';
-  document.getElementById("filters").innerHTML = FILTERS.map(([k, t]) =>
-    `<button data-k="${k}" class="${k === current ? "active" : ""}" aria-pressed="${k === current}">${t}</button>`).join("");
+  const grid = document.getElementById("grid");
+  grid.innerHTML = list.length ? list.map(card).join("") : `<p class="site-empty">${t("empty")}</p>`;
+  document.getElementById("filters").innerHTML = FILTERS.map(k =>
+    `<button type="button" class="aq-chip" data-k="${k}" aria-pressed="${k === current}">${t("f." + k)}</button>`).join("");
   document.querySelectorAll("#filters button").forEach(b => b.onclick = () => { current = b.dataset.k; render(); });
+  AQ.bindTilt(grid); AQ.observe(grid);
 }
+window.addEventListener("site:lang", render);
 
 (async () => {
-  document.getElementById("yr").textContent = new Date().getFullYear();
   // retire the old root service worker of the Day 0 app (scope /ai2026/)
   if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => {
     if (new URL(r.scope).pathname.replace(/\/$/, "") === location.pathname.replace(/\/(index\.html)?$/, "")) r.unregister();

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prompt Library — คลัง Prompt พร้อมใช้ | My Courses · Thirayu Meererksom</title>
+<meta name="description" content="คลัง Prompt ภาษาไทยพร้อมใช้จากคอร์ส SMART TEACHER SMART KIDS WITH AI — การสอน ความปลอดภัย ภาพและเรื่องเล่า เกม AR การตลาด เว็บ และเพลง คัดลอกได้ในคลิกเดียว">
+<meta name="theme-color" content="#06131A">
+<link rel="canonical" href="https://thirayume.github.io/ai2026/prompts.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prompt Library — คลัง Prompt พร้อมใช้">
+<meta property="og:description" content="Prompt ภาษาไทยพร้อมใช้ คัดลอกได้ในคลิกเดียว">
+<meta property="og:url" content="https://thirayume.github.io/ai2026/prompts.html">
+<meta property="og:image" content="https://thirayume.github.io/ai2026/assets/og-courses.png">
+<meta property="og:locale" content="th_TH">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>(function(d){try{d.dataset.theme=localStorage.getItem("theme")||"dark";d.lang=localStorage.getItem("lang")||"th";}catch(e){}})(document.documentElement);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/aqua/aqua-theme.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.pcard{content-visibility:auto;contain-intrinsic-size:auto 420px}
+.pcard h3{font-size:19px}
+.pcard .code{color:var(--mut);font-weight:500;font-size:13px;letter-spacing:.04em;margin-bottom:4px}
+.ptabs{display:flex;gap:4px;margin-top:16px;padding:4px;border-radius:12px;background:rgba(133,206,209,.06);border:1px solid var(--line);align-self:flex-start;max-width:100%;overflow-x:auto}
+.ptabs button{border:0;background:none;color:var(--soft);font:500 13.5px var(--sans);padding:6px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.ptabs button[aria-selected="true"]{background:var(--aq-aqua);color:var(--on-accent)}
+.pre{position:relative;margin-top:12px;border-radius:14px;background:rgba(3,12,16,.45);border:1px solid var(--line);overflow:hidden}
+html[data-theme="light"] .pre{background:rgba(255,255,255,.6)}
+.pre pre{margin:0;padding:14px 16px;font:400 14px/1.65 var(--sans);color:var(--ink);white-space:pre-wrap;word-break:break-word;max-height:11.5em;overflow:hidden}
+.pre::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.2em;pointer-events:none;background:linear-gradient(transparent,var(--bg2))}
+html[data-theme="light"] .pre::after{background:linear-gradient(rgba(255,255,255,0),#F4FBFC)}
+.pre.is-open pre{max-height:60vh;overflow:auto}
+.pre.is-open::after,.pre.is-short::after{display:none}
+.more{background:none;border:0;color:var(--accent);font:500 13.5px var(--sans);cursor:pointer;padding:8px 0 0;align-self:flex-start}
+.olink{color:var(--soft);font-size:13.5px}
+.olink:hover{color:var(--ink)}
+.copybtn svg{width:16px;height:16px}
+.copybtn.is-done{background:var(--aq-cyan)}
+@media(max-width:640px){.pre pre{font-size:13px}}
+</style>
+</head>
+<body>
+<header id="site-top" data-page="prompts"></header>
+
+<main class="aq-wrap site-main">
+  <section class="site-hero">
+    <span class="aq-pill" data-i18n="p.pill">Prompt Library</span>
+    <h1 data-i18n="p.title">คลัง Prompt พร้อมใช้</h1>
+    <p class="aq-lead" data-i18n="p.lead">Prompt ภาษาไทยจากคอร์ส SMART TEACHER SMART KIDS WITH AI ทั้งงานสอน ความปลอดภัย ภาพและเรื่องเล่า เกม AR การตลาด เว็บ และเพลง เลือกแท็บ Template หรือตัวอย่าง แล้วกดคัดลอกได้ทันที</p>
+  </section>
+  <label class="site-search aq-search aq-glass">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="color:var(--accent);flex:0 0 auto"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" autocomplete="off" data-i18n-ph="p.search" data-i18n-aria="p.search">
+    <span class="aq-kbd" id="kbd" aria-hidden="true">Ctrl K</span>
+  </label>
+  <div class="site-chips" id="chips" role="group" aria-label="Packs"></div>
+  <div class="site-count" id="count" aria-live="polite"></div>
+  <div class="site-grid" id="grid"></div>
+</main>
+
+<footer id="site-foot"></footer>
+<div class="site-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/aqua/aqua-ui.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/aqua/ambient.js" defer></script>
+<script>
+SITE.extend({
+  th: { "p.pill": "Prompt Library", "p.title": "คลัง Prompt พร้อมใช้",
+    "p.lead": "Prompt ภาษาไทยจากคอร์ส SMART TEACHER SMART KIDS WITH AI ทั้งงานสอน ความปลอดภัย ภาพและเรื่องเล่า เกม AR การตลาด เว็บ และเพลง เลือกแท็บ Template หรือตัวอย่าง แล้วกดคัดลอกได้ทันที",
+    "p.search": "ค้นหา Prompt เช่น เกม, AR, Fact Check, การตลาด…", "p.all": "ทั้งหมด", "p.count": "แสดง {n} จาก {t} Prompt",
+    "p.empty": "ไม่พบ Prompt ที่ตรงกับคำค้น", "p.copy": "Copy Prompt", "p.copied": "คัดลอก Prompt แล้ว", "p.copyfail": "คัดลอกไม่สำเร็จ — เลือกข้อความแล้วกด Ctrl+C",
+    "p.open": "เปิดในคอร์ส", "p.more": "ดูทั้งหมด", "p.less": "ย่อ", "p.tpl": "Template", "p.ex": "ตัวอย่าง", "p.one": "Prompt", "p.loading": "กำลังโหลด Prompt…",
+    "p.err": "โหลด Prompt ไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง" },
+  en: { "p.pill": "Prompt Library", "p.title": "Ready-to-use Prompts",
+    "p.lead": "Thai-language prompts from the SMART TEACHER SMART KIDS WITH AI course — teaching, safety, visual stories, games, AR, marketing, web and music. Pick Template or Example, then copy in one click.",
+    "p.search": "Search prompts — game, AR, fact check, marketing…", "p.all": "All", "p.count": "Showing {n} of {t} prompts",
+    "p.empty": "No prompts match your search.", "p.copy": "Copy Prompt", "p.copied": "Prompt copied", "p.copyfail": "Copy failed — select the text and press Ctrl+C",
+    "p.open": "Open in course", "p.more": "Show all", "p.less": "Collapse", "p.tpl": "Template", "p.ex": "Example", "p.one": "Prompt", "p.loading": "Loading prompts…",
+    "p.err": "Couldn't load the prompts. Please refresh." }
+});
+const COURSE = "courses/smart-teacher-day0/";
+const t = k => SITE.t(k);
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const deEmoji = s => String(s).replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu, "").replace(/\s+/g, " ").trim();
+const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg>';
+
+let packs = [], cards = [], current = "all", query = "";
+
+/* ---------- markdown → prompt cards ----------
+   A card starts at "## Card XX — …" / "## Prompt M1.1 — …" or an H1 code heading "# M00 — …", "# MV01 — …", "# WEB01 — …".
+   It ends at the next card heading or at any non-card heading of the same or higher level.
+   Every ```text block inside becomes a tab; a pack with no card headings becomes one card (its H1). */
+function isCard(level, text) {
+  return (level === 2 && /^(Card|Prompt)\s+\S+\s+[—–-]/.test(text)) || (level <= 2 && /^[A-Z]{1,5}\d+(?:\.\d+)?\s+[—–-]\s/.test(text));
+}
+function splitTitle(text) {
+  let m = text.match(/^(?:Card|Prompt)\s+(\S+)\s+[—–-]\s+(.*)$/) || text.match(/^([A-Z]{1,5}\d+(?:\.\d+)?)\s+[—–-]\s+(.*)$/);
+  return m ? { code: m[1], name: m[2].trim() } : { code: "", name: text };
+}
+function parsePack(md, pack) {
+  const lines = md.replace(/\r/g, "").split("\n");
+  const units = [], pre = { blocks: [] };
+  let h1 = "", cur = null, head = "", fence = null, lang = "", buf = [];
+  for (const line of lines) {
+    if (fence) {
+      if (line.trim() === fence) { fence = null; if (lang === "text") (cur || pre).blocks.push({ head, text: buf.join("\n").replace(/\s+$/, "") }); }
+      else buf.push(line);
+      continue;
+    }
+    const f = line.match(/^\s*(```+|~~~+)\s*([\w-]*)\s*$/);
+    if (f) { fence = f[1]; lang = f[2].toLowerCase(); buf = []; continue; }
+    const h = line.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/);
+    if (!h) continue;
+    const level = h[1].length, text = deEmoji(h[2]);
+    if (isCard(level, text)) { cur = { level, title: text, blocks: [] }; units.push(cur); head = ""; }
+    else if (cur && level <= cur.level) { cur = null; head = text; if (level === 1 && !h1) h1 = text; }
+    else { if (level === 1 && !h1) h1 = text; head = text; }
+  }
+  if (!units.length && pre.blocks.length) units.push({ title: h1 || pack.label, blocks: pre.blocks, whole: true });
+  return units.filter(u => u.blocks.length).map((u, i) => {
+    const { code, name } = u.whole ? { code: "", name: u.title } : splitTitle(u.title);
+    const tabs = u.blocks.map((b, j) => {
+      let key = "", label = "";
+      if (u.blocks.length === 1) key = "p.one";
+      else if (/ตัวอย่าง|example/i.test(b.head)) key = "p.ex";
+      else if (j === 0 && (!b.head || /^template$/i.test(b.head) || b.head === name)) key = "p.tpl";
+      else label = deEmoji(b.head.replace(/^✅|^📦/, "")) || ("Prompt " + (j + 1));
+      return { key, label, text: b.text };
+    });
+    const seen = {};
+    tabs.forEach(tb => { const l = tb.key || tb.label; seen[l] = (seen[l] || 0) + 1; if (seen[l] > 1) tb.label = (tb.key ? t(tb.key) : tb.label) + " " + seen[l], tb.key = ""; });
+    return { id: pack.slug + "-" + i, pack, code, name, tabs, tab: 0,
+      hay: (pack.label + " " + pack.tags.join(" ") + " " + code + " " + name + " " + tabs.map(x => x.text).join(" ")).toLowerCase() };
+  });
+}
+
+/* ---------- render ---------- */
+const tabLabel = tb => tb.key ? t(tb.key) : tb.label;
+function cardHTML(c) {
+  const tb = c.tabs[c.tab];
+  const short = tb.text.split("\n").length <= 7;
+  return `<article class="gcard pcard aq-glass" data-id="${c.id}" data-aq-tilt="2">
+    <div class="tags"><span class="aq-tag">${esc(c.pack.label)}</span></div>
+    ${c.code ? `<div class="code">${/^\d/.test(c.code) ? "Card " : ""}${esc(c.code)}</div>` : ""}
+    <h3>${esc(c.name)}</h3>
+    ${c.tabs.length > 1 ? `<div class="ptabs" role="tablist">${c.tabs.map((x, i) =>
+      `<button type="button" role="tab" data-tab="${i}" aria-selected="${i === c.tab}">${esc(tabLabel(x))}</button>`).join("")}</div>` : ""}
+    <div class="pre${short ? " is-short" : ""}"><pre tabindex="0">${esc(tb.text)}</pre></div>
+    ${short ? "" : `<button type="button" class="more" data-more>${t("p.more")}</button>`}
+    <div class="foot">
+      <a class="olink" href="${COURSE}?doc=${encodeURIComponent(c.pack.file)}#prompts">${t("p.open")} &rarr;</a>
+      <button type="button" class="aq-btn aq-btn--primary aq-btn--sm copybtn" data-copy>${t("p.copy")} ${ICON_COPY}</button>
+    </div></article>`;
+}
+function filtered() {
+  // short latin terms (AR, UX, MV) match whole words only; Thai and longer terms match anywhere
+  const tests = query.toLowerCase().split(/\s+/).filter(Boolean).map(w => /^[a-z0-9]{1,3}$/.test(w)
+    ? (h => new RegExp("(^|[^a-z0-9])" + w + "($|[^a-z0-9])").test(h)) : (h => h.includes(w)));
+  return cards.filter(c => (current === "all" || c.pack.slug === current) && tests.every(f => f(c.hay)));
+}
+function renderChips() {
+  document.getElementById("chips").innerHTML = [["all", t("p.all")]].concat(packs.map(p => [p.slug, p.label]))
+    .map(([k, l]) => `<button type="button" class="aq-chip" data-k="${k}" aria-pressed="${k === current}">${esc(l)}</button>`).join("");
+}
+function render() {
+  const list = filtered(), grid = document.getElementById("grid");
+  grid.innerHTML = list.length ? list.map(cardHTML).join("") : `<p class="site-empty">${t("p.empty")}</p>`;
+  document.getElementById("count").textContent = t("p.count").replace("{n}", list.length).replace("{t}", cards.length);
+  AQ.bindTilt(grid);
+}
+function syncUrl() {
+  const u = new URL(location.href);
+  current === "all" ? u.searchParams.delete("pack") : u.searchParams.set("pack", current);
+  query ? u.searchParams.set("q", query) : u.searchParams.delete("q");
+  history.replaceState(null, "", u);
+}
+function toast(msg) {
+  const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("is-on");
+  clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("is-on"), 1800);
+}
+
+document.getElementById("chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-k]"); if (!b) return;
+  current = b.dataset.k; renderChips(); render(); syncUrl();
+});
+let qTimer = 0;
+document.getElementById("q").addEventListener("input", e => {
+  clearTimeout(qTimer); qTimer = setTimeout(() => { query = e.target.value.trim(); render(); syncUrl(); }, 120);
+});
+document.addEventListener("keydown", e => {
+  const q = document.getElementById("q");
+  if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) { e.preventDefault(); q.focus(); q.select(); }
+  else if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
+  else if (e.key === "Escape" && document.activeElement === q && q.value) { q.value = ""; query = ""; render(); syncUrl(); }
+});
+document.getElementById("grid").addEventListener("click", e => {
+  const art = e.target.closest(".pcard"); if (!art) return;
+  const c = cards.find(x => x.id === art.dataset.id); if (!c) return;
+  const tabB = e.target.closest("[data-tab]");
+  if (tabB) {
+    c.tab = +tabB.dataset.tab;
+    const tmp = document.createElement("div"); tmp.innerHTML = cardHTML(c);
+    const fresh = tmp.firstElementChild; art.replaceWith(fresh); AQ.bindTilt(fresh.parentNode);
+    fresh.querySelector(`[data-tab="${c.tab}"]`).focus(); return;
+  }
+  if (e.target.closest("[data-more]")) {
+    const box = art.querySelector(".pre"), open = box.classList.toggle("is-open");
+    e.target.closest("[data-more]").textContent = t(open ? "p.less" : "p.more"); return;
+  }
+  const cb = e.target.closest("[data-copy]");
+  if (cb) {
+    SITE.copy(c.tabs[c.tab].text).then(() => {
+      toast(t("p.copied")); cb.classList.add("is-done"); setTimeout(() => cb.classList.remove("is-done"), 1200); AQ.sfx && AQ.sfx("splash");
+    }).catch(() => toast(t("p.copyfail")));
+  }
+});
+window.addEventListener("site:lang", () => { if (cards.length) { renderChips(); render(); } });
+
+(async () => {
+  document.getElementById("kbd").textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
+  const params = new URL(location.href).searchParams;
+  query = params.get("q") || ""; document.getElementById("q").value = query;
+  document.getElementById("count").textContent = t("p.loading");
+  try {
+    const man = await (await fetch(COURSE + "content/manifest.json", { cache: "no-cache" })).json();
+    packs = man.filter(m => m.library).sort((a, b) => (a.order ?? 99) - (b.order ?? 99)).map(m => ({
+      file: m.file, slug: m.file.replace(/^.*\//, "").replace(/\.md$/, "").replace(/^prompt-/, ""),
+      label: m.title.replace(/^(Extension|BONUS)\s+[—–-]\s+/i, "").replace(/\s+[—–-]\s+/, " · "), tags: m.tags || []
+    }));
+    const texts = await Promise.all(packs.map(p => fetch(COURSE + p.file, { cache: "no-cache" }).then(r => r.ok ? r.text() : "")));
+    cards = packs.flatMap((p, i) => parsePack(texts[i], p));
+  } catch (err) { console.error(err); document.getElementById("count").textContent = t("p.err"); return; }
+  const want = params.get("pack"); if (want && packs.some(p => p.slug === want)) current = want;
+  renderChips(); render();
+})();
+</script>
+</body>
+</html>

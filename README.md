@@ -6,6 +6,10 @@
 
 ```text
 index.html                      หน้ารายการคอร์ส (อ่าน courses/index.json + course.md ของแต่ละคอร์ส)
+prompts.html                    Prompt Library — แยกการ์ดจาก prompt-*.md ที่ manifest ตั้ง library: true (Template | ตัวอย่าง + Copy)
+tools.html                      Gemini Gems (data/special-gemini-gems.json) + ตัวอย่างแอป 3 ตัว
+assets/site.js, site.css        แถบบนร่วม (← Portfolio · คอร์ส · Prompt Library · เครื่องมือ · สลับเว็บไซต์ · ธีม · TH/EN) + footer
+assets/aqua/                    ธีม Aqua Splash — คัดลอกจาก repo portfolio ด้วย cv_build/sync_aqua_theme.py ห้ามแก้ที่นี่
 courses/index.json              ลำดับ slug ของคอร์สที่แสดง
 courses/<slug>/course.md        ข้อมูลคอร์ส (front-matter: title, title_en, summary, level, audience,
                                 duration, access = free|paid, status = open|soon, cover, url, order)

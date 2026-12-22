@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เครื่องมือ — Gemini Gems และตัวอย่างแอป | My Courses · Thirayu Meererksom</title>
+<meta name="description" content="Gemini Gems สำหรับ Workshop และงานสร้างสรรค์ พร้อมตัวอย่างแอป HTML ไฟล์เดียว: AR Word Hunt, Aroma Landing Page และ Interactive Quiz">
+<meta name="theme-color" content="#06131A">
+<link rel="canonical" href="https://thirayume.github.io/ai2026/tools.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="เครื่องมือ — Gemini Gems และตัวอย่างแอป">
+<meta property="og:description" content="Gemini Gems และตัวอย่างแอปจากคอร์ส SMART TEACHER SMART KIDS WITH AI">
+<meta property="og:url" content="https://thirayume.github.io/ai2026/tools.html">
+<meta property="og:image" content="https://thirayume.github.io/ai2026/assets/og-courses.png">
+<meta property="og:locale" content="th_TH">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>(function(d){try{d.dataset.theme=localStorage.getItem("theme")||"dark";d.lang=localStorage.getItem("lang")||"th";}catch(e){}})(document.documentElement);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/aqua/aqua-theme.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.tsec{padding-top:46px}
+.tsec > header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tsec .aq-h2{font-size:clamp(24px,2.6vw,34px)}
+.tsec .aq-lead{margin-top:8px;font-size:15.5px}
+.tsec .site-grid{padding-bottom:20px}
+.ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:24px;margin-bottom:16px;
+  background:radial-gradient(circle at 35% 30%,rgba(184,242,245,.4),rgba(133,206,209,.12) 70%);border:1px solid var(--line-strong)}
+.thumb{aspect-ratio:16/9;margin:8px 8px 0;border-radius:14px;overflow:hidden;position:relative;display:block;
+  background:linear-gradient(140deg,#0F3A46,#0A2530 60%,#06131A)}
+html[data-theme="light"] .thumb{background:linear-gradient(140deg,#BFE7EA,#D9F1F3 60%,#EEF9FA)}
+.thumb i{position:absolute;border-radius:10px;background:rgba(184,242,245,.18);border:1px solid rgba(184,242,245,.3)}
+html[data-theme="light"] .thumb i{background:rgba(255,255,255,.7);border-color:rgba(28,116,121,.25)}
+.thumb b{position:absolute;left:16px;bottom:12px;font-weight:600;font-size:13px;letter-spacing:.1em;color:var(--aq-cyan)}
+html[data-theme="light"] .thumb b{color:#1C7479}
+.app{padding:0;overflow:hidden}
+.app .body{padding:18px 22px 22px;display:flex;flex-direction:column;flex:1}
+.app .foot{gap:8px}
+.cnt{color:var(--mut);font-size:13.5px}
+</style>
+</head>
+<body>
+<header id="site-top" data-page="tools"></header>
+
+<main class="aq-wrap site-main">
+  <section class="site-hero">
+    <span class="aq-pill" data-i18n="t.pill">Tools</span>
+    <h1 data-i18n="t.title">เครื่องมือและตัวอย่างแอป</h1>
+    <p class="aq-lead" data-i18n="t.lead">Gemini Gems ที่ตั้งค่าไว้สำหรับงาน Workshop และงานสร้างสรรค์ พร้อมตัวอย่างแอป HTML ไฟล์เดียวที่สร้างจาก Prompt ในคอร์ส เปิดดู ลองใช้ แล้วนำ Prompt ไปปรับเป็นของตัวเอง</p>
+  </section>
+
+  <section class="tsec" aria-labelledby="h-gems">
+    <header><div><div class="aq-eyebrow">Gemini Gems</div><h2 class="aq-h2" id="h-gems" data-i18n="t.gems">Gemini Gems พิเศษ</h2>
+      <p class="aq-lead" data-i18n="t.gems.d">Gem ที่ตั้งค่าบทบาทไว้แล้ว คลิกเพื่อเปิดใน Gemini (แท็บใหม่ ต้องเข้าสู่ระบบ Google)</p></div>
+      <span class="cnt" id="gems-upd"></span></header>
+    <div class="site-grid" id="gems" aria-live="polite"></div>
+  </section>
+
+  <section class="tsec" aria-labelledby="h-apps">
+    <header><div><div class="aq-eyebrow">Example apps</div><h2 class="aq-h2" id="h-apps" data-i18n="t.apps">ตัวอย่างแอปจากคอร์ส</h2>
+      <p class="aq-lead" data-i18n="t.apps.d">แอป HTML ไฟล์เดียวที่สร้างด้วย AI ตาม Prompt ในคอร์ส ใช้เป็นต้นแบบหรือเปิดสาธิตในห้องเรียน</p></div></header>
+    <div class="site-grid" id="apps"></div>
+  </section>
+  <div style="height:60px"></div>
+</main>
+
+<footer id="site-foot"></footer>
+
+<script src="assets/aqua/aqua-ui.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/aqua/ambient.js" defer></script>
+<script>
+SITE.extend({
+  th: { "t.pill": "Tools", "t.title": "เครื่องมือและตัวอย่างแอป",
+    "t.lead": "Gemini Gems ที่ตั้งค่าไว้สำหรับงาน Workshop และงานสร้างสรรค์ พร้อมตัวอย่างแอป HTML ไฟล์เดียวที่สร้างจาก Prompt ในคอร์ส เปิดดู ลองใช้ แล้วนำ Prompt ไปปรับเป็นของตัวเอง",
+    "t.gems": "Gemini Gems พิเศษ", "t.gems.d": "Gem ที่ตั้งค่าบทบาทไว้แล้ว คลิกเพื่อเปิดใน Gemini (แท็บใหม่ ต้องเข้าสู่ระบบ Google)",
+    "t.apps": "ตัวอย่างแอปจากคอร์ส", "t.apps.d": "แอป HTML ไฟล์เดียวที่สร้างด้วย AI ตาม Prompt ในคอร์ส ใช้เป็นต้นแบบหรือเปิดสาธิตในห้องเรียน",
+    "t.opengem": "เปิด Gem", "t.openapp": "เปิดตัวอย่าง", "t.prompts": "Prompt ที่ใช้", "t.upd": "อัปเดต {d}", "t.err": "โหลดรายการ Gem ไม่สำเร็จ",
+    "a.quiz": "เกมตอบคำถาม AI Safety แบบ HTML ไฟล์เดียว เหมาะกับ Mission 4 — Web Game",
+    "a.ar": "Camera background + HTML overlay + Tap/Score เป็น Core AR ที่ทำได้ใน 4 ชั่วโมง (ต้องอนุญาตกล้อง)",
+    "a.aroma": "Mock Landing Page จาก Brand Brief → Master Prompt → Claude Artifact → Responsive QA" },
+  en: { "t.pill": "Tools", "t.title": "Tools & Example Apps",
+    "t.lead": "Gemini Gems pre-configured for workshops and creative work, plus single-file HTML apps built from the course prompts. Open them, try them, then adapt the prompts to your own needs.",
+    "t.gems": "Special Gemini Gems", "t.gems.d": "Gems with a ready-made role. Opens in Gemini in a new tab (Google sign-in required).",
+    "t.apps": "Example apps from the course", "t.apps.d": "Single-file HTML apps generated with AI from the course prompts — use them as starters or classroom demos.",
+    "t.opengem": "Open Gem", "t.openapp": "Open demo", "t.prompts": "Prompts used", "t.upd": "Updated {d}", "t.err": "Couldn't load the Gems list.",
+    "a.quiz": "A single-file AI-safety quiz game — fits Mission 4, Web Game.",
+    "a.ar": "Camera background + HTML overlay + tap/score: the core AR loop you can build in 4 hours (camera permission needed).",
+    "a.aroma": "Mock landing page: Brand Brief → Master Prompt → Claude Artifact → responsive QA." }
+});
+const COURSE = "courses/smart-teacher-day0/";
+const t = k => SITE.t(k);
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const EMOJI = { Storyboard: "🎬", Music: "🎵", Video: "🎞️", Writing: "✍️", Game: "🎮" };
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+const APPS = [
+  { file: "examples/interactive-quiz.html", name: "Interactive Quiz", tag: "Mission 4 · Web Game", d: "a.quiz", pack: "game-pack",
+    shapes: [[12, 14, 76, 16], [12, 38, 36, 18], [52, 38, 36, 18], [12, 62, 36, 18], [52, 62, 36, 18]] },
+  { file: "examples/ar-word-hunt.html", name: "AR Word Hunt", tag: "Mission 5 · AR", d: "a.ar", pack: "ar-pack",
+    shapes: [[18, 22, 18, 22], [60, 16, 20, 24], [40, 56, 22, 26], [70, 8, 22, 10]] },
+  { file: "examples/aroma-landing-page.html", name: "Aroma Landing Page", tag: "Web · Claude Artifacts", d: "a.aroma", pack: "web-landing-pack",
+    shapes: [[8, 10, 84, 8], [8, 26, 46, 30], [60, 26, 32, 30], [8, 64, 26, 18], [37, 64, 26, 18], [66, 64, 26, 18]] }
+];
+let gems = [], gemsUpdated = "";
+
+function renderGems() {
+  const el = document.getElementById("gems");
+  if (!gems.length) return;
+  el.innerHTML = gems.map(g => `<article class="gcard aq-glass aq-reveal" data-aq-tilt>
+    <div class="ico" aria-hidden="true">${EMOJI[g.category] || "✨"}</div>
+    <div class="tags"><span class="aq-tag">${esc(g.category || "Gem")}</span></div>
+    <h3>${esc(g.title)}</h3><p>${esc(g.description)}</p>
+    <div class="foot"><a class="aq-btn aq-btn--primary aq-btn--sm" href="${esc(g.url)}" target="_blank" rel="noopener">${t("t.opengem")} ${ARROW}</a></div>
+  </article>`).join("");
+  document.getElementById("gems-upd").textContent = gemsUpdated ? t("t.upd").replace("{d}", gemsUpdated) : "";
+  AQ.bindTilt(el); AQ.observe(el);
+}
+function renderApps() {
+  const el = document.getElementById("apps");
+  el.innerHTML = APPS.map(a => `<article class="gcard app aq-glass aq-reveal" data-aq-tilt>
+    <a class="thumb" href="${COURSE + a.file}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+      ${a.shapes.map(s => `<i style="left:${s[0]}%;top:${s[1]}%;width:${s[2]}%;height:${s[3]}%"></i>`).join("")}<b>${esc(a.name.toUpperCase())}</b></a>
+    <div class="body"><div class="tags"><span class="aq-tag">${esc(a.tag)}</span></div>
+      <h3>${esc(a.name)}</h3><p>${t(a.d)}</p>
+      <div class="foot"><a class="aq-btn aq-btn--primary aq-btn--sm" href="${COURSE + a.file}" target="_blank" rel="noopener">${t("t.openapp")} ${ARROW}</a>
+        <a class="aq-btn aq-btn--sm" href="prompts.html?pack=${a.pack}">${t("t.prompts")}</a></div></div>
+  </article>`).join("");
+  AQ.bindTilt(el); AQ.observe(el);
+}
+window.addEventListener("site:lang", () => { renderGems(); renderApps(); });
+renderApps();
+(async () => {
+  try {
+    const j = await (await fetch(COURSE + "data/special-gemini-gems.json", { cache: "no-cache" })).json();
+    gems = (j.items || []).filter(g => g.enabled !== false && g.url).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+    gemsUpdated = j.updated || "";
+    renderGems();
+  } catch (e) { console.error(e); document.getElementById("gems").innerHTML = `<p class="site-empty">${t("t.err")}</p>`; }
+})();
+</script>
+</body>
+</html>
