@@ -152,3 +152,16 @@ Neon มีแค่ฐานข้อมูล Postgres แบบ serverless �
 - ชื่อแบรนด์ของ LMS เช่น "THIRAYUME Academy" หรือคง "My Courses"
 - คอร์สไหนเป็นคอร์สเสียเงิน และราคา
 - นิติบุคคลที่ออกใบเสร็จ/ใบกำกับภาษี (ใช้ในขั้นตอน checkout)
+
+## Draft courses ("เร็วๆ นี้" with content)
+
+A course with `status: "soon"` can already carry `modules`. Then:
+
+- Its course page shows the syllabus, but the lesson titles are not links and the button is "แจ้งความสนใจทาง LINE".
+- Its lessons open only with `?preview=1` (e.g. `courses/ai-in-healthcare/?preview=1`) — for the author's review. The files are still public in this repo, so never put paid content here.
+- A lesson file used only by draft courses is left out of the Prompt Library and of the prompt count in `courses/stats.json`.
+- Its `content/manifest.json` entry carries `"draft": true`, which hides it from the Day 0 app's sidebar.
+
+To open one: set `status` to `"open"` in `courses/catalog.json`, remove `"draft": true` from its manifest entry, then run `python tools/build_pages.py`.
+
+Drafts on 22 Dec 2026: `ai-for-msme` (msme-business-ai.md, SME1–SME6), `ai-in-healthcare` (health-ai-practice.md, HC1–HC6), `digital-citizen-ai-safety` (citizen-digital-safety.md, DC1–DC6).

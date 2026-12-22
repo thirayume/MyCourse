@@ -348,5 +348,68 @@
     "tracks": [
       "gov"
     ]
+  },
+  {
+    "title": "AI สำหรับธุรกิจ MSME — ขาย ตอบลูกค้า งานหลังบ้าน",
+    "file": "content/msme-business-ai.md",
+    "icon": "fa-store",
+    "category": "Business",
+    "tags": [
+      "Business Brain",
+      "Product Copy",
+      "Customer Chat",
+      "Sales Data",
+      "SOP",
+      "Content Plan"
+    ],
+    "order": 240,
+    "group": "AI FOR MSME",
+    "library": true,
+    "tracks": [
+      "msme"
+    ],
+    "draft": true
+  },
+  {
+    "title": "AI ในงานสาธารณสุข — สื่อสาร คัดกรอง ข้อมูลปลอดภัย",
+    "file": "content/health-ai-practice.md",
+    "icon": "fa-stethoscope",
+    "category": "AI for Healthcare",
+    "tags": [
+      "De-identify",
+      "Health Literacy",
+      "Chatbot",
+      "AI Screening",
+      "Research Summary",
+      "PDPA"
+    ],
+    "order": 400,
+    "group": "AI FOR HEALTHCARE",
+    "library": true,
+    "tracks": [
+      "health"
+    ],
+    "draft": true
+  },
+  {
+    "title": "พลเมืองดิจิทัลในยุค AI — ข่าวปลอม Deepfake มิจฉาชีพ",
+    "file": "content/citizen-digital-safety.md",
+    "icon": "fa-user-shield",
+    "category": "Digital Citizen",
+    "tags": [
+      "Fact Check",
+      "Scam",
+      "Deepfake",
+      "Privacy",
+      "AI Answer Check",
+      "Community"
+    ],
+    "order": 500,
+    "group": "AI FOR DIGITAL CITIZEN",
+    "library": true,
+    "tracks": [
+      "citizen"
+    ],
+    "draft": true
   }
 ]

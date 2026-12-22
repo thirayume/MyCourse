@@ -452,15 +452,47 @@
    "summary": "ใช้ Generative AI ทำการตลาด คอนเทนต์ และงานหลังบ้านของธุรกิจขนาดเล็ก ต่อยอดจากประสบการณ์ที่ปรึกษา SME และโครงการ AI for MSME",
    "level": "เริ่มต้น–กลาง",
    "audience": "เจ้าของธุรกิจ · ผู้ประกอบการ SME",
-   "duration": "",
-   "access": "",
+   "duration": "6 Prompts (SME1–SME6) + Checklist",
+   "access": "free",
    "status": "soon",
    "price": null,
    "cover": "",
    "featured": false,
-   "skills": [],
-   "outcomes": [],
-   "modules": []
+   "skills": [
+    "Business Brain",
+    "คำบรรยายสินค้า",
+    "ตอบแชตลูกค้า",
+    "อ่านยอดขาย",
+    "SOP",
+    "แผนคอนเทนต์"
+   ],
+   "outcomes": [
+    "สร้าง Business Brain ของร้าน ให้ AI ตอบตรงแบรนด์ทุกครั้ง",
+    "เขียนคำบรรยายสินค้าและโพสต์โปรโมชันโดยไม่อวดอ้างเกินจริง",
+    "ทำชุดคำตอบแชตลูกค้า พร้อมกติกาส่งต่อให้คน",
+    "อ่านยอดขายและรีวิว แล้วเลือกสิ่งที่ควรปรับเดือนหน้า",
+    "เขียน SOP งานหลังบ้านและแผนคอนเทนต์ 30 วัน"
+   ],
+   "modules": [
+    {
+     "title": "AI ผู้ช่วยร้าน: ขาย ตอบลูกค้า งานหลังบ้าน",
+     "title_en": "Your shop's AI assistant",
+     "items": [
+      {
+       "src": "content/msme-business-ai.md"
+      }
+     ]
+    },
+    {
+     "title": "ความปลอดภัยของข้อมูลลูกค้า",
+     "title_en": "Customer data safety",
+     "items": [
+      {
+       "src": "content/safety-checklist.md"
+      }
+     ]
+    }
+   ]
   },
   {
    "slug": "ai-health-media",
@@ -521,15 +553,47 @@
    "summary": "AI สำหรับบุคลากรสาธารณสุข: การคัดกรองด้วยภาพ แชตบอตบริการประชาชน และการใช้ข้อมูลอย่างปลอดภัยตาม PDPA จากงานวิจัยและระบบที่ใช้งานจริง",
    "level": "กลาง",
    "audience": "บุคลากรสาธารณสุข · นักวิจัย",
-   "duration": "",
-   "access": "",
+   "duration": "6 Prompts (HC1–HC6) + Checklist",
+   "access": "free",
    "status": "soon",
    "price": null,
    "cover": "",
    "featured": false,
-   "skills": [],
-   "outcomes": [],
-   "modules": []
+   "skills": [
+    "De-identification",
+    "Health Literacy",
+    "Chatbot Design",
+    "AI Screening Evaluation",
+    "Research Summary",
+    "PDPA"
+   ],
+   "outcomes": [
+    "ลบข้อมูลระบุตัวตนก่อนใช้ AI ทุกครั้ง",
+    "เขียนสื่อสุขภาพภาษาง่ายที่ตรวจกับแหล่งข้อมูลได้",
+    "ออกแบบแชตบอตตอบคำถามประชาชน พร้อมกฎส่งต่อเจ้าหน้าที่",
+    "ตั้งคำถามและอ่านค่า Sensitivity/Specificity ก่อนนำ AI คัดกรองด้วยภาพมาใช้",
+    "สรุปงานวิจัยและข้อมูลรวมเพื่อประชุมทีม"
+   ],
+   "modules": [
+    {
+     "title": "AI ในงานสาธารณสุข",
+     "title_en": "AI in health work",
+     "items": [
+      {
+       "src": "content/health-ai-practice.md"
+      }
+     ]
+    },
+    {
+     "title": "ความปลอดภัย จริยธรรม และ PDPA",
+     "title_en": "Safety, ethics & PDPA",
+     "items": [
+      {
+       "src": "content/safety-checklist.md"
+      }
+     ]
+    }
+   ]
   },
   {
    "slug": "ai-citizen-safety",
@@ -627,15 +691,56 @@
    "summary": "รู้เท่าทันข่าวปลอม Deepfake และมิจฉาชีพออนไลน์ ตรวจสอบข้อมูลจาก AI และปกป้องข้อมูลส่วนบุคคล",
    "level": "เริ่มต้น",
    "audience": "ประชาชนทั่วไป · ครู · ชุมชน",
-   "duration": "",
-   "access": "",
+   "duration": "6 Prompts (DC1–DC6) + เกม + Checklist",
+   "access": "free",
    "status": "soon",
    "price": null,
    "cover": "",
    "featured": false,
-   "skills": [],
-   "outcomes": [],
-   "modules": []
+   "skills": [
+    "Fact Check",
+    "Scam Awareness",
+    "Deepfake",
+    "Privacy",
+    "AI Answer Review",
+    "Community Teaching"
+   ],
+   "outcomes": [
+    "ตรวจข่าวหรือโพสต์ที่ส่งต่อกันมาก่อนแชร์",
+    "ดูออกว่าข้อความหรือสายโทรเข้ามีลักษณะของมิจฉาชีพ",
+    "ตรวจภาพ เสียง และวิดีโอที่อาจถูกสร้างด้วย AI",
+    "เช็กความเป็นส่วนตัวก่อนโพสต์",
+    "ถ่ายทอดวิธีป้องกันให้ผู้สูงอายุและคนในชุมชน"
+   ],
+   "modules": [
+    {
+     "title": "รู้ทันข่าวปลอม Deepfake และมิจฉาชีพ",
+     "title_en": "Fake news, deepfakes & scams",
+     "items": [
+      {
+       "src": "content/citizen-digital-safety.md"
+      }
+     ]
+    },
+    {
+     "title": "ฝึกจับผิด AI",
+     "title_en": "Spot the AI mistake",
+     "items": [
+      {
+       "activity": "bug-spotter"
+      }
+     ]
+    },
+    {
+     "title": "Checklist ความปลอดภัย",
+     "title_en": "Safety checklist",
+     "items": [
+      {
+       "src": "content/safety-checklist.md"
+      }
+     ]
+    }
+   ]
   },
   {
    "slug": "ai-gov-everyday-work",

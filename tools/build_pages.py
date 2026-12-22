@@ -198,8 +198,12 @@ def count_cards(md):
 
 base = os.path.join(ROOT, *CAT["content_base"].strip("/").split("/"))
 manifest = json.load(open(os.path.join(base, "content", "manifest.json"), encoding="utf-8"))
+# a pack used only by "soon" (draft) courses is hidden from the Prompt Library, so it is not counted either
+used = lambda opened: {it["src"] for c in courses if (c.get("status") != "soon") == opened
+                       for md in c.get("modules", []) for it in md["items"] if it.get("src")}
+draft_only = used(False) - used(True)
 prompts = sum(count_cards(open(os.path.join(base, *m["file"].split("/")), encoding="utf-8").read())
-              for m in manifest if m.get("library"))
+              for m in manifest if m.get("library") and m["file"] not in draft_only)
 stats = {"courses": len(courses), "tracks": len(tracks), "open": sum(c.get("status") != "soon" for c in courses), "prompts": prompts}
 with open(os.path.join(ROOT, "courses", "stats.json"), "w", encoding="utf-8", newline="\n") as f:
     json.dump(stats, f, ensure_ascii=False, indent=1)

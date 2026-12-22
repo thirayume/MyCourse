@@ -296,7 +296,7 @@ async function initSidebar(){
     const res=await fetch('content/manifest.json?t='+Date.now());
     if(!res.ok)throw new Error('manifest load failed'); manifest=await res.json();
     const ord=x=>Number.isFinite(Number(x.order))?Number(x.order):999; manifest.sort((a,b)=>ord(a)-ord(b));
-    const items=manifest;
+    const items=manifest.filter(x=>!x.draft);   // draft = lesson file of a course that is not open yet
     const list=$('dynamic-doc-list'); list.innerHTML='';
     let lastGroup='';
     items.forEach((item,index)=>{

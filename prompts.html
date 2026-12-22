@@ -260,8 +260,12 @@ window.addEventListener("site:lang", () => { if (cards.length) { renderChips(); 
       label: m.title.replace(/^(Extension|BONUS)\s+[—–-]\s+/i, "").replace(/\s+[—–-]\s+/, " · "), tags: m.tags || [], tracks: m.tracks || []
     }));
     const cat = await SITE.catalog();
-    courses = cat.courses.slice().sort((a, b) => TR_ORDER.indexOf(a.track) - TR_ORDER.indexOf(b.track) || a.order - b.order);
-    courses.forEach(c => c.modules.forEach(m => m.items.forEach(it => { if (it.src) (byFile[it.src] = byFile[it.src] || []).push(c); })));
+    /* only open courses feed the library; a pack used solely by "soon" (draft) courses stays hidden until one opens */
+    const draftOnly = new Set();
+    cat.courses.forEach(c => c.modules.forEach(m => m.items.forEach(it => { if (it.src && c.status === "soon") draftOnly.add(it.src); })));
+    courses = cat.courses.filter(c => c.status !== "soon").sort((a, b) => TR_ORDER.indexOf(a.track) - TR_ORDER.indexOf(b.track) || a.order - b.order);
+    courses.forEach(c => c.modules.forEach(m => m.items.forEach(it => { if (it.src) { draftOnly.delete(it.src); (byFile[it.src] = byFile[it.src] || []).push(c); } })));
+    packs = packs.filter(p => !draftOnly.has(p.file));
     const texts = await Promise.all(packs.map(p => fetch(COURSE + p.file, { cache: "no-cache" }).then(r => r.ok ? r.text() : "")));
     cards = packs.flatMap((p, i) => parsePack(texts[i], p));
   } catch (err) { console.error(err); document.getElementById("count").textContent = t("p.err"); return; }

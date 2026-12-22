@@ -110,7 +110,7 @@ html[data-theme="light"] .tile--gov .tile-ic{color:#2F5161}
 .lms-syl summary::-webkit-details-marker{display:none}
 .lms-syl summary small{color:var(--mut);font-weight:400;font-size:13px;white-space:nowrap}
 .lms-syl ol{list-style:none;margin:0;padding:0 10px 10px}
-.lms-syl li a{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;color:var(--soft);font-size:14.5px;line-height:1.45}
+.lms-syl li a,.lms-syl__item{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;color:var(--soft);font-size:14.5px;line-height:1.45}
 .lms-syl li a:hover{background:rgba(133,206,209,.10);color:var(--ink)}
 .lms-syl li .ic{color:var(--mut);margin-top:1px}
 .lms-syl li.is-done .ic{color:var(--accent)}

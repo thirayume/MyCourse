@@ -87,8 +87,8 @@
     home: function () { return SITE.url("./"); },
     catalog: function (q) { return SITE.url("courses/") + (q || ""); },
     track: function (k) { return SITE.url("tracks/" + k + "/"); },
-    course: function (c) { return SITE.url("courses/" + c.slug + "/"); },
-    learn: function (c, key) { return SITE.url("learn/") + "?c=" + encodeURIComponent(c.slug) + (key ? "&l=" + encodeURIComponent(key) : ""); },
+    course: function (c) { return SITE.url("courses/" + c.slug + "/") + (PREVIEW && !isOpen(c) ? "?preview=1" : ""); },
+    learn: function (c, key) { return SITE.url("learn/") + "?c=" + encodeURIComponent(c.slug) + (key ? "&l=" + encodeURIComponent(key) : "") + (PREVIEW && !isOpen(c) ? "&preview=1" : ""); },
     content: function (p) { return SITE.url((CAT ? CAT.content_base : "courses/smart-teacher-day0/") + (p || "")); },
     cover: function (c) { return /^https?:/.test(c.cover) ? c.cover : U.content(c.cover); }
   };
@@ -97,6 +97,8 @@
   var trackOf = function (k) { return (CAT.tracks.filter(function (x) { return x.k === k; })[0]) || { k: k, name: k, th: k }; };
   var trName = function (tr) { return en() ? tr.name : tr.th; };
   var isOpen = function (c) { return c.status !== "soon"; };
+  /* ?preview=1 lets the author read a "soon" course's drafted lessons before it opens */
+  var PREVIEW = /[?&]preview=1(&|$)/.test(location.search);
 
   /* ---------- progress (localStorage) ---------- */
   var PKEY = "lms.progress.v1";
@@ -341,7 +343,8 @@
       $("#lsyl", el).innerHTML = mods.map(function (m, i) {
         return '<details class="aq-glass"' + (i < 2 ? " open" : "") + "><summary><span>" + esc(m.title) + "</span><small>" + t("l.lessons", m.lessons.length) + "</small></summary><ol>" +
           m.lessons.map(function (l) { n++; var done = p.done[l.key]; if (done) d++;
-            return '<li class="' + (done ? "is-done" : "") + '"><a href="' + U.learn(c, l.key) + '">' + svg(done ? "check" : l.activity ? "act" : "doc") + "<span>" + esc(l.title) + "</span></a></li>"; }).join("") +
+            var tag = isOpen(c) || PREVIEW ? ['<a href="' + U.learn(c, l.key) + '">', "</a>"] : ['<span class="lms-syl__item">', "</span>"];
+            return '<li class="' + (done ? "is-done" : "") + '">' + tag[0] + svg(done ? "check" : l.activity ? "act" : "doc") + "<span>" + esc(l.title) + "</span>" + tag[1] + "</li>"; }).join("") +
           "</ol></details>";
       }).join("");
       $("#lfact-n", el).textContent = en() ? "Lessons" : "บทเรียน";
@@ -375,7 +378,7 @@
     if (!c) { el.innerHTML = '<div class="lp-msg">' + t("l.notfound") + ' · <a href="' + U.catalog() + '">' + t("l.all") + "</a></div>"; return; }
     var tr = trackOf(c.track);
     document.title = title(c) + " | My Courses";
-    if (!c.modules.length || !isOpen(c)) { location.replace(U.course(c)); return; }
+    if (!c.modules.length || (!isOpen(c) && !PREVIEW)) { location.replace(U.course(c)); return; }
     el.innerHTML = '<header class="lp-bar aq-glass">' +
         '<a class="lp-home" href="' + U.home() + '" title="' + esc(t("l.home")) + '"><i class="aq-dot"></i><span>' + t("l.home") + "</span></a>" +
         '<nav class="lp-crumbs" aria-label="breadcrumb"><a href="' + U.track(tr.k) + '">' + esc(tr.name) + '</a><span aria-hidden="true">›</span><a href="' + U.course(c) + '">' + esc(title(c)) + "</a></nav>" +
