@@ -28,12 +28,12 @@ html[lang="th"] .site-hero h1{line-height:1.2}
 
 /* course cards */
 .course{padding:0;overflow:hidden}
-.course .cover{display:grid;place-items:center;aspect-ratio:16/9;margin:8px 8px 0;border-radius:14px;overflow:hidden;position:relative;
+:is(.course,.lms-facts,.lms-myrow) .cover{display:grid;place-items:center;aspect-ratio:16/9;margin:8px 8px 0;border-radius:14px;overflow:hidden;position:relative;
   background:radial-gradient(120% 120% at 80% 0%,rgba(184,242,245,.35),transparent 55%),linear-gradient(140deg,#0F3A46,#0A2530 60%,#06131A)}
-html[data-theme="light"] .course .cover{background:radial-gradient(120% 120% at 80% 0%,rgba(255,255,255,.9),transparent 55%),linear-gradient(140deg,#BFE7EA,#D9F1F3 60%,#EEF9FA)}
-.course .cover span{font-weight:600;font-size:15px;letter-spacing:.12em;color:var(--aq-cyan);text-align:center;padding:0 18px}
-html[data-theme="light"] .course .cover span{color:#1C7479}
-.course .cover img{width:100%;height:100%;object-fit:cover}
+html[data-theme="light"] :is(.course,.lms-facts,.lms-myrow) .cover{background:radial-gradient(120% 120% at 80% 0%,rgba(255,255,255,.9),transparent 55%),linear-gradient(140deg,#BFE7EA,#D9F1F3 60%,#EEF9FA)}
+:is(.course,.lms-facts,.lms-myrow) .cover span{font-weight:600;font-size:15px;letter-spacing:.12em;color:var(--aq-cyan);text-align:center;padding:0 18px}
+html[data-theme="light"] :is(.course,.lms-facts,.lms-myrow) .cover span{color:#1C7479}
+:is(.course,.lms-facts,.lms-myrow) .cover img{width:100%;height:100%;object-fit:cover}
 .course .body{padding:18px 22px 22px;display:flex;flex-direction:column;flex:1}
 .course h2 a:hover{color:var(--accent)}
 
@@ -72,16 +72,36 @@ html[data-theme="light"] .course .cover span{color:#1C7479}
 .track-head .aq-lead{margin:0;text-align:left}
 .track-sec .site-grid{padding:18px 0 28px}
 #grid > .track-sec:last-child .site-grid{padding-bottom:90px}
-.course .cover span small{display:block;margin-bottom:8px;font-size:11px;letter-spacing:.16em;opacity:.75}
-.course .cover--msme{background:linear-gradient(140deg,#0E3B44,#1E6B70 55%,#3E8E92)}
-.course .cover--health{background:linear-gradient(140deg,#3A1F2B,#8A4B57 55%,#EDAFAD)}
-.course .cover--edu{background:linear-gradient(140deg,#0B2A44,#24527A 55%,#85CED1)}
-.course .cover--citizen{background:linear-gradient(140deg,#1C2340,#46508A 55%,#9AA8D8)}
-.course .cover--gov{background:linear-gradient(140deg,#102A3A,#2F5161 55%,#B7C9C4)}
-.course .cover[class*="cover--"] span{color:#F2FBFB}
-html[data-theme="light"] .course .cover--msme{background:linear-gradient(140deg,#BFE7EA,#DDF2F1 60%,#F4FBFA)}
-html[data-theme="light"] .course .cover--health{background:linear-gradient(140deg,#F6D3D1,#FBE6E3 60%,#FFF6F3)}
-html[data-theme="light"] .course .cover--edu{background:linear-gradient(140deg,#C9E2F2,#E1EFF8 60%,#F5FAFD)}
-html[data-theme="light"] .course .cover--citizen{background:linear-gradient(140deg,#D6DCF2,#E8ECF8 60%,#F7F8FD)}
-html[data-theme="light"] .course .cover--gov{background:linear-gradient(140deg,#D5E3DF,#E8F0EC 60%,#F7FAF8)}
-html[data-theme="light"] .course .cover[class*="cover--"] span{color:#102A3A}
+:is(.course,.lms-facts,.lms-myrow) .cover span small{display:block;margin-bottom:8px;font-size:11px;letter-spacing:.16em;opacity:.75}
+:is(.course,.lms-facts,.lms-myrow) .cover--msme{background:linear-gradient(140deg,#0E3B44,#1E6B70 55%,#3E8E92)}
+:is(.course,.lms-facts,.lms-myrow) .cover--health{background:linear-gradient(140deg,#3A1F2B,#8A4B57 55%,#EDAFAD)}
+:is(.course,.lms-facts,.lms-myrow) .cover--edu{background:linear-gradient(140deg,#0B2A44,#24527A 55%,#85CED1)}
+:is(.course,.lms-facts,.lms-myrow) .cover--citizen{background:linear-gradient(140deg,#1C2340,#46508A 55%,#9AA8D8)}
+:is(.course,.lms-facts,.lms-myrow) .cover--gov{background:linear-gradient(140deg,#102A3A,#2F5161 55%,#B7C9C4)}
+:is(.course,.lms-facts,.lms-myrow) .cover[class*="cover--"] span{color:#F2FBFB}
+html[data-theme="light"] :is(.course,.lms-facts,.lms-myrow) .cover--msme{background:linear-gradient(140deg,#BFE7EA,#DDF2F1 60%,#F4FBFA)}
+html[data-theme="light"] :is(.course,.lms-facts,.lms-myrow) .cover--health{background:linear-gradient(140deg,#F6D3D1,#FBE6E3 60%,#FFF6F3)}
+html[data-theme="light"] :is(.course,.lms-facts,.lms-myrow) .cover--edu{background:linear-gradient(140deg,#C9E2F2,#E1EFF8 60%,#F5FAFD)}
+html[data-theme="light"] :is(.course,.lms-facts,.lms-myrow) .cover--citizen{background:linear-gradient(140deg,#D6DCF2,#E8ECF8 60%,#F7F8FD)}
+html[data-theme="light"] :is(.course,.lms-facts,.lms-myrow) .cover--gov{background:linear-gradient(140deg,#D5E3DF,#E8F0EC 60%,#F7FAF8)}
+html[data-theme="light"] :is(.course,.lms-facts,.lms-myrow) .cover[class*="cover--"] span{color:#102A3A}
+
+/* ---------- LMS top bar: mega menu under "All courses" ---------- */
+.site-mega-wrap{position:relative;display:flex;align-items:center}
+.site-mega{position:absolute;top:calc(100% + 24px);left:50%;transform:translate(-30%,6px);width:min(1000px,94vw);padding:18px 18px 12px;
+  border-radius:18px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:70;background:var(--glass-strong)}
+.site-mega::before{content:"";position:absolute;left:0;right:0;top:-26px;height:26px}
+.site-mega-wrap:hover .site-mega,.site-mega-wrap:focus-within .site-mega{opacity:1;pointer-events:auto;transform:translate(-30%,0)}
+.site-mega:empty{display:none}
+.site-mega__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.site-mega__col{display:flex;flex-direction:column;gap:2px;min-width:0}
+.aq-nav .site-mega a{white-space:normal}
+.aq-nav .site-mega a.site-mega__tr{display:flex;flex-direction:column;padding:8px 10px;border-radius:12px;background:rgba(133,206,209,.10);margin-bottom:4px}
+.site-mega__tr b{font-weight:600;color:var(--ink);font-size:14.5px}
+.site-mega__tr small{color:var(--mut);font-size:12px}
+.aq-nav .site-mega a.site-mega__c{font-size:13.5px;line-height:1.4;padding:6px 10px;border-radius:10px;color:var(--soft)}
+.aq-nav .site-mega a.site-mega__c:hover{background:rgba(133,206,209,.10);color:var(--ink)}
+.site-mega__c i{font-style:normal;font-size:11px;color:var(--mut)}
+.aq-nav .site-mega a.site-mega__all{display:block;text-align:right;margin-top:10px;padding:8px 10px;color:var(--accent);font-weight:500}
+.aq-nav .site-mega a::after{display:none}
+@media (max-width:1100px){.site-mega{display:none}.site-mega-wrap{display:contents}}

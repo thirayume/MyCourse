@@ -1,0 +1,767 @@
+{
+ "version": 1,
+ "content_base": "courses/smart-teacher-day0/",
+ "line": "https://lin.ee/O83WAG3",
+ "tracks": [
+  {
+   "k": "msme",
+   "name": "AI for MSME",
+   "th": "AI สำหรับธุรกิจ MSME",
+   "icon": "store",
+   "d_th": "การตลาด แบรนด์ คอนเทนต์ Landing Page และเพลง/วิดีโอสำหรับธุรกิจขนาดเล็ก",
+   "d_en": "Marketing, branding, content, landing pages and music/video for small businesses."
+  },
+  {
+   "k": "health",
+   "name": "AI for Healthcare",
+   "th": "AI สำหรับงานสาธารณสุข",
+   "icon": "heart",
+   "d_th": "สื่อสุขศึกษาด้วย AI และการใช้ข้อมูลสุขภาพอย่างปลอดภัยตาม PDPA",
+   "d_en": "Health-education media with AI and safe, PDPA-aware use of health data."
+  },
+  {
+   "k": "edu",
+   "name": "AI for Edu",
+   "th": "AI เพื่อการศึกษา",
+   "icon": "school",
+   "d_th": "ครูและนักเรียน: แผนการสอน เกม AR สื่อการสอน งานบริหารสถานศึกษาและวัดผล",
+   "d_en": "Teachers and students: lesson plans, games, AR, teaching media, school admin and assessment."
+  },
+  {
+   "k": "citizen",
+   "name": "AI for Digital Citizen",
+   "th": "พลเมืองดิจิทัล",
+   "icon": "shield",
+   "d_th": "รู้เท่าทัน AI ตรวจข้อเท็จจริง ภัยออนไลน์ และการปกป้องข้อมูลส่วนบุคคล",
+   "d_en": "AI literacy, fact-checking, online scams and personal-data protection."
+  },
+  {
+   "k": "gov",
+   "name": "AI for Government",
+   "th": "AI สำหรับงานภาครัฐ",
+   "icon": "landmark",
+   "d_th": "หนังสือราชการ รายงานการประชุม สรุปเพื่อผู้บริหาร และการกำกับงานด้วย AI",
+   "d_en": "Official letters, meeting minutes, executive briefs and oversight with AI."
+  }
+ ],
+ "courses": [
+  {
+   "slug": "day0-workshop",
+   "track": "edu",
+   "order": 100,
+   "title": "SMART TEACHER SMART KIDS WITH AI — Day 0",
+   "title_en": "Smart Teacher, Smart Kids with AI — Day 0",
+   "summary": "Workshop 4 ชั่วโมงสำหรับครูและนักเรียนแกนนำ: ใช้ AI อย่างปลอดภัย เขียน Prompt สร้างเรื่องเล่าด้วยภาพ เกมบนเว็บ และ AR Challenge พร้อมเกม AI Bug Spotter และห้องเรียนสด",
+   "level": "เริ่มต้น",
+   "audience": "ครู · นักเรียนแกนนำ",
+   "duration": "4 ชั่วโมง · 6 Missions",
+   "access": "free",
+   "status": "open",
+   "price": null,
+   "cover": "assets/day0/01-workshop-map.png",
+   "featured": true,
+   "skills": [],
+   "outcomes": [
+    "ใช้ AI อย่างปลอดภัยและตรวจสอบข้อเท็จจริงก่อนเชื่อ",
+    "เขียน Prompt ด้วยสูตร R-C-T-F-C ปรับตามวัยผู้เรียน",
+    "สร้างเรื่องเล่าด้วยภาพ เกมบนเว็บ และ AR Challenge ได้เองใน 4 ชั่วโมง",
+    "พาห้องเรียนเล่น AI Bug Spotter และสอนต่อ (Teach Back)"
+   ],
+   "modules": [
+    {
+     "title": "คู่มือ Workshop",
+     "title_en": "Workshop guide",
+     "items": [
+      {
+       "src": "content/day0.md"
+      }
+     ]
+    },
+    {
+     "title": "Mission 1 — AI Safety",
+     "title_en": "Mission 1 — AI Safety",
+     "items": [
+      {
+       "src": "content/prompt-safety-pack.md"
+      }
+     ]
+    },
+    {
+     "title": "Mission 2 — Prompt Power",
+     "title_en": "Mission 2 — Prompt Power",
+     "items": [
+      {
+       "src": "content/prompt-cards.md"
+      }
+     ]
+    },
+    {
+     "title": "Mission 3 — Visual Story",
+     "title_en": "Mission 3 — Visual Story",
+     "items": [
+      {
+       "src": "content/prompt-visual-story-pack.md"
+      }
+     ]
+    },
+    {
+     "title": "Mission 4 — Web Game",
+     "title_en": "Mission 4 — Web Game",
+     "items": [
+      {
+       "src": "content/prompt-game-pack.md"
+      }
+     ]
+    },
+    {
+     "title": "Mission 5 — AR Challenge",
+     "title_en": "Mission 5 — AR Challenge",
+     "items": [
+      {
+       "src": "content/prompt-ar-pack.md"
+      },
+      {
+       "activity": "ar-lab"
+      }
+     ]
+    },
+    {
+     "title": "Mission 6 — Test & Teach Back",
+     "title_en": "Mission 6 — Test & Teach Back",
+     "items": [
+      {
+       "src": "content/prompt-review-pack.md"
+      },
+      {
+       "activity": "bug-spotter"
+      }
+     ]
+    },
+    {
+     "title": "สำหรับวิทยากร",
+     "title_en": "For facilitators",
+     "items": [
+      {
+       "src": "content/facilitator-guide.md"
+      },
+      {
+       "src": "content/safety-checklist.md"
+      }
+     ]
+    }
+   ],
+   "app": "courses/smart-teacher-day0/"
+  },
+  {
+   "slug": "ai-edu-teaching",
+   "track": "edu",
+   "order": 110,
+   "title": "ครูยุค AI — แผนการสอน ใบงาน ข้อสอบ",
+   "title_en": "AI for Teachers — Lessons, Worksheets & Exams",
+   "summary": "วางแผนบทเรียน Active Learning คิดกิจกรรม สร้างใบงานและข้อสอบ ตรวจงานจากภาพ และร่างรายงานถึงผู้ปกครอง พร้อม Starter Prompt Cards 8 ใบ",
+   "level": "เริ่มต้น",
+   "audience": "ครูผู้สอน · บุคลากรทางการศึกษา",
+   "duration": "14 Prompts",
+   "access": "free",
+   "status": "open",
+   "price": null,
+   "cover": "assets/day0/02-prompt-formula.png",
+   "featured": false,
+   "skills": [],
+   "outcomes": [
+    "วางแผนบทเรียน Active Learning และกิจกรรมได้เร็วขึ้น",
+    "สร้างใบงาน ข้อสอบ และตรวจงานจากภาพด้วย AI",
+    "ร่างรายงานถึงผู้ปกครองอย่างสุภาพและถูกต้อง"
+   ],
+   "modules": [
+    {
+     "title": "Prompt สำหรับครูผู้สอน",
+     "title_en": "Prompts for teachers",
+     "items": [
+      {
+       "src": "content/edu-teaching.md"
+      }
+     ]
+    },
+    {
+     "title": "Starter Prompt Cards",
+     "title_en": "Starter prompt cards",
+     "items": [
+      {
+       "src": "content/prompt-cards.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ai-edu-learning-games",
+   "track": "edu",
+   "order": 120,
+   "title": "สร้างเกมการเรียนรู้และ AR ด้วย AI",
+   "title_en": "Learning Games & AR with AI",
+   "summary": "สร้างเกมบนเว็บ 13 แบบ AR Challenge 8 แบบ แล้วทดสอบ ตรวจความเหมาะสมกับวัย และสอนต่อ (Teach Back) ด้วย Prompt ที่ใช้ได้ทันที",
+   "level": "เริ่มต้น–กลาง",
+   "audience": "ครู · นักเรียนแกนนำ · ผู้สอน STEM",
+   "duration": "28 Prompts (G01–G13, AR01–AR08, R01–R07)",
+   "access": "free",
+   "status": "open",
+   "price": null,
+   "cover": "assets/day0/03-ar-game-loop.png",
+   "featured": true,
+   "skills": [],
+   "outcomes": [
+    "ออกแบบเกมการเรียนรู้ 13 รูปแบบจาก Learning Goal",
+    "สร้าง AR Challenge ด้วยกล้องและท่าทางมือ",
+    "ทดสอบ UX ความเหมาะสมกับวัย และสอนต่อ"
+   ],
+   "modules": [
+    {
+     "title": "เกมการเรียนรู้บนเว็บ",
+     "title_en": "Web learning games",
+     "items": [
+      {
+       "src": "content/prompt-game-pack.md"
+      }
+     ]
+    },
+    {
+     "title": "AR Challenge",
+     "title_en": "AR challenge",
+     "items": [
+      {
+       "src": "content/prompt-ar-pack.md"
+      },
+      {
+       "activity": "ar-lab"
+      }
+     ]
+    },
+    {
+     "title": "ทดสอบและสอนต่อ",
+     "title_en": "Test & teach back",
+     "items": [
+      {
+       "src": "content/prompt-review-pack.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ai-edu-visual-story",
+   "track": "edu",
+   "order": 130,
+   "title": "ตัวละคร Storyboard และวิดีโอการสอน",
+   "title_en": "Characters, Storyboards & Teaching Videos",
+   "summary": "สร้างมาสคอตการเรียนรู้ ตัวละคร 3 มิติ Storyboard 6–12 ฉาก ภาพแบบภาพยนตร์ และแปลงภาพเป็นวิดีโอ โดยคุมความต่อเนื่องของตัวละคร",
+   "level": "เริ่มต้น",
+   "audience": "ครู · นักเรียน · ผู้ผลิตสื่อการสอน",
+   "duration": "9 Prompts (V01–V09)",
+   "access": "free",
+   "status": "open",
+   "price": null,
+   "cover": "assets/day0/04-challenge-cards.png",
+   "featured": false,
+   "skills": [],
+   "outcomes": [
+    "สร้างมาสคอตและตัวละครที่หน้าตาคงที่ทุกฉาก",
+    "วาง Storyboard 6–12 ฉาก",
+    "แปลงภาพนิ่งเป็นวิดีโอการสอน"
+   ],
+   "modules": [
+    {
+     "title": "ตัวละคร Storyboard และวิดีโอ",
+     "title_en": "Characters, storyboards & video",
+     "items": [
+      {
+       "src": "content/prompt-visual-story-pack.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ai-edu-school-admin",
+   "track": "edu",
+   "order": 140,
+   "title": "งานบริหารสถานศึกษาและวัดผลด้วย AI",
+   "title_en": "School Administration & Assessment with AI",
+   "summary": "ร่างบันทึกข้อความ ออกแบบโครงการ สรุปรายงานการประชุมครู วิเคราะห์ผลสัมฤทธิ์ และออกข้อสอบเชิงวิพากษ์",
+   "level": "เริ่มต้น",
+   "audience": "ครู · ผู้บริหารสถานศึกษา · ฝ่ายวิชาการ",
+   "duration": "5 Prompts",
+   "access": "free",
+   "status": "open",
+   "price": null,
+   "cover": "",
+   "featured": false,
+   "skills": [],
+   "outcomes": [
+    "ร่างบันทึกข้อความและโครงการสถานศึกษา",
+    "สรุปรายงานการประชุมครู",
+    "วิเคราะห์ผลสัมฤทธิ์และออกข้อสอบเชิงวิพากษ์"
+   ],
+   "modules": [
+    {
+     "title": "งานบริหารและสนับสนุน",
+     "title_en": "Administration & support",
+     "items": [
+      {
+       "src": "content/edu-school-admin.md"
+      }
+     ]
+    },
+    {
+     "title": "งานวิชาการและวัดผล",
+     "title_en": "Academics & assessment",
+     "items": [
+      {
+       "src": "content/edu-assessment.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ai-msme-brand-strategy",
+   "track": "msme",
+   "order": 110,
+   "title": "กลยุทธ์แบรนด์และคอนเทนต์ด้วย AI",
+   "title_en": "Brand Strategy & Content with AI",
+   "summary": "วิจัยตลาดและคู่แข่ง สร้าง Business Brain, Positioning, Persona, Pain Point, USP แล้วต่อยอดเป็นคอนเทนต์ขาย KV และ Brand Jingle พร้อมข้อมูลจำลองร้าน BaanBrew ให้ฝึกตาม",
+   "level": "เริ่มต้น–กลาง",
+   "audience": "เจ้าของธุรกิจ · ผู้ประกอบการ SME · ทีมการตลาด",
+   "duration": "15 Prompts (M00–M14)",
+   "access": "free",
+   "status": "open",
+   "price": null,
+   "cover": "assets/examples/marketing-product-mock-baanbrew.png",
+   "featured": true,
+   "skills": [],
+   "outcomes": [
+    "วิจัยตลาดและคู่แข่งด้วย AI ที่ค้นเว็บได้",
+    "สร้าง Positioning, Persona, Pain Point และ USP",
+    "ต่อยอดเป็นคอนเทนต์ขาย KV และ Brand Jingle"
+   ],
+   "modules": [
+    {
+     "title": "กลยุทธ์แบรนด์และคอนเทนต์",
+     "title_en": "Brand strategy & content",
+     "items": [
+      {
+       "src": "content/prompt-marketing-brand-pack.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ai-msme-landing-page",
+   "track": "msme",
+   "order": 120,
+   "title": "Landing Page ธุรกิจด้วย Claude Artifacts",
+   "title_en": "Business Landing Pages with Claude Artifacts",
+   "summary": "จาก Brand Brief สู่ Landing Page ที่ใช้งานได้จริง: Master Prompt, Claude Artifacts, Responsive QA และนำขึ้น GitHub Pages พร้อมตัวอย่างร้านกาแฟ Aroma",
+   "level": "เริ่มต้น–กลาง",
+   "audience": "ผู้ประกอบการ · ฟรีแลนซ์ · ทีมการตลาด",
+   "duration": "Prompt WEB01–WEB06",
+   "access": "free",
+   "status": "open",
+   "price": null,
+   "cover": "assets/examples/landing-page/aroma-coffee-hero.svg",
+   "featured": false,
+   "skills": [],
+   "outcomes": [
+    "เปลี่ยน Brand Brief เป็น Master Prompt",
+    "สร้าง Landing Page ด้วย Claude Artifacts",
+    "ตรวจ Responsive และเผยแพร่บน GitHub Pages"
+   ],
+   "modules": [
+    {
+     "title": "Landing Page ด้วย Claude Artifacts",
+     "title_en": "Landing pages with Claude Artifacts",
+     "items": [
+      {
+       "src": "content/prompt-web-landing-pack.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ai-msme-music-video",
+   "track": "msme",
+   "order": 130,
+   "title": "เพลงแบรนด์และ MV ด้วย Suno + Google Flow",
+   "title_en": "Brand Songs & Music Videos with Suno + Google Flow",
+   "summary": "แต่งเพลงแบรนด์ด้วย Suno วาง Character Bible และ Storyboard แล้วสร้าง MV ด้วย Google Flow พร้อมโบนัส Thai Infinite Challenge และ Gemini Skill สำหรับวิดีโอทำอาหาร",
+   "level": "กลาง",
+   "audience": "ผู้ประกอบการ · ครีเอเตอร์ · ทีมคอนเทนต์",
+   "duration": "Prompt MV01–MV10 + Bonus",
+   "access": "free",
+   "status": "open",
+   "price": null,
+   "cover": "",
+   "featured": false,
+   "skills": [
+    "storyboard-cooking-video",
+    "suno-music"
+   ],
+   "outcomes": [
+    "วิเคราะห์เพลงอ้างอิงโดยไม่ลอกงาน",
+    "แต่งเพลงแบรนด์ด้วย Suno",
+    "สร้าง MV ด้วย Google Flow ให้ตัวละครต่อเนื่อง"
+   ],
+   "modules": [
+    {
+     "title": "เพลงและ MV",
+     "title_en": "Song & music video",
+     "items": [
+      {
+       "src": "content/prompt-music-mv-pack.md"
+      }
+     ]
+    },
+    {
+     "title": "Bonus — Google Flow",
+     "title_en": "Bonus — Google Flow",
+     "items": [
+      {
+       "src": "content/prompt-google-flow-bonus.md"
+      }
+     ]
+    },
+    {
+     "title": "Gemini Skills",
+     "title_en": "Gemini Skills",
+     "items": [
+      {
+       "activity": "skills"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ai-for-msme",
+   "track": "msme",
+   "order": 190,
+   "title": "AI สำหรับธุรกิจ MSME",
+   "title_en": "AI for MSME",
+   "summary": "ใช้ Generative AI ทำการตลาด คอนเทนต์ และงานหลังบ้านของธุรกิจขนาดเล็ก ต่อยอดจากประสบการณ์ที่ปรึกษา SME และโครงการ AI for MSME",
+   "level": "เริ่มต้น–กลาง",
+   "audience": "เจ้าของธุรกิจ · ผู้ประกอบการ SME",
+   "duration": "",
+   "access": "",
+   "status": "soon",
+   "price": null,
+   "cover": "",
+   "featured": false,
+   "skills": [],
+   "outcomes": [],
+   "modules": []
+  },
+  {
+   "slug": "ai-health-media",
+   "track": "health",
+   "order": 110,
+   "title": "สื่อสุขศึกษาด้วย AI — Storyboard และวิดีโอ",
+   "title_en": "Health Education Media with AI",
+   "summary": "ออกแบบตัวละคร Storyboard และวิดีโอสื่อสุขภาพสำหรับชุมชนด้วย AI พร้อม Gemini Skill “Storyboard สุขภาพ” และ Checklist ความปลอดภัยข้อมูลตาม PDPA",
+   "level": "เริ่มต้น",
+   "audience": "บุคลากรสาธารณสุข · อสม. · ทีมสื่อสารสุขภาพ",
+   "duration": "9 Prompts + Gemini Skill",
+   "access": "free",
+   "status": "open",
+   "price": null,
+   "cover": "",
+   "featured": true,
+   "skills": [
+    "storyboard-health"
+   ],
+   "outcomes": [
+    "ออกแบบตัวละครและ Storyboard สื่อสุขภาพ",
+    "สร้างวิดีโอสั้นสำหรับชุมชน",
+    "ใช้ข้อมูลสุขภาพอย่างปลอดภัยตาม PDPA"
+   ],
+   "modules": [
+    {
+     "title": "Storyboard และวิดีโอสื่อสุขภาพ",
+     "title_en": "Health storyboards & video",
+     "items": [
+      {
+       "src": "content/prompt-visual-story-pack.md"
+      },
+      {
+       "src": "content/prompt-google-flow-bonus.md"
+      }
+     ]
+    },
+    {
+     "title": "Gemini Skill และ PDPA",
+     "title_en": "Gemini Skill & PDPA",
+     "items": [
+      {
+       "activity": "skills"
+      },
+      {
+       "src": "content/safety-checklist.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ai-in-healthcare",
+   "track": "health",
+   "order": 190,
+   "title": "AI ในงานสาธารณสุข",
+   "title_en": "AI in Healthcare",
+   "summary": "AI สำหรับบุคลากรสาธารณสุข: การคัดกรองด้วยภาพ แชตบอตบริการประชาชน และการใช้ข้อมูลอย่างปลอดภัยตาม PDPA จากงานวิจัยและระบบที่ใช้งานจริง",
+   "level": "กลาง",
+   "audience": "บุคลากรสาธารณสุข · นักวิจัย",
+   "duration": "",
+   "access": "",
+   "status": "soon",
+   "price": null,
+   "cover": "",
+   "featured": false,
+   "skills": [],
+   "outcomes": [],
+   "modules": []
+  },
+  {
+   "slug": "ai-citizen-safety",
+   "track": "citizen",
+   "order": 110,
+   "title": "รู้ทัน AI — ความปลอดภัย ข้อเท็จจริง และ PDPA",
+   "title_en": "AI Safety, Fact-Checking & PDPA",
+   "summary": "ใช้ AI อย่างปลอดภัย แยกข้อเท็จจริงกับการตีความ ปกป้องข้อมูลส่วนบุคคลก่อนพิมพ์ Prompt และ Checklist จริยธรรม/PDPA ก่อนเผยแพร่",
+   "level": "เริ่มต้น",
+   "audience": "ประชาชนทั่วไป · ครู · นักเรียน",
+   "duration": "3 Prompts + Checklist",
+   "access": "free",
+   "status": "open",
+   "price": null,
+   "cover": "assets/day0/05-ai-safety-check.png",
+   "featured": false,
+   "skills": [],
+   "outcomes": [
+    "รู้ว่า AI ตอบผิดได้อย่างไรและตรวจสอบก่อนเชื่อ",
+    "แยกข้อเท็จจริง การตีความ และสมมติฐาน",
+    "ปกป้องข้อมูลส่วนบุคคลก่อนพิมพ์ Prompt"
+   ],
+   "modules": [
+    {
+     "title": "ใช้ AI อย่างปลอดภัย",
+     "title_en": "Using AI safely",
+     "items": [
+      {
+       "src": "content/prompt-safety-pack.md"
+      },
+      {
+       "src": "content/safety-checklist.md"
+      }
+     ]
+    },
+    {
+     "title": "ฝึกจับผิด AI",
+     "title_en": "Spot the AI mistakes",
+     "items": [
+      {
+       "activity": "bug-spotter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ai-citizen-bug-spotter",
+   "track": "citizen",
+   "order": 120,
+   "title": "เกม AI Bug Spotter — จับผิด AI และ Phishing",
+   "title_en": "AI Bug Spotter — Spot AI Errors & Phishing",
+   "summary": "เกมฝึกจับผิดคำตอบ AI ที่มั่ว (Hallucination) และอีเมลหลอกลวง เล่นคนเดียวหรือเปิดห้องเรียนสดด้วย PIN/QR ให้ทั้งห้องแข่งกัน",
+   "level": "เริ่มต้น",
+   "audience": "นักเรียน · ครู · ประชาชนทั่วไป",
+   "duration": "เกม · เล่นคนเดียว / ห้องเรียนสด",
+   "access": "free",
+   "status": "open",
+   "price": null,
+   "cover": "assets/game/hallucination-classroom.svg",
+   "featured": true,
+   "skills": [],
+   "outcomes": [
+    "ฝึกจับคำตอบ AI ที่มั่ว (Hallucination)",
+    "แยกอีเมลหลอกลวง (Phishing)",
+    "เปิดห้องเรียนสดให้ทั้งห้องแข่งกัน"
+   ],
+   "modules": [
+    {
+     "title": "เล่นเกม AI Bug Spotter",
+     "title_en": "Play AI Bug Spotter",
+     "items": [
+      {
+       "activity": "bug-spotter"
+      }
+     ]
+    },
+    {
+     "title": "Prompt ตรวจความปลอดภัย",
+     "title_en": "Safety-check prompts",
+     "items": [
+      {
+       "src": "content/prompt-safety-pack.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "digital-citizen-ai-safety",
+   "track": "citizen",
+   "order": 190,
+   "title": "พลเมืองดิจิทัลและความปลอดภัยในยุค AI",
+   "title_en": "Digital Citizenship & AI Safety",
+   "summary": "รู้เท่าทันข่าวปลอม Deepfake และมิจฉาชีพออนไลน์ ตรวจสอบข้อมูลจาก AI และปกป้องข้อมูลส่วนบุคคล",
+   "level": "เริ่มต้น",
+   "audience": "ประชาชนทั่วไป · ครู · ชุมชน",
+   "duration": "",
+   "access": "",
+   "status": "soon",
+   "price": null,
+   "cover": "",
+   "featured": false,
+   "skills": [],
+   "outcomes": [],
+   "modules": []
+  },
+  {
+   "slug": "ai-gov-everyday-work",
+   "track": "gov",
+   "order": 110,
+   "title": "AI ผู้ช่วยงานประจำ — เสียง ภาพ และรายงานเหตุ",
+   "title_en": "AI for Everyday Public-Sector Work",
+   "summary": "สั่งงานด้วยเสียงเพื่อวางแผน ถ่ายภาพเอกสารให้ AI สรุป และแปลงสิ่งที่พบเป็นรายงานแจ้งเหตุ ระดับ “พร้อมใช้” สำหรับบุคลากรทั่วไป",
+   "level": "เริ่มต้น",
+   "audience": "บุคลากรภาครัฐ · เจ้าหน้าที่สำนักงาน",
+   "duration": "3 Prompts (A1–A3)",
+   "access": "free",
+   "status": "open",
+   "price": null,
+   "cover": "assets/examples/mock-document-photo.png",
+   "featured": false,
+   "skills": [],
+   "outcomes": [
+    "สั่งงานด้วยเสียงเพื่อวางแผน",
+    "ให้ AI สรุปเอกสารจากภาพถ่าย",
+    "แปลงสิ่งที่พบเป็นรายงานแจ้งเหตุ"
+   ],
+   "modules": [
+    {
+     "title": "ผู้ช่วยงานประจำ",
+     "title_en": "Everyday assistant",
+     "items": [
+      {
+       "src": "content/gov-everyday-work.md"
+      }
+     ]
+    },
+    {
+     "title": "ความปลอดภัยของข้อมูล",
+     "title_en": "Data safety",
+     "items": [
+      {
+       "src": "content/safety-checklist.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ai-gov-official-docs",
+   "track": "gov",
+   "order": 120,
+   "title": "หนังสือราชการและรายงานการประชุมด้วย AI",
+   "title_en": "Official Letters & Meeting Minutes with AI",
+   "summary": "ร่างหนังสือราชการ สรุปรายงานการประชุม และสรุปเอกสารเพื่อเสนอผู้บริหาร โดยให้ AI เป็นผู้ช่วยร่าง ไม่ใช่ผู้วินิจฉัย",
+   "level": "เริ่มต้น–กลาง",
+   "audience": "เจ้าหน้าที่สารบรรณ · บุคลากรภาครัฐ",
+   "duration": "3 Prompts (B1–B3)",
+   "access": "free",
+   "status": "open",
+   "price": null,
+   "cover": "",
+   "featured": true,
+   "skills": [],
+   "outcomes": [
+    "ร่างหนังสือราชการโดยให้ AI เป็นผู้ช่วยร่าง",
+    "สรุปรายงานการประชุม",
+    "สรุปเอกสารเพื่อเสนอผู้บริหาร"
+   ],
+   "modules": [
+    {
+     "title": "หนังสือราชการและการประชุม",
+     "title_en": "Letters & minutes",
+     "items": [
+      {
+       "src": "content/gov-official-docs.md"
+      }
+     ]
+    },
+    {
+     "title": "ความปลอดภัยของข้อมูล",
+     "title_en": "Data safety",
+     "items": [
+      {
+       "src": "content/safety-checklist.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ai-gov-executive-review",
+   "track": "gov",
+   "order": 130,
+   "title": "AI เพื่อการตัดสินใจและกำกับงาน",
+   "title_en": "AI for Decisions & Oversight",
+   "summary": "สรุปรายงานยาวเป็นประเด็นตัดสินใจ ตรวจความครบถ้วนก่อนลงนาม และตั้งคำถามเชิงวิพากษ์ต่อข้อเสนอ สำหรับหัวหน้างานและผู้บริหาร",
+   "level": "กลาง",
+   "audience": "หัวหน้างาน · ผู้บริหาร · ผู้ตรวจสอบ",
+   "duration": "3 Prompts (C1–C3)",
+   "access": "free",
+   "status": "open",
+   "price": null,
+   "cover": "",
+   "featured": false,
+   "skills": [],
+   "outcomes": [
+    "สรุปรายงานยาวเป็นประเด็นตัดสินใจ",
+    "ตรวจความครบถ้วนก่อนลงนาม",
+    "ตั้งคำถามเชิงวิพากษ์ต่อข้อเสนอ"
+   ],
+   "modules": [
+    {
+     "title": "การตัดสินใจและกำกับงาน",
+     "title_en": "Decisions & oversight",
+     "items": [
+      {
+       "src": "content/gov-executive-review.md"
+      }
+     ]
+    },
+    {
+     "title": "ความปลอดภัยของข้อมูล",
+     "title_en": "Data safety",
+     "items": [
+      {
+       "src": "content/safety-checklist.md"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

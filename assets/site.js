@@ -16,19 +16,19 @@
 
   var DICT = {
     th: {
-      "nav.back": "Portfolio", "nav.courses": "คอร์ส", "nav.prompts": "Prompt Library", "nav.tools": "เครื่องมือ",
+      "nav.back": "Portfolio", "nav.courses": "คอร์สทั้งหมด", "nav.prompts": "Prompt Library", "nav.tools": "เครื่องมือ", "nav.my": "คอร์สของฉัน", "nav.home": "หน้าหลัก LMS", "mega.all": "ดูคอร์สทั้งหมด", "mega.n": "{n} คอร์ส",
       "brand.sub": "My Courses", "sw.title": "เว็บไซต์ในเครือ", "sw.portfolio": "Portfolio", "sw.portfolio.d": "ประวัติ ผลงาน และงานวิจัย",
       "sw.courses": "My Courses", "sw.courses.d": "คอร์สเรียน AI และทักษะดิจิทัล", "sw.prompts": "Prompt Library",
-      "sw.prompts.d": "คลัง Prompt พร้อมใช้ คัดลอกได้ทันที", "sw.tools": "เครื่องมือ", "sw.tools.d": "Gemini Gems และตัวอย่างแอป",
+      "sw.prompts.d": "คลัง Prompt พร้อมใช้ คัดลอกได้ทันที", "sw.tools": "เครื่องมือ", "sw.tools.d": "Gemini Skills และตัวอย่างแอป",
       "sw.certs": "All Certificates", "sw.certs.d": "ใบประกาศและรางวัลทั้งหมด", "sw.btn": "สลับเว็บไซต์",
       "line": "สอบถามทาง LINE", "theme": "สลับโหมดสว่าง/มืด", "menu": "เมนู", "lang": "Switch to English",
       "foot.line": "LINE OA", "copied": "คัดลอกแล้ว", "copy": "คัดลอก"
     },
     en: {
-      "nav.back": "Portfolio", "nav.courses": "Courses", "nav.prompts": "Prompt Library", "nav.tools": "Tools",
+      "nav.back": "Portfolio", "nav.courses": "All courses", "nav.prompts": "Prompt Library", "nav.tools": "Tools", "nav.my": "My learning", "nav.home": "LMS home", "mega.all": "Browse all courses", "mega.n": "{n} courses",
       "brand.sub": "My Courses", "sw.title": "Sub-sites", "sw.portfolio": "Portfolio", "sw.portfolio.d": "Profile, work and research",
       "sw.courses": "My Courses", "sw.courses.d": "AI & digital-skills courses", "sw.prompts": "Prompt Library",
-      "sw.prompts.d": "Ready-to-use prompts, one-click copy", "sw.tools": "Tools", "sw.tools.d": "Gemini Gems & example apps",
+      "sw.prompts.d": "Ready-to-use prompts, one-click copy", "sw.tools": "Tools", "sw.tools.d": "Gemini Skills & example apps",
       "sw.certs": "All Certificates", "sw.certs.d": "Every certificate and award", "sw.btn": "Switch site",
       "line": "Ask on LINE", "theme": "Toggle light/dark", "menu": "Menu", "lang": "เปลี่ยนเป็นภาษาไทย",
       "foot.line": "LINE OA", "copied": "Copied", "copy": "Copy"
@@ -39,6 +39,11 @@
     base: base, portfolio: portfolio, line: LINE,
     lang: (function () { try { return localStorage.getItem("lang") || "th"; } catch (e) { return "th"; } })(),
     url: function (p) { return new URL(p, base).href; },
+    /* course catalog (tracks + courses + modules), fetched once per page */
+    catalog: function () {
+      if (!SITE._cat) SITE._cat = fetch(new URL("courses/catalog.json", base).href, { cache: "no-cache" }).then(function (r) { return r.json(); });
+      return SITE._cat;
+    },
     t: function (k) { var d = DICT[SITE.lang] || DICT.th; return k in d ? d[k] : (k in DICT.th ? DICT.th[k] : k); },
     extend: function (dict) {
       Object.keys(dict).forEach(function (l) { DICT[l] = DICT[l] || {}; Object.keys(dict[l]).forEach(function (k) { DICT[l][k] = dict[l][k]; }); });
@@ -68,22 +73,23 @@
     chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5c0 4.1-3.6 7.5-8 7.5-1 0-2-.2-2.9-.5L4 20l1.3-3.6A7.2 7.2 0 0 1 4 11.5C4 7.4 7.6 4 12 4s8 3.4 8 7.5z"/></svg>'
   };
 
+  var ACTIVE = { home: "", courses: "courses", catalog: "courses", track: "courses", course: "courses", learn: "courses", prompts: "prompts", tools: "tools", my: "my" };
   function topbar(page) {
-    var links = [["courses", "./", "nav.courses"], ["prompts", "prompts.html", "nav.prompts"], ["tools", "tools.html", "nav.tools"]];
+    var on = ACTIVE[page] != null ? ACTIVE[page] : page;
+    var links = [["courses", "courses/", "nav.courses"], ["prompts", "prompts.html", "nav.prompts"], ["tools", "tools.html", "nav.tools"], ["my", "my/", "nav.my"]];
     var nav = links.map(function (l) {
-      var on = l[0] === page || (page === "course" && l[0] === "courses");
-      return '<a href="' + SITE.url(l[1]) + '"' + (on ? ' class="is-active" aria-current="page"' : "") + ' data-i18n="' + l[2] + '"></a>';
+      var a = '<a href="' + SITE.url(l[1]) + '"' + (l[0] === on ? ' class="is-active" aria-current="page"' : "") + ' data-i18n="' + l[2] + '"></a>';
+      return l[0] === "courses" ? '<div class="site-mega-wrap">' + a + '<div class="site-mega aq-glass" id="site-mega" role="menu"></div></div>' : a;
     }).join("");
     var sw = [
-      [portfolio, "sw.portfolio", "other"], [SITE.url("./"), "sw.courses", "courses"], [SITE.url("prompts.html"), "sw.prompts", "prompts"],
-      [SITE.url("tools.html"), "sw.tools", "tools"], [portfolio + "certificates.html", "sw.certs", "other"]
+      [SITE.url("./"), "sw.courses", "home"], [SITE.url("prompts.html"), "sw.prompts", "prompts"], [SITE.url("tools.html"), "sw.tools", "tools"],
+      [portfolio, "sw.portfolio", "other"], [portfolio + "certificates.html", "sw.certs", "other"]
     ].map(function (s) {
       return '<a href="' + s[0] + '"' + (s[2] === page ? ' aria-current="page"' : "") + '><b data-i18n="' + s[1] + '"></b><small data-i18n="' + s[1] + '.d"></small></a>';
     }).join("");
     return '<div class="aq-topbar"><div class="aq-wrap"><div class="aq-topbar__in aq-glass">' +
-      '<a class="aq-back" href="' + portfolio + '"><span aria-hidden="true">←</span> <span data-i18n="nav.back"></span></a>' +
-      '<a class="aq-brand" href="' + SITE.url("./") + '"><i class="aq-dot"></i>THIRAYUME<span class="sub"><span class="sep">&nbsp;/&nbsp;</span><span data-i18n="brand.sub"></span></span></a>' +
-      '<nav class="aq-nav" id="site-nav" aria-label="ai2026">' + nav +
+      '<a class="aq-brand" href="' + SITE.url("./") + '" title="' + SITE.t("nav.home") + '"><i class="aq-dot"></i>THIRAYUME<span class="sub"><span class="sep">&nbsp;/&nbsp;</span><span data-i18n="brand.sub"></span></span></a>' +
+      '<nav class="aq-nav" id="site-nav" aria-label="LMS">' + nav +
         '<a class="site-nav-line" href="' + LINE + '" target="_blank" rel="noopener" data-i18n="line"></a></nav>' +
       '<div class="aq-tools">' +
         '<a class="aq-btn aq-btn--sm site-line" href="' + LINE + '" target="_blank" rel="noopener">' + ICON.chat + '<span data-i18n="line"></span></a>' +
@@ -95,16 +101,34 @@
       '</div></div></div></div>';
   }
 
+  /* mega menu: the 5 tracks with their open courses */
+  function mega() {
+    var box = document.getElementById("site-mega"); if (!box) return;
+    SITE.catalog().then(function (cat) {
+      var en = SITE.lang === "en", e = function (x) { return String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+      box.innerHTML = '<div class="site-mega__grid">' + cat.tracks.map(function (tr) {
+        var list = cat.courses.filter(function (c) { return c.track === tr.k; }).sort(function (a, b) { return a.order - b.order; });
+        return '<div class="site-mega__col"><a class="site-mega__tr" href="' + SITE.url("tracks/" + tr.k + "/") + '"><b>' + e(tr.name) + '</b><small>' +
+          e(SITE.t("mega.n").replace("{n}", list.length)) + '</small></a>' +
+          list.slice(0, 5).map(function (c) {
+            return '<a class="site-mega__c" href="' + SITE.url("courses/" + c.slug + "/") + '">' + e(en && c.title_en ? c.title_en : c.title) +
+              (c.status === "soon" ? ' <i>' + (en ? "soon" : "เร็วๆ นี้") + '</i>' : "") + '</a>';
+          }).join("") + '</div>';
+      }).join("") + '</div><a class="site-mega__all" href="' + SITE.url("courses/") + '">' + e(SITE.t("mega.all")) + ' →</a>';
+    }).catch(function () {});
+  }
+
   function footer() {
     return '<div class="aq-wrap site-foot__in"><span>© ' + new Date().getFullYear() + ' Thirayu Meererksom — ถิรายุ มีฤกษ์สม</span>' +
-      '<span class="site-foot__links"><a href="' + portfolio + '">Portfolio</a><a href="' + SITE.url("./") + '" data-i18n="sw.courses"></a>' +
+      '<span class="site-foot__links"><a href="' + SITE.url("./") + '" data-i18n="nav.home"></a><a href="' + SITE.url("courses/") + '" data-i18n="nav.courses"></a>' +
       '<a href="' + SITE.url("prompts.html") + '" data-i18n="nav.prompts"></a><a href="' + SITE.url("tools.html") + '" data-i18n="nav.tools"></a>' +
+      '<a href="' + SITE.url("my/") + '" data-i18n="nav.my"></a><a href="' + portfolio + '">Portfolio</a>' +
       '<a href="' + LINE + '" target="_blank" rel="noopener" data-i18n="foot.line"></a></span></div>';
   }
 
   function boot() {
     var top = document.getElementById("site-top"), foot = document.getElementById("site-foot");
-    if (top) top.innerHTML = topbar(top.getAttribute("data-page") || "courses");
+    if (top) { top.innerHTML = topbar(top.getAttribute("data-page") || "home"); mega(); window.addEventListener("site:lang", mega); }
     if (foot) { foot.classList.add("site-foot"); foot.innerHTML = footer(); }
     document.addEventListener("click", function (e) {
       if (e.target.closest("#site-lang")) { SITE.setLang(SITE.lang === "th" ? "en" : "th"); window.AQ && AQ.sfx && AQ.sfx("tick"); }

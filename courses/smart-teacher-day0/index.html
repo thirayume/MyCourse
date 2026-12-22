@@ -5,6 +5,12 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="default" name="apple-mobile-web-app-status-bar-style"/>
 <meta content="#06131A" name="theme-color"/>
+<script>
+// ?course=<slug> used to filter this app; courses now live in the LMS player.  ?embed=1 = inside the player (no chrome).
+(function(){var q=new URLSearchParams(location.search),c=q.get("course");
+  if(c&&/^[a-z0-9-]+$/.test(c)){location.replace("../../learn/?c="+(c==="smart-teacher-day0"?"day0-workshop":c));return;}
+  if(q.get("embed")==="1")document.documentElement.classList.add("day0-embed");})();
+</script>
 <script>(function(d){d.classList.add("aq-embed");try{d.dataset.theme=localStorage.getItem("theme")||"dark";}catch(e){}})(document.documentElement);</script>
 <meta content="AI Workshop Hub สำหรับครูและนักเรียนแกนนำ พร้อม Day 0, Prompt Library, AI Bug Spotter และ AR Lab" name="description"/>
 <title>SMART TEACHER SMART KIDS WITH AI — Day 0 | My Courses</title>
@@ -49,10 +55,10 @@
 </div>
 <header class="navbar">
 <a class="nav-back" href="../../" aria-label="กลับไปหน้า My Courses"><i class="fa-solid fa-arrow-left"></i><span class="nav-back-label">My Courses</span></a>
-<button aria-label="กลับหน้า Day 0" class="brand-button" data-target="home-view">
-<i class="fa-solid fa-brain"></i>
-<span class="brand-name">AI Workshop Hub <span class="badge-tag">Full Production v4.11</span></span>
-</button>
+<a aria-label="กลับไปหน้าคอร์ส Day 0 Workshop" class="brand-button brand-link" href="../day0-workshop/" title="รายละเอียดคอร์สและบทเรียนออนไลน์">
+<i class="fa-solid fa-arrow-left"></i>
+<span class="brand-name">Day 0 Workshop <span class="badge-tag">ห้องเรียนสด</span></span>
+</a>
 <nav aria-label="เมนูหลัก" class="top-nav">
 <button aria-label="Day 0" class="nav-btn active" data-target="home-view"><i class="fa-solid fa-rocket"></i><span class="nav-label">Day 0</span></button>
 <button aria-label="Gemini Skills" class="nav-btn gems-nav-btn" data-target="gems-view"><i class="fa-solid fa-wand-magic-sparkles"></i><span class="nav-label nav-label-desktop">Gemini Skills</span><span class="nav-label nav-label-mobile">Skills</span></button>

@@ -52,7 +52,7 @@ html[data-theme="light"] .pre::after{background:linear-gradient(rgba(255,255,255
   <section class="site-hero">
     <span class="aq-pill" data-i18n="p.pill">Prompt Library</span>
     <h1 data-i18n="p.title">คลัง Prompt พร้อมใช้</h1>
-    <p class="aq-lead" data-i18n="p.lead">Prompt ภาษาไทยจากทุกคอร์ส จัดเป็น 5 กลุ่ม: MSME, Healthcare, Edu, Digital Citizen และ Government เลือกกลุ่มและชุด Prompt แล้วเลือกแท็บ Template หรือตัวอย่าง กดคัดลอกได้ทันที</p>
+    <p class="aq-lead" data-i18n="p.lead">Prompt ภาษาไทยจากทุกคอร์ส จัดเป็น 5 กลุ่ม: MSME, Healthcare, Edu, Digital Citizen และ Government เลือกกลุ่มและคอร์ส แล้วเลือกแท็บ Template หรือตัวอย่าง กดคัดลอกได้ทันที</p>
   </section>
   <label class="site-search aq-search aq-glass">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="color:var(--accent);flex:0 0 auto"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -74,16 +74,16 @@ html[data-theme="light"] .pre::after{background:linear-gradient(rgba(255,255,255
 <script>
 SITE.extend({
   th: { "p.pill": "Prompt Library", "p.title": "คลัง Prompt พร้อมใช้",
-    "p.lead": "Prompt ภาษาไทยจากทุกคอร์ส จัดเป็น 5 กลุ่ม: MSME, Healthcare, Edu, Digital Citizen และ Government เลือกกลุ่มและชุด Prompt แล้วเลือกแท็บ Template หรือตัวอย่าง กดคัดลอกได้ทันที",
-    "p.search": "ค้นหา Prompt เช่น เกม, หนังสือราชการ, Fact Check, การตลาด…", "p.all": "ทุกชุด", "p.alltr": "ทุกกลุ่ม", "p.count": "แสดง {n} จาก {t} Prompt",
+    "p.lead": "Prompt ภาษาไทยจากทุกคอร์ส จัดเป็น 5 กลุ่ม: MSME, Healthcare, Edu, Digital Citizen และ Government เลือกกลุ่มและคอร์ส แล้วเลือกแท็บ Template หรือตัวอย่าง กดคัดลอกได้ทันที",
+    "p.search": "ค้นหา Prompt เช่น เกม, หนังสือราชการ, Fact Check, การตลาด…", "p.all": "ทุกคอร์ส", "p.alltr": "ทุกกลุ่ม", "p.count": "แสดง {n} จาก {t} Prompt",
     "p.empty": "ไม่พบ Prompt ที่ตรงกับคำค้น", "p.copy": "Copy Prompt", "p.copied": "คัดลอก Prompt แล้ว", "p.copyfail": "คัดลอกไม่สำเร็จ — เลือกข้อความแล้วกด Ctrl+C",
-    "p.open": "เปิดในคอร์ส", "p.more": "ดูทั้งหมด", "p.less": "ย่อ", "p.tpl": "Template", "p.ex": "ตัวอย่าง", "p.one": "Prompt", "p.loading": "กำลังโหลด Prompt…",
+    "p.open": "เรียนบทนี้ในคอร์ส", "p.more": "ดูทั้งหมด", "p.less": "ย่อ", "p.tpl": "Template", "p.ex": "ตัวอย่าง", "p.one": "Prompt", "p.loading": "กำลังโหลด Prompt…",
     "p.err": "โหลด Prompt ไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง" },
   en: { "p.pill": "Prompt Library", "p.title": "Ready-to-use Prompts",
-    "p.lead": "Thai-language prompts from every course, in five groups — MSME, Healthcare, Edu, Digital Citizen and Government. Pick a group and a pack, choose Template or Example, then copy in one click.",
-    "p.search": "Search prompts — game, official letter, fact check, marketing…", "p.all": "All packs", "p.alltr": "All groups", "p.count": "Showing {n} of {t} prompts",
+    "p.lead": "Thai-language prompts from every course, in five groups — MSME, Healthcare, Edu, Digital Citizen and Government. Pick a group and a course, choose Template or Example, then copy in one click.",
+    "p.search": "Search prompts — game, official letter, fact check, marketing…", "p.all": "All courses", "p.alltr": "All groups", "p.count": "Showing {n} of {t} prompts",
     "p.empty": "No prompts match your search.", "p.copy": "Copy Prompt", "p.copied": "Prompt copied", "p.copyfail": "Copy failed — select the text and press Ctrl+C",
-    "p.open": "Open in course", "p.more": "Show all", "p.less": "Collapse", "p.tpl": "Template", "p.ex": "Example", "p.one": "Prompt", "p.loading": "Loading prompts…",
+    "p.open": "Open the lesson", "p.more": "Show all", "p.less": "Collapse", "p.tpl": "Template", "p.ex": "Example", "p.one": "Prompt", "p.loading": "Loading prompts…",
     "p.err": "Couldn't load the prompts. Please refresh." }
 });
 const COURSE = "courses/smart-teacher-day0/";
@@ -94,6 +94,17 @@ const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 
 const TRACKS = [["msme", "AI for MSME"], ["health", "AI for Healthcare"], ["edu", "AI for Edu"], ["citizen", "AI for Digital Citizen"], ["gov", "AI for Government"]];
 let packs = [], cards = [], current = "all", track = "all", query = "";
+/* courses from courses/catalog.json: a prompt pack belongs to every course whose modules include its file */
+let courses = [], byFile = {};
+const TR_ORDER = TRACKS.map(([k]) => k);
+const cTitle = c => SITE.lang === "en" && c.title_en ? c.title_en : c.title;
+const coursesOf = pack => byFile[pack.file] || [];
+const inTrack = (pack, k) => pack.tracks.includes(k) || coursesOf(pack).some(c => c.track === k);
+function primary(pack) {   // the course a card links to: the selected course, else the most specific course in the selected track
+  const cs = coursesOf(pack);
+  return cs.find(c => c.slug === current) || cs.find(c => (track === "all" || c.track === track) && c.slug !== "day0-workshop")
+    || cs.find(c => track === "all" || c.track === track) || cs[0];
+}
 
 /* ---------- markdown → prompt cards ----------
    A card starts at "## Card XX — …" / "## Prompt M1.1 — …" or an H1 code heading "# M00 — …", "# MV01 — …", "# WEB01 — …".
@@ -146,10 +157,10 @@ function parsePack(md, pack) {
 /* ---------- render ---------- */
 const tabLabel = tb => tb.key ? t(tb.key) : tb.label;
 function cardHTML(c) {
-  const tb = c.tabs[c.tab];
+  const tb = c.tabs[c.tab], pc = primary(c.pack);
   const short = tb.text.split("\n").length <= 7;
   return `<article class="gcard pcard aq-glass" data-id="${c.id}" data-aq-tilt="2">
-    <div class="tags"><span class="aq-tag">${esc(c.pack.label)}</span></div>
+    <div class="tags">${pc ? `<a class="aq-tag" href="courses/${pc.slug}/">${esc(cTitle(pc))}</a>` : `<span class="aq-tag">${esc(c.pack.label)}</span>`}</div>
     ${c.code ? `<div class="code">${/^\d/.test(c.code) ? "Card " : ""}${esc(c.code)}</div>` : ""}
     <h3>${esc(c.name)}</h3>
     ${c.tabs.length > 1 ? `<div class="ptabs" role="tablist">${c.tabs.map((x, i) =>
@@ -157,7 +168,7 @@ function cardHTML(c) {
     <div class="pre${short ? " is-short" : ""}"><pre tabindex="0">${esc(tb.text)}</pre></div>
     ${short ? "" : `<button type="button" class="more" data-more>${t("p.more")}</button>`}
     <div class="foot">
-      <a class="olink" href="${COURSE}?doc=${encodeURIComponent(c.pack.file)}#prompts">${t("p.open")} &rarr;</a>
+      ${pc ? `<a class="olink" href="learn/?c=${encodeURIComponent(pc.slug)}&amp;l=${encodeURIComponent(c.pack.key + (c.code ? "." + c.code : ""))}" title="${esc(cTitle(pc))}">${t("p.open")} &rarr;</a>` : "<span></span>"}
       <button type="button" class="aq-btn aq-btn--primary aq-btn--sm copybtn" data-copy>${t("p.copy")} ${ICON_COPY}</button>
     </div></article>`;
 }
@@ -165,13 +176,14 @@ function filtered() {
   // short latin terms (AR, UX, MV) match whole words only; Thai and longer terms match anywhere
   const tests = query.toLowerCase().split(/\s+/).filter(Boolean).map(w => /^[a-z0-9]{1,3}$/.test(w)
     ? (h => new RegExp("(^|[^a-z0-9])" + w + "($|[^a-z0-9])").test(h)) : (h => h.includes(w)));
-  return cards.filter(c => (track === "all" || c.pack.tracks.includes(track)) && (current === "all" || c.pack.slug === current) && tests.every(f => f(c.hay)));
+  return cards.filter(c => (track === "all" || inTrack(c.pack, track)) && (current === "all" || coursesOf(c.pack).some(x => x.slug === current)) && tests.every(f => f(c.hay)));
 }
 function renderChips() {
-  const n = k => cards.filter(c => k === "all" || c.pack.tracks.includes(k)).length;
+  const n = k => cards.filter(c => k === "all" || inTrack(c.pack, k)).length;
   document.getElementById("tracks").innerHTML = [["all", t("p.alltr")]].concat(TRACKS.filter(([k]) => n(k)))
     .map(([k, l]) => `<button type="button" class="aq-chip" data-tr="${k}" aria-pressed="${k === track}">${esc(l)} <span class="n">${n(k)}</span></button>`).join("");
-  document.getElementById("chips").innerHTML = [["all", t("p.all")]].concat(packs.filter(p => track === "all" || p.tracks.includes(track)).map(p => [p.slug, p.label]))
+  const nc = slug => cards.filter(c => coursesOf(c.pack).some(x => x.slug === slug)).length;
+  document.getElementById("chips").innerHTML = [["all", t("p.all")]].concat(courses.filter(c => (track === "all" || c.track === track) && nc(c.slug)).map(c => [c.slug, cTitle(c)]))
     .map(([k, l]) => `<button type="button" class="aq-chip" data-k="${k}" aria-pressed="${k === current}">${esc(l)}</button>`).join("");
 }
 function render() {
@@ -182,7 +194,8 @@ function render() {
 }
 function syncUrl() {
   const u = new URL(location.href);
-  current === "all" ? u.searchParams.delete("pack") : u.searchParams.set("pack", current);
+  u.searchParams.delete("pack");
+  current === "all" ? u.searchParams.delete("course") : u.searchParams.set("course", current);
   track === "all" ? u.searchParams.delete("track") : u.searchParams.set("track", track);
   query ? u.searchParams.set("q", query) : u.searchParams.delete("q");
   history.replaceState(null, "", u);
@@ -195,7 +208,7 @@ function toast(msg) {
 document.getElementById("tracks").addEventListener("click", e => {
   const b = e.target.closest("[data-tr]"); if (!b) return;
   track = b.dataset.tr;
-  if (current !== "all" && !packs.some(p => p.slug === current && (track === "all" || p.tracks.includes(track)))) current = "all";
+  if (current !== "all" && !courses.some(c => c.slug === current && (track === "all" || c.track === track))) current = "all";
   renderChips(); render(); syncUrl();
 });
 document.getElementById("chips").addEventListener("click", e => {
@@ -243,14 +256,19 @@ window.addEventListener("site:lang", () => { if (cards.length) { renderChips(); 
   try {
     const man = await (await fetch(COURSE + "content/manifest.json", { cache: "no-cache" })).json();
     packs = man.filter(m => m.library).sort((a, b) => (a.order ?? 99) - (b.order ?? 99)).map(m => ({
-      file: m.file, slug: m.file.replace(/^.*\//, "").replace(/\.md$/, "").replace(/^prompt-/, ""),
+      file: m.file, key: m.file.replace(/^.*\//, "").replace(/\.md$/, ""), slug: m.file.replace(/^.*\//, "").replace(/\.md$/, "").replace(/^prompt-/, ""),
       label: m.title.replace(/^(Extension|BONUS)\s+[—–-]\s+/i, "").replace(/\s+[—–-]\s+/, " · "), tags: m.tags || [], tracks: m.tracks || []
     }));
+    const cat = await SITE.catalog();
+    courses = cat.courses.slice().sort((a, b) => TR_ORDER.indexOf(a.track) - TR_ORDER.indexOf(b.track) || a.order - b.order);
+    courses.forEach(c => c.modules.forEach(m => m.items.forEach(it => { if (it.src) (byFile[it.src] = byFile[it.src] || []).push(c); })));
     const texts = await Promise.all(packs.map(p => fetch(COURSE + p.file, { cache: "no-cache" }).then(r => r.ok ? r.text() : "")));
     cards = packs.flatMap((p, i) => parsePack(texts[i], p));
   } catch (err) { console.error(err); document.getElementById("count").textContent = t("p.err"); return; }
   const wantTr = params.get("track"); if (wantTr && TRACKS.some(([k]) => k === wantTr)) track = wantTr;
-  const want = params.get("pack"); if (want && packs.some(p => p.slug === want)) current = want;
+  const want = params.get("course"), oldPack = packs.find(p => p.slug === params.get("pack"));
+  if (want && courses.some(c => c.slug === want)) current = want;
+  else if (oldPack && coursesOf(oldPack).length) current = (coursesOf(oldPack).find(c => c.slug !== "day0-workshop") || coursesOf(oldPack)[0]).slug;
   renderChips(); render();
 })();
 </script>

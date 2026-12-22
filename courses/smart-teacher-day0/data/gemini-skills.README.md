@@ -24,7 +24,7 @@
 
 ### Fields
 
-- `id` — ค่าไม่ซ้ำกัน (ใช้อ้างใน `skills:` ของ `course.md` ได้)
+- `id` — ค่าไม่ซ้ำกัน (ใช้อ้างใน `skills` ของคอร์สใน `courses/catalog.json`)
 - `title` — ชื่อที่แสดงบนหน้าเว็บ
 - `description` — คำอธิบาย
 - `category` — ป้ายหมวด

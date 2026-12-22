@@ -2,28 +2,34 @@
 
 หน้ารายการคอร์สของ Thirayu Meererksom (เดิมคือ AI Workshop Hub) — เชื่อมกับ Portfolio ที่ https://thirayume.github.io/
 
-## โครงสร้าง (ธ.ค. 2026)
+## โครงสร้าง LMS (ธ.ค. 2026)
 
 ```text
-index.html                      หน้ารายการคอร์ส จัดเป็น 5 กลุ่ม (track) — อ่าน courses/index.json + course.md ของแต่ละคอร์ส (?track=gov ฯลฯ)
-prompts.html                    Prompt Library — แยกการ์ดจากไฟล์ที่ manifest ตั้ง library: true กรองตามกลุ่ม (tracks) และชุด (?track= & ?pack=)
-tools.html                      Gemini Skills (courses/smart-teacher-day0/data/gemini-skills.json) + ตัวอย่างแอป 3 ตัว
-assets/site.js, site.css        แถบบนร่วม (← Portfolio · คอร์ส · Prompt Library · เครื่องมือ · สลับเว็บไซต์ · ธีม · TH/EN) + footer
+courses/catalog.json            แหล่งข้อมูลเดียวของ LMS: tracks (5 กลุ่ม) + courses (slug, track, order, title, summary, level,
+                                audience, duration, access = free|paid, status = open|soon, price, cover, featured,
+                                skills, outcomes, modules[{title, items:[{src:"content/x.md"} | {activity:"bug-spotter|ar-lab|skills"}]}])
+tools/build_pages.py            สร้างหน้า HTML ทั้งหมดจาก catalog.json — รันใหม่ทุกครั้งที่เพิ่ม/แก้คอร์ส
+index.html                      หน้าหลัก LMS: ค้นหา · 5 กลุ่ม · คอร์สแนะนำ · วิธีเรียน · ผู้สอน · FAQ · LINE
+courses/index.html              คอร์สทั้งหมด (?track=gov&q=…) กรองตามกลุ่ม/ฟรี/เสียเงิน/เร็วๆ นี้
+tracks/<track>/                 หน้ากลุ่ม: เส้นทางการเรียน + ลิงก์ Prompt ของกลุ่ม
+courses/<slug>/                 หน้ารายละเอียดคอร์ส: สิ่งที่จะได้เรียน · หลักสูตร (โมดูล/บทเรียน) · ผู้สอน · คอร์สที่เกี่ยวข้อง
+learn/?c=<slug>&l=<lesson>      ห้องเรียน (player): สารบัญ · บทเรียน Markdown + ปุ่ม Copy Prompt · ก่อน/ถัดไป · ทำเครื่องหมายว่าเรียนจบ
+my/                             คอร์สของฉัน — ความคืบหน้าจาก localStorage (lms.progress.v1)
+prompts.html                    Prompt Library — กรองตามกลุ่มและคอร์ส (?track=&course=) การ์ดลิงก์ไปบทเรียนใน learn/
+tools.html                      Gemini Skills + ตัวอย่างแอป
+assets/site.js, site.css        แถบบนร่วม (หน้าหลัก LMS · คอร์สทั้งหมด + mega menu · Prompt Library · เครื่องมือ · คอร์สของฉัน) + footer
+assets/lms.js, lms.css          ตัวเรนเดอร์ทุกหน้า LMS (LMS.page(kind, arg))
 assets/aqua/                    ธีม Aqua Splash — คัดลอกจาก repo portfolio ด้วย cv_build/sync_aqua_theme.py ห้ามแก้ที่นี่
-courses/index.json              ลำดับ slug ของคอร์สที่แสดง
-courses/<slug>/course.md        ข้อมูลคอร์ส (front-matter: title, title_en, track, summary, level, audience,
-                                duration, access = free|paid, status = open|soon, cover, url, order,
-                                docs = รายการไฟล์ content/*.md คั่นด้วย comma, skills = id ของ Gemini Skill, view = game)
-courses/<slug>/index.html       หน้า redirect สั้น ๆ ไป ../smart-teacher-day0/?course=<slug> (ลิงก์สวยสำหรับแชร์)
-courses/smart-teacher-day0/     แอป AI Workshop Hub = ตัวอ่านเนื้อหากลางของทุกคอร์ส (Day 0, Bug Spotter, AR Lab, Gemini Skills)
-                                ?course=<slug> แสดงเฉพาะเอกสารของคอร์สนั้น; ไม่มีพารามิเตอร์ = คลังเนื้อหาทั้งหมด
-examples/*.html                 หน้า redirect ไปตำแหน่งใหม่ (กันลิงก์/QR เดิมเสีย)
-service-worker.js               ล้าง service worker เดิมของ root แล้วถอนตัวเอง
+courses/smart-teacher-day0/     แอป Day 0 Workshop (ห้องเรียนสด, AI Bug Spotter, AR Lab) + ไฟล์เนื้อหา content/*.md ของทุกคอร์ส
+                                ?embed=1 = แสดงใน player โดยไม่มีแถบเมนู; ?course=<slug> เดิมถูกส่งต่อไป learn/
+docs/LMS-PLAN.md                แผนพัฒนา LMS เต็มรูปแบบ (บัญชีผู้เรียน, ชำระเงิน, Neon Postgres)
 ```
 
-- ลิงก์เดิม `/ai2026/#game`, `?room=PIN-xxxx`, `?doc=...` จะถูกส่งต่อไป `courses/smart-teacher-day0/` อัตโนมัติ
-- **ห้ามใส่เนื้อหาคอร์สเสียเงินใน repo นี้** (GitHub Pages เป็นสาธารณะ) — คอร์ส `access: paid` มีแค่การ์ดและปุ่มสมัครทาง LINE OA
-- เพิ่มคอร์สใหม่: สร้าง `courses/<slug>/course.md` (+ `index.html` redirect) แล้วเพิ่ม slug ใน `courses/index.json`
+- บทเรียน = ไฟล์ `content/*.md` ที่ถูกแบ่งตามหัวข้อการ์ด (`# M03 — …`, `## Card 01 — …`, `## A1 — …`)
+  รหัสบทเรียน `<ชื่อไฟล์>.<รหัสการ์ด>` เช่น `prompt-marketing-brand-pack.M03` (ใช้เป็น key ความคืบหน้าและลิงก์จาก Prompt Library)
+- ลิงก์เดิม `/ai2026/#game`, `?room=PIN-xxxx`, `?doc=...` → `courses/smart-teacher-day0/`; `/ai2026/?track=x` → `courses/?track=x`
+- **ห้ามใส่เนื้อหาคอร์สเสียเงินใน repo นี้** (GitHub Pages เป็นสาธารณะ) — คอร์ส `access: paid` มีแค่หน้ารายละเอียดและปุ่มสมัครทาง LINE OA
+- เพิ่มคอร์สใหม่: เพิ่ม entry ใน `courses/catalog.json` แล้วรัน `python tools/build_pages.py`
 
 ### กลุ่มคอร์ส (track)
 
@@ -35,7 +41,7 @@ service-worker.js               ล้าง service worker เดิมขอ�
 | `citizen` | AI for Digital Citizen | รู้ทัน AI (Safety/Fact Check/PDPA) · เกม AI Bug Spotter · พลเมืองดิจิทัล (เร็วๆ นี้) |
 | `gov` | AI for Government | ผู้ช่วยงานประจำ · หนังสือราชการและรายงานการประชุม · การตัดสินใจและกำกับงาน |
 
-- เอกสารใน `content/manifest.json` มี `tracks: [...]` (เอกสารเดียวอยู่ได้หลายกลุ่ม) — ใช้กรองใน Prompt Library
+- เอกสารใน `content/manifest.json` มี `tracks: [...]` และ `library: true` — Prompt Library อ่านการ์ดจากไฟล์เหล่านี้แล้วจับคู่กับคอร์สผ่าน `modules[].items[].src`
 - Day 1 / Day 2 เดิมถูกแยกเป็น `edu-teaching.md`, `edu-school-admin.md`, `edu-assessment.md`, `gov-everyday-work.md`,
   `gov-official-docs.md`, `gov-executive-review.md` — ลิงก์เก่า `?doc=content/day1-education.md` / `day2-workplace.md` ถูก alias ไปไฟล์ใหม่
 - Gemini Gems เปลี่ยนชื่อเป็น **Gemini Skills** (`data/gemini-skills.json`) — ลิงก์ `#gems` เดิมยังใช้ได้ และมี `#skills`

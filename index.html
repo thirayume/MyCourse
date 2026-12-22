@@ -3,181 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Courses — คอร์สเรียน AI และทักษะดิจิทัล | Thirayu Meererksom</title>
-<meta name="description" content="คอร์สเรียน AI และทักษะดิจิทัลโดย ถิรายุ มีฤกษ์สม สำหรับครู ผู้ประกอบการ และบุคลากรสาธารณสุข มีทั้งคอร์สฟรีและคอร์สเสียเงิน">
+<title>My Courses — คอร์สเรียน AI ใช้ได้จริง | Thirayu Meererksom</title>
+<meta name="description" content="คอร์สเรียน AI ออนไลน์และ Workshop 5 กลุ่ม: ธุรกิจ (MSME), สาธารณสุข, การศึกษา, ประชาชน และภาครัฐ พร้อม Prompt ภาษาไทยที่คัดลอกไปใช้ได้ทันที">
 <meta name="theme-color" content="#06131A">
 <link rel="canonical" href="https://thirayume.github.io/ai2026/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="My Courses — คอร์สเรียน AI และทักษะดิจิทัล">
-<meta property="og:description" content="คอร์สเรียน AI และทักษะดิจิทัล สำหรับครู ผู้ประกอบการ และบุคลากรสาธารณสุข">
+<meta property="og:title" content="My Courses — คอร์สเรียน AI ใช้ได้จริง | Thirayu Meererksom">
+<meta property="og:description" content="คอร์สเรียน AI ออนไลน์และ Workshop 5 กลุ่ม: ธุรกิจ (MSME), สาธารณสุข, การศึกษา, ประชาชน และภาครัฐ พร้อม Prompt ภาษาไทยที่คัดลอกไปใช้ได้ทันที">
 <meta property="og:url" content="https://thirayume.github.io/ai2026/">
 <meta property="og:image" content="https://thirayume.github.io/ai2026/assets/og-courses.png">
 <meta property="og:locale" content="th_TH">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>
-// Old links (/ai2026/#game, ?room=PIN-1234, ?doc=...) belonged to the Day 0 app, which now lives in courses/smart-teacher-day0/.
 (function () {
   function fwd() {
     var h = location.hash.replace('#', ''), q = location.search;
     if (/^(home|gems|skills|prompts|game|lab)$/.test(h) || /[?&](room|doc)=/.test(q)) {
-      location.replace('courses/smart-teacher-day0/' + q + location.hash);
+      location.replace('courses/smart-teacher-day0/' + q + location.hash); return;
     }
+    var t = new URLSearchParams(q).get('track');
+    if (t) location.replace('courses/?track=' + encodeURIComponent(t));
   }
   fwd(); window.addEventListener('hashchange', fwd);
 })();
-(function(d){try{d.dataset.theme=localStorage.getItem("theme")||"dark";d.lang=localStorage.getItem("lang")||"th";}catch(e){}})(document.documentElement);
 </script>
+<script>(function(d){try{d.dataset.theme=localStorage.getItem("theme")||"dark";d.lang=localStorage.getItem("lang")||"th";}catch(e){}})(document.documentElement);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/aqua/aqua-theme.css">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/lms.css">
 </head>
 <body>
-<header id="site-top" data-page="courses"></header>
-
-<main class="aq-wrap site-main">
-  <section class="site-hero">
-    <span class="aq-pill" data-i18n="c.pill">My Courses</span>
-    <h1 data-i18n="c.title">คอร์สเรียน AI และทักษะดิจิทัล</h1>
-    <p class="aq-lead" data-i18n="c.lead">คอร์สย่อยจัดเป็น 5 กลุ่ม: AI for MSME, Healthcare, Edu, Digital Citizen และ Government จากประสบการณ์สอนและพัฒนาระบบจริง เลือกกลุ่มที่ตรงกับงานของคุณ มีทั้งคอร์สฟรีและคอร์สเสียเงิน สมัครหรือสอบถามได้ทาง LINE</p>
-    <div class="ctas">
-      <a class="aq-btn aq-btn--primary" href="https://lin.ee/O83WAG3" target="_blank" rel="noopener" data-i18n="line">สอบถามทาง LINE</a>
-      <a class="aq-btn" href="prompts.html"><span data-i18n="nav.prompts">Prompt Library</span> <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <div class="site-chips" id="tracks" role="group" aria-label="Course groups"></div>
-  <div class="site-chips site-chips--sub" id="filters" role="group" aria-label="Access"></div>
-  <div id="grid" aria-live="polite">
-    <noscript><p class="site-empty">เปิด JavaScript เพื่อดูรายการคอร์ส หรือเข้าคอร์สแรกได้ที่ <a href="courses/smart-teacher-day0/">SMART TEACHER SMART KIDS WITH AI — Day 0</a></p></noscript>
-  </div>
+<header id="site-top" data-page="home"></header>
+<main class="aq-wrap site-main lms-main" id="app" aria-live="polite">
+  <noscript><p class="site-empty">เปิด JavaScript เพื่อดูคอร์ส หรือไปที่ <a href="courses/">คอร์สทั้งหมด</a></p></noscript>
 </main>
-
 <footer id="site-foot"></footer>
-
 <script src="assets/aqua/aqua-ui.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/lms.js"></script>
 <script src="assets/aqua/ambient.js" defer></script>
-<script>
-SITE.extend({
-  th: { "c.pill": "My Courses", "c.title": "คอร์สเรียน AI และทักษะดิจิทัล",
-    "c.lead": "คอร์สย่อยจัดเป็น 5 กลุ่ม: AI for MSME, Healthcare, Edu, Digital Citizen และ Government จากประสบการณ์สอนและพัฒนาระบบจริง เลือกกลุ่มที่ตรงกับงานของคุณ มีทั้งคอร์สฟรีและคอร์สเสียเงิน สมัครหรือสอบถามได้ทาง LINE",
-    "f.all": "ทุกแบบ", "f.free": "ฟรี", "f.paid": "เสียเงิน", "f.soon": "เร็วๆ นี้", "b.free": "ฟรี", "b.paid": "เสียเงิน", "b.soon": "เร็วๆ นี้",
-    "tr.all": "ทุกกลุ่ม", "n.courses": "{n} คอร์ส",
-    "cta.learn": "เข้าเรียน", "cta.enrol": "สมัครเรียนทาง LINE", "cta.notify": "แจ้งความสนใจทาง LINE", "empty": "ยังไม่มีคอร์สในหมวดนี้" },
-  en: { "c.pill": "My Courses", "c.title": "AI & Digital-Skills Courses",
-    "c.lead": "Short courses in five groups — AI for MSME, Healthcare, Edu, Digital Citizen and Government — built from real teaching and real systems. Free and paid courses; enrol or ask on LINE.",
-    "f.all": "Any access", "f.free": "Free", "f.paid": "Paid", "f.soon": "Coming soon", "b.free": "Free", "b.paid": "Paid", "b.soon": "Coming soon",
-    "tr.all": "All groups", "n.courses": "{n} courses",
-    "cta.learn": "Start learning", "cta.enrol": "Enrol on LINE", "cta.notify": "Notify me on LINE", "empty": "No courses in this category yet." }
-});
-const TRACKS = [
-  { k: "msme", name: "AI for MSME", th: "AI สำหรับธุรกิจ MSME", d_th: "การตลาด แบรนด์ คอนเทนต์ Landing Page และเพลง/วิดีโอสำหรับธุรกิจขนาดเล็ก", d_en: "Marketing, branding, content, landing pages and music/video for small businesses." },
-  { k: "health", name: "AI for Healthcare", th: "AI สำหรับงานสาธารณสุข", d_th: "สื่อสุขศึกษาด้วย AI และการใช้ข้อมูลสุขภาพอย่างปลอดภัยตาม PDPA", d_en: "Health-education media with AI and safe, PDPA-aware use of health data." },
-  { k: "edu", name: "AI for Edu", th: "AI เพื่อการศึกษา", d_th: "ครูและนักเรียน: แผนการสอน เกม AR สื่อการสอน งานบริหารสถานศึกษาและวัดผล", d_en: "Teachers and students: lesson plans, games, AR, teaching media, school admin and assessment." },
-  { k: "citizen", name: "AI for Digital Citizen", th: "พลเมืองดิจิทัล", d_th: "รู้เท่าทัน AI ตรวจข้อเท็จจริง ภัยออนไลน์ และการปกป้องข้อมูลส่วนบุคคล", d_en: "AI literacy, fact-checking, online scams and personal-data protection." },
-  { k: "gov", name: "AI for Government", th: "AI สำหรับงานภาครัฐ", d_th: "หนังสือราชการ รายงานการประชุม สรุปเพื่อผู้บริหาร และการกำกับงานด้วย AI", d_en: "Official letters, meeting minutes, executive briefs and oversight with AI." }
-];
-const TRACK = Object.fromEntries(TRACKS.map(x => [x.k, x]));
-const FILTERS = ["all", "free", "paid", "soon"];
-let courses = [], current = "all", track = "all";
-const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
-const t = k => SITE.t(k);
-
-function parseCourse(md, slug) {
-  const m = md.replace(/\r/g, "").match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
-  const meta = { slug, body: m ? m[2].trim() : md.trim() };
-  if (m) m[1].split(/\n/).forEach(line => {
-    const kv = line.match(/^([A-Za-z_]+):\s*(.*)$/);
-    if (kv) meta[kv[1]] = kv[2].trim().replace(/^"(.*)"$/, "$1").replace(/\\"/g, '"');
-  });
-  meta.order = Number(meta.order || 99);
-  meta.track = (meta.track || "").split(",")[0].trim();
-  return meta;
-}
-
-function card(c) {
-  const soon = c.status === "soon";
-  const tags = [];
-  if (c.access === "free") tags.push(`<span class="aq-tag tag-free">${t("b.free")}</span>`);
-  if (c.access === "paid") tags.push(`<span class="aq-tag tag-paid">${t("b.paid")}</span>`);
-  if (soon) tags.push(`<span class="aq-tag tag-soon">${t("b.soon")}</span>`);
-  if (c.level) tags.push(`<span class="aq-tag">${esc(c.level)}</span>`);
-  const meta = [c.audience, c.duration].filter(Boolean).map(esc).join(" · ");
-  let cta;
-  if (!soon && c.access !== "paid" && c.url) cta = `<a class="aq-btn aq-btn--primary aq-btn--sm" href="${esc(c.url)}">${t("cta.learn")} &rarr;</a>`;
-  else if (!soon && c.access === "paid") cta = `<a class="aq-btn aq-btn--primary aq-btn--sm" href="${SITE.line}" target="_blank" rel="noopener">${t("cta.enrol")} &rarr;</a>`;
-  else cta = `<a class="aq-btn aq-btn--sm" href="${SITE.line}" target="_blank" rel="noopener">${t("cta.notify")}</a>`;
-  const cover = c.cover ? `<img src="${esc(c.cover)}" alt="" loading="lazy">`
-    : `<span><small>${esc(TRACK[c.track]?.name || "COURSE")}</small>${esc(c.title_en || c.title)}</span>`;
-  const link = (!soon && c.access !== "paid" && c.url) ? esc(c.url) : null;
-  const title = SITE.lang === "en" && c.title_en ? c.title_en : c.title;
-  const sub = SITE.lang === "en" ? (c.title_en && c.title_en !== c.title ? c.title : "") : c.title_en;
-  return `<article class="gcard course aq-glass aq-reveal" data-aq-tilt>
-    ${link ? `<a class="cover cover--${esc(c.track)}" href="${link}" tabindex="-1" aria-hidden="true">${cover}</a>` : `<div class="cover cover--${esc(c.track)}">${cover}</div>`}
-    <div class="body">
-      <div class="tags">${tags.join("")}</div>
-      <h2>${link ? `<a href="${link}">${esc(title)}</a>` : esc(title)}</h2>
-      ${sub ? `<div class="sub">${esc(sub)}</div>` : ""}
-      <p>${esc(c.summary)}</p>
-      ${meta ? `<div class="meta">${meta}</div>` : ""}
-      <div class="foot">${cta}</div>
-    </div></article>`;
-}
-
-const byAccess = c => current === "all" || (current === "soon" ? c.status === "soon" : c.access === current && c.status !== "soon");
-function section(tr, list) {
-  const en = SITE.lang === "en";
-  return `<section class="track-sec" id="track-${tr.k}" aria-labelledby="h-${tr.k}">
-    <header class="track-head"><div>
-      <div class="aq-eyebrow">${esc(tr.name)} · ${t("n.courses").replace("{n}", list.length)}</div>
-      <h2 class="aq-h2" id="h-${tr.k}">${esc(en ? tr.name : tr.th)}</h2>
-      <p class="aq-lead">${esc(en ? tr.d_en : tr.d_th)}</p></div></header>
-    <div class="site-grid">${list.map(card).join("")}</div></section>`;
-}
-function render() {
-  const grid = document.getElementById("grid");
-  const groups = TRACKS.filter(tr => track === "all" || tr.k === track)
-    .map(tr => [tr, courses.filter(c => c.track === tr.k && byAccess(c))]).filter(([, l]) => l.length);
-  grid.innerHTML = groups.length ? groups.map(([tr, l]) => section(tr, l)).join("") : `<p class="site-empty">${t("empty")}</p>`;
-  const count = k => courses.filter(c => (k === "all" || c.track === k) && byAccess(c)).length;
-  document.getElementById("tracks").innerHTML = [["all", t("tr.all")]].concat(TRACKS.map(x => [x.k, x.name]))
-    .map(([k, l]) => `<button type="button" class="aq-chip" data-k="${k}" aria-pressed="${k === track}">${esc(l)} <span class="n">${count(k)}</span></button>`).join("");
-  document.getElementById("filters").innerHTML = FILTERS.map(k =>
-    `<button type="button" class="aq-chip" data-k="${k}" aria-pressed="${k === current}">${t("f." + k)}</button>`).join("");
-  document.querySelectorAll("#tracks button").forEach(b => b.onclick = () => { track = b.dataset.k; syncUrl(); render(); });
-  document.querySelectorAll("#filters button").forEach(b => b.onclick = () => { current = b.dataset.k; render(); });
-  grid.querySelectorAll(".site-grid").forEach(g => { AQ.bindTilt(g); AQ.observe(g); });
-}
-function syncUrl() {
-  const u = new URL(location.href);
-  track === "all" ? u.searchParams.delete("track") : u.searchParams.set("track", track);
-  history.replaceState(null, "", u);
-}
-window.addEventListener("site:lang", render);
-
-(async () => {
-  // retire the old root service worker of the Day 0 app (scope /ai2026/)
-  if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => {
-    if (new URL(r.scope).pathname.replace(/\/$/, "") === location.pathname.replace(/\/(index\.html)?$/, "")) r.unregister();
-  })).catch(() => {});
-  try {
-    const slugs = await (await fetch("courses/index.json", { cache: "no-store" })).json();
-    courses = (await Promise.all(slugs.map(async s => {
-      const r = await fetch(`courses/${s}/course.md`, { cache: "no-store" });
-      return r.ok ? parseCourse(await r.text(), s) : null;
-    }))).filter(Boolean).sort((a, b) => a.order - b.order);
-  } catch (e) { console.error(e); }
-  const want = new URL(location.href).searchParams.get("track");
-  if (want && TRACK[want]) track = want;
-  render();
-})();
-</script>
+<script>LMS.page("home");</script>
 </body>
 </html>

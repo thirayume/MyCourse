@@ -17,7 +17,7 @@ function switchView(target){
   window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
   history.replaceState(null,'','#'+target.replace('-view',''));
 }
-$$('.nav-btn,.brand-button,.quick-nav').forEach(btn=>btn.addEventListener('click',()=>{
+$$('.nav-btn,.brand-button:not(.brand-link),.quick-nav').forEach(btn=>btn.addEventListener('click',()=>{
   const target=btn.dataset.target; if(target) switchView(target);
   if(btn.dataset.openDoc){ setTimeout(()=>openDocumentByFile(btn.dataset.openDoc,btn.dataset.find||''),50); }
 }));
@@ -48,7 +48,6 @@ function renderSpecialGems(query=''){
   const q=query.trim().toLowerCase();
   const items=specialGems.filter(item=>{
     if(item.enabled===false) return false;
-    if(activeCourse?.skills?.length && !activeCourse.skills.includes(item.id)) return false;
     if(!q) return true;
     return [item.title,item.description,item.category]
       .filter(Boolean)
@@ -289,58 +288,19 @@ document.addEventListener('click',event=>{
 
 /* ---------- Dynamic Markdown ---------- */
 let manifest=[], currentDocPath='', rawMarkdownCache='', currentSectionFilter='all';
-/* ---------- Course mode: ?course=<slug> shows only that sub-course's documents ---------- */
+/* Sub-courses now live in the LMS (courses/catalog.json -> learn/). ?course= links are redirected in index.html. */
 const TRACKS={msme:'AI for MSME',health:'AI for Healthcare',edu:'AI for Edu',citizen:'AI for Digital Citizen',gov:'AI for Government'};
 const DOC_ALIAS={'content/day1-education.md':'content/edu-teaching.md','content/day2-workplace.md':'content/gov-everyday-work.md'};
-let activeCourse=null;
-const listOf=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean);
-function parseFrontMatter(md){
-  const m=md.replace(/\r/g,'').match(/^---\s*\n([\s\S]*?)\n---/); const o={};
-  if(m) m[1].split('\n').forEach(l=>{const kv=l.match(/^([A-Za-z_]+):\s*(.*)$/); if(kv) o[kv[1]]=kv[2].trim().replace(/^"(.*)"$/,'$1').replace(/\\"/g,'"');});
-  return o;
-}
-async function loadCourse(){
-  const slug=new URLSearchParams(location.search).get('course');
-  if(!slug||!/^[a-z0-9-]+$/.test(slug)) return null;
-  try{
-    const r=await fetch('../'+slug+'/course.md',{cache:'no-cache'}); if(!r.ok) return null;
-    const c=parseFrontMatter(await r.text());
-    c.slug=slug; c.docs=listOf(c.docs); c.skills=listOf(c.skills); c.tracks=listOf(c.track);
-    return c.docs.length?c:null;
-  }catch(e){ return null; }
-}
-function renderCourseBanner(){
-  const side=$('dynamic-doc-list')?.closest('.sidebar'); if(!side||!activeCourse) return;
-  const c=activeCourse, track=c.tracks.map(k=>TRACKS[k]).filter(Boolean).join(' · ');
-  const box=document.createElement('div'); box.className='course-banner';
-  box.innerHTML=`<span class="course-banner-track">${escapeHtml(track||'Course')}</span>
-    <strong>${escapeHtml(c.title||'')}</strong>
-    ${c.duration?`<small>${escapeHtml(c.duration)}</small>`:''}
-    <div class="course-banner-links">
-      ${c.skills.length?'<button type="button" class="chip-filter" data-goto="gems-view"><i class="fa-solid fa-wand-magic-sparkles"></i> Gemini Skills</button>':''}
-      ${c.view==='game'?'<button type="button" class="chip-filter" data-goto="game-view"><i class="fa-solid fa-gamepad"></i> เล่น AI Bug Spotter</button>':''}
-      <a class="chip-filter" href="../../?track=${encodeURIComponent(c.tracks[0]||'')}"><i class="fa-solid fa-layer-group"></i> คอร์สอื่นในกลุ่ม</a>
-      <a class="chip-filter" href="./"><i class="fa-solid fa-book-bookmark"></i> คลังเนื้อหาทั้งหมด</a>
-    </div>`;
-  box.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.goto)));
-  side.querySelector('.sidebar-title')?.after(box);
-  const h=side.querySelector('.sidebar-title h3'); if(h) h.textContent='เนื้อหาในคอร์ส';
-  const b=side.querySelector('.sidebar-title .soft-badge'); if(b) b.textContent=c.docs.length+' เอกสาร';
-  document.title=(c.title||'Course')+' — AI2026';
-  if(specialGems.length) renderSpecialGems($('gem-search')?.value||'');
-}
 async function initSidebar(){
   try{
-    const [res,course]=await Promise.all([fetch('content/manifest.json?t='+Date.now()),loadCourse()]);
+    const res=await fetch('content/manifest.json?t='+Date.now());
     if(!res.ok)throw new Error('manifest load failed'); manifest=await res.json();
     const ord=x=>Number.isFinite(Number(x.order))?Number(x.order):999; manifest.sort((a,b)=>ord(a)-ord(b));
-    activeCourse=course;
-    const items=activeCourse?activeCourse.docs.map(f=>manifest.find(x=>x.file===f)).filter(Boolean):manifest;
-    if(activeCourse) renderCourseBanner();
+    const items=manifest;
     const list=$('dynamic-doc-list'); list.innerHTML='';
     let lastGroup='';
     items.forEach((item,index)=>{
-      if(!activeCourse && item.group && item.group!==lastGroup){
+      if(item.group && item.group!==lastGroup){
         const group=document.createElement('li');
         group.className='doc-group-label';
         group.textContent=item.group;
@@ -474,4 +434,4 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')) navigator
 
 window.addEventListener('DOMContentLoaded',async()=>{
   const initiallyActive=$('.nav-btn.active'); if(initiallyActive) initiallyActive.setAttribute('aria-current','page');
-  loadMissionProgress();updateOnline();await Promise.all([initSidebar(),loadQuestions(),loadSpecialGems()]);const params=new URLSearchParams(location.search),room=params.get('room');const hash=location.hash.replace('#','');const map={home:'home-view',gems:'gems-view',skills:'gems-view',prompts:'prompts-view',game:'game-view',lab:'lab-view'};if(map[hash])switchView(map[hash]);else if(activeCourse)switchView(activeCourse.view==='game'?'game-view':'prompts-view');if(room){switchView('game-view');$('btn-mode-multi')?.click();$('join-room-id').value=room;}});
+  loadMissionProgress();updateOnline();await Promise.all([initSidebar(),loadQuestions(),loadSpecialGems()]);const params=new URLSearchParams(location.search),room=params.get('room');const hash=location.hash.replace('#','');const map={home:'home-view',gems:'gems-view',skills:'gems-view',prompts:'prompts-view',game:'game-view',lab:'lab-view'};if(map[hash])switchView(map[hash]);if(room){switchView('game-view');$('btn-mode-multi')?.click();$('join-room-id').value=room;}});
