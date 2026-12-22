@@ -88,7 +88,8 @@
       return '<a href="' + s[0] + '"' + (s[2] === page ? ' aria-current="page"' : "") + '><b data-i18n="' + s[1] + '"></b><small data-i18n="' + s[1] + '.d"></small></a>';
     }).join("");
     return '<div class="aq-topbar"><div class="aq-wrap"><div class="aq-topbar__in aq-glass">' +
-      '<a class="aq-brand" href="' + SITE.url("./") + '" title="' + SITE.t("nav.home") + '"><i class="aq-dot"></i>THIRAYUME<span class="sub"><span class="sep">&nbsp;/&nbsp;</span><span data-i18n="brand.sub"></span></span></a>' +
+      '<span class="aq-brand"><a class="aq-brand__home" href="' + portfolio + '" title="Portfolio"><i class="aq-dot"></i>THIRAYUME</a>' +
+        '<span class="sub"><span class="sep">&nbsp;/&nbsp;</span><a class="aq-brand__lms" href="' + SITE.url("./") + '" title="' + SITE.t("nav.home") + '" data-i18n="brand.sub"></a></span></span>' +
       '<nav class="aq-nav" id="site-nav" aria-label="LMS">' + nav +
         '<a class="site-nav-line" href="' + LINE + '" target="_blank" rel="noopener" data-i18n="line"></a></nav>' +
       '<div class="aq-tools">' +
