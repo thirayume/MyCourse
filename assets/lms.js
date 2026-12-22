@@ -78,7 +78,9 @@
   var en = function () { return SITE.lang === "en"; };
   var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
   var $ = function (s, r) { return (r || document).querySelector(s); };
-  var CAT = null;
+  var CAT = null, STATS = null;   // STATS = courses/stats.json (prompt count etc., written by tools/build_pages.py)
+  fetch(new URL("courses/stats.json", SITE.base).href, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (s) { STATS = s; var n = document.getElementById("lms-np"); if (s && n) n.textContent = s.prompts; }).catch(function () {});
 
   /* ---------- urls ---------- */
   var U = {
@@ -239,7 +241,7 @@
         '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="color:var(--accent);flex:0 0 auto"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
         '<input name="q" type="search" autocomplete="off" placeholder="' + esc(t("l.search")) + '" aria-label="' + esc(t("l.search")) + '"><button class="aq-btn aq-btn--primary aq-btn--sm" type="submit">' + t("h.browse") + "</button></form>" +
       '<div class="lms-stats"><span><b>' + CAT.courses.length + "</b>" + (en() ? "courses" : "คอร์ส") + "</span><span><b>" + CAT.tracks.length + "</b>" + (en() ? "tracks" : "กลุ่ม") +
-        "</span><span><b>" + open + "</b>" + (en() ? "open now" : "เปิดเรียนแล้ว") + "</span><span><b>99+</b>Prompts</span></div></section>" +
+        "</span><span><b>" + open + "</b>" + (en() ? "open now" : "เปิดเรียนแล้ว") + '</span><span><b id="lms-np">' + (STATS ? STATS.prompts : "99") + "</b>Prompts</span></div></section>" +
       '<section class="lms-sec"><div class="aq-eyebrow">' + t("l.alltr") + '</div><h2 class="aq-h2">' + t("h.tracks") + '</h2><p class="aq-lead">' + t("h.tracks.d") + "</p>" +
         '<div class="lms-tiles">' + CAT.tracks.map(trackTile).join("") + "</div></section>" +
       '<section class="lms-sec"><div class="lms-sec__head"><div><div class="aq-eyebrow">' + t("h.feat") + '</div><h2 class="aq-h2">' + t("h.feat") + "</h2></div>" +

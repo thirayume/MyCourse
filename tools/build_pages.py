@@ -9,6 +9,9 @@ Writes (all thin HTML shells; assets/lms.js renders the content):
   tracks/<k>/index.html          track page, one per track
   learn/index.html               lesson player (?c=<slug>&l=<lessonKey>)
   my/index.html                  my learning (localStorage progress)
+  privacy/, terms/               privacy notice + terms of use (text in tools/legal.py)
+  courses/stats.json             course/track/prompt counts (read by the LMS home and the portfolio)
+  sitemap.xml                    every public page (learn/ and my/ are noindex)
 Course titles/summaries go into <title>, description and OpenGraph so each page is shareable and indexable.
 """
 import html
@@ -79,7 +82,7 @@ def page(rel, *, title, desc, canonical, body, page_id, call, image=None, extra_
            f'<script src="{up}assets/site.js"></script>\n'
            f'<script src="{up}assets/lms.js"></script>\n'
            f'<script src="{up}assets/aqua/ambient.js" defer></script>\n'
-           f"<script>LMS.page({call});</script>\n</body>\n</html>\n")
+           + (f"<script>LMS.page({call});</script>\n" if call else "") + "</body>\n</html>\n")
     path = os.path.join(ROOT, *rel.split("/"))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
@@ -133,9 +136,6 @@ for c in courses:
         title=f"{c['title']} — {t['name']} | My Courses", desc=c.get("summary") or c["title"],
         canonical=SITE + f"courses/{c['slug']}/", image=img,
         body=main_wrap(f"<b>{e(c['title'])}</b> — {e(c.get('summary'))}")))
-    stale = os.path.join(ROOT, "courses", c["slug"], "course.md")
-    if os.path.exists(stale):
-        os.remove(stale)
 
 written.append(page(
     "learn/index.html", page_id="learn", call='"learn"', top=False, body_class="lp-page",
@@ -150,8 +150,70 @@ written.append(page(
     canonical=SITE + "my/", extra_head='<meta name="robots" content="noindex">\n',
     body=main_wrap("เปิด JavaScript เพื่อดูคอร์สของคุณ")))
 
-idx = os.path.join(ROOT, "courses", "index.json")
-if os.path.exists(idx):
-    os.remove(idx)
+import legal  # tools/legal.py — privacy notice + terms (TH/EN)
+
+for slug, doc in legal.PAGES.items():
+    written.append(page(
+        f"{slug}/index.html", page_id="policy", call=None,
+        title=f"{doc['title_th']} — My Courses", desc=doc["desc"], canonical=SITE + f"{slug}/",
+        body='<main class="aq-wrap site-main lms-main lms-legal">\n'
+             f'<nav class="lms-crumbs" aria-label="breadcrumb"><a href="../"><span class="i18n-th">หน้าหลัก LMS</span><span class="i18n-en">LMS home</span></a><span aria-hidden="true">›</span>'
+             f'<span aria-current="page"><span class="i18n-th">{e(doc["title_th"])}</span><span class="i18n-en">{e(doc["title_en"])}</span></span></nav>\n'
+             f'<article class="lms-doc aq-glass"><div class="i18n-th" lang="th">{doc["th"]}</div><div class="i18n-en" lang="en">{doc["en"]}</div></article>\n</main>'))
+
+
+# ---------- prompt count (same card rules as prompts.html parsePack) -> courses/stats.json ----------
+import re
+
+CARD = re.compile(r"^(Card|Prompt)\s+\S+\s+[—–-]")
+CODE = re.compile(r"^[A-Z]{1,5}\d+(?:\.\d+)?\s+[—–-]\s")
+EMOJI = re.compile("[\U0001F000-\U0001FFFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]")
+
+
+def count_cards(md):
+    units, pre, cur, fence, lang = [], [], None, None, ""
+    for line in md.replace("\r", "").split("\n"):
+        if fence:
+            if line.strip() == fence:
+                fence = None
+                if lang == "text":
+                    (cur["blocks"] if cur else pre).append(1)
+            continue
+        f = re.match(r"^\s*(```+|~~~+)\s*([\w-]*)\s*$", line)
+        if f:
+            fence, lang = f.group(1), f.group(2).lower()
+            continue
+        h = re.match(r"^(#{1,6})\s+(.*?)\s*#*\s*$", line)
+        if not h:
+            continue
+        level, text = len(h.group(1)), re.sub(r"\s+", " ", EMOJI.sub("", h.group(2))).strip()
+        if (level == 2 and CARD.match(text)) or (level <= 2 and CODE.match(text)):
+            cur = {"level": level, "blocks": []}
+            units.append(cur)
+        elif cur and level <= cur["level"]:
+            cur = None
+    n = sum(1 for u in units if u["blocks"])
+    return n if units else (1 if pre else 0)
+
+
+base = os.path.join(ROOT, *CAT["content_base"].strip("/").split("/"))
+manifest = json.load(open(os.path.join(base, "content", "manifest.json"), encoding="utf-8"))
+prompts = sum(count_cards(open(os.path.join(base, *m["file"].split("/")), encoding="utf-8").read())
+              for m in manifest if m.get("library"))
+stats = {"courses": len(courses), "tracks": len(tracks), "open": sum(c.get("status") != "soon" for c in courses), "prompts": prompts}
+with open(os.path.join(ROOT, "courses", "stats.json"), "w", encoding="utf-8", newline="\n") as f:
+    json.dump(stats, f, ensure_ascii=False, indent=1)
+    f.write("\n")
+written.append("courses/stats.json " + json.dumps(stats))
+
+# ---------- sitemap.xml (learn/ and my/ are noindex) ----------
+urls = ["", "courses/", "prompts.html", "tools.html", "privacy/", "terms/", CAT["content_base"]]
+urls += [f"tracks/{k}/" for k in tracks] + [f"courses/{c['slug']}/" for c in courses]
+with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    f.writelines(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls)
+    f.write("</urlset>\n")
+written.append(f"sitemap.xml ({len(urls)} urls)")
+
 print("\n".join(written))
-print(len(written), "pages")
+print(len(written), "outputs")

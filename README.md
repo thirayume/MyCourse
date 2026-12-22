@@ -15,6 +15,9 @@ tracks/<track>/                 หน้ากลุ่ม: เส้นทา�
 courses/<slug>/                 หน้ารายละเอียดคอร์ส: สิ่งที่จะได้เรียน · หลักสูตร (โมดูล/บทเรียน) · ผู้สอน · คอร์สที่เกี่ยวข้อง
 learn/?c=<slug>&l=<lesson>      ห้องเรียน (player): สารบัญ · บทเรียน Markdown + ปุ่ม Copy Prompt · ก่อน/ถัดไป · ทำเครื่องหมายว่าเรียนจบ
 my/                             คอร์สของฉัน — ความคืบหน้าจาก localStorage (lms.progress.v1)
+privacy/, terms/                นโยบายความเป็นส่วนตัว (PDPA) และเงื่อนไขการใช้งาน — แก้ข้อความที่ tools/legal.py (ต้องปรับก่อนเปิดบัญชีผู้เรียน/ชำระเงิน)
+courses/stats.json              จำนวนคอร์ส/กลุ่ม/Prompt (สร้างอัตโนมัติ) — หน้าหลัก LMS และ Portfolio อ่านไฟล์นี้
+sitemap.xml                     ทุกหน้าสาธารณะ (สร้างอัตโนมัติ); robots.txt อยู่ที่ root ของ repo portfolio
 prompts.html                    Prompt Library — กรองตามกลุ่มและคอร์ส (?track=&course=) การ์ดลิงก์ไปบทเรียนใน learn/
 tools.html                      Gemini Skills + ตัวอย่างแอป
 assets/site.js, site.css        แถบบนร่วม (หน้าหลัก LMS · คอร์สทั้งหมด + mega menu · Prompt Library · เครื่องมือ · คอร์สของฉัน) + footer

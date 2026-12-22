@@ -22,7 +22,7 @@
       "sw.prompts.d": "คลัง Prompt พร้อมใช้ คัดลอกได้ทันที", "sw.tools": "เครื่องมือ", "sw.tools.d": "Gemini Skills และตัวอย่างแอป",
       "sw.certs": "All Certificates", "sw.certs.d": "ใบประกาศและรางวัลทั้งหมด", "sw.btn": "สลับเว็บไซต์",
       "line": "สอบถามทาง LINE", "theme": "สลับโหมดสว่าง/มืด", "menu": "เมนู", "lang": "Switch to English",
-      "foot.line": "LINE OA", "copied": "คัดลอกแล้ว", "copy": "คัดลอก"
+      "foot.line": "LINE OA", "foot.privacy": "ความเป็นส่วนตัว", "foot.terms": "เงื่อนไขการใช้งาน", "copied": "คัดลอกแล้ว", "copy": "คัดลอก"
     },
     en: {
       "nav.back": "Portfolio", "nav.courses": "All courses", "nav.prompts": "Prompt Library", "nav.tools": "Tools", "nav.my": "My learning", "nav.home": "LMS home", "mega.all": "Browse all courses", "mega.n": "{n} courses",
@@ -31,7 +31,7 @@
       "sw.prompts.d": "Ready-to-use prompts, one-click copy", "sw.tools": "Tools", "sw.tools.d": "Gemini Skills & example apps",
       "sw.certs": "All Certificates", "sw.certs.d": "Every certificate and award", "sw.btn": "Switch site",
       "line": "Ask on LINE", "theme": "Toggle light/dark", "menu": "Menu", "lang": "เปลี่ยนเป็นภาษาไทย",
-      "foot.line": "LINE OA", "copied": "Copied", "copy": "Copy"
+      "foot.line": "LINE OA", "foot.privacy": "Privacy", "foot.terms": "Terms", "copied": "Copied", "copy": "Copy"
     }
   };
 
@@ -123,7 +123,8 @@
       '<span class="site-foot__links"><a href="' + SITE.url("./") + '" data-i18n="nav.home"></a><a href="' + SITE.url("courses/") + '" data-i18n="nav.courses"></a>' +
       '<a href="' + SITE.url("prompts.html") + '" data-i18n="nav.prompts"></a><a href="' + SITE.url("tools.html") + '" data-i18n="nav.tools"></a>' +
       '<a href="' + SITE.url("my/") + '" data-i18n="nav.my"></a><a href="' + portfolio + '">Portfolio</a>' +
-      '<a href="' + LINE + '" target="_blank" rel="noopener" data-i18n="foot.line"></a></span></div>';
+      '<a href="' + LINE + '" target="_blank" rel="noopener" data-i18n="foot.line"></a>' +
+      '<a href="' + SITE.url("privacy/") + '" data-i18n="foot.privacy"></a><a href="' + SITE.url("terms/") + '" data-i18n="foot.terms"></a></span></div>';
   }
 
   function boot() {
