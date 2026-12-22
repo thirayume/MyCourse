@@ -21,10 +21,12 @@ create table if not exists app_private.admins (
 
 -- the caller's user id (JWT `sub`). The auth schema belongs to cloud_admin and cannot be granted to
 -- `authenticated`, so policies and defaults go through this definer wrapper instead of auth.user_id().
+-- The verified claims are read first: on a fresh connection the first auth.user_id() call loads pg_session_jwt, which
+-- resets request.jwt.claims mid-request and returned NULL, so admins were briefly treated as visitors.
 create or replace function public.uid() returns text
 language sql stable security definer
 set search_path = pg_catalog
-as $$ select auth.user_id() $$;
+as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub', auth.user_id()) $$;
 revoke all on function public.uid() from public;
 grant execute on function public.uid() to authenticated;
 
@@ -37,7 +39,7 @@ as $$
     select 1
     from neon_auth."user" u
     join app_private.admins a on a.email = lower(u.email)
-    where u.id::text = auth.user_id()
+    where u.id::text = public.uid()
       and u."emailVerified"
   );
 $$;
