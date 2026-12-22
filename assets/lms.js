@@ -160,7 +160,7 @@
   }
   var MD = {};
   function fetchMd(src) {
-    if (!MD[src]) MD[src] = fetch(U.content(src), { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(src); return r.text(); });
+    if (!MD[src]) MD[src] = fetch(U.content(src), { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(src); return r.text(); }).then(function (t) { return t.replace(/^\uFEFF?---\r?\n(?:[\s\S]*?\r?\n)?---\r?\n?/, ""); });  // CMS front matter, if any
     return MD[src];
   }
   function splitDoc(md, fileKey) {

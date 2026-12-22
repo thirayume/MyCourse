@@ -1,0 +1,135 @@
+# Sveltia CMS for the MyCourse LMS (public repo). Sign in with a fine-grained GitHub token
+# (Contents: Read and write, this repo only). Saving commits to main; .github/workflows/build.yml
+# then regenerates the course pages, stats.json and sitemap.xml.
+# PUBLIC REPO: free lessons only. Paid lesson bodies live in Neon (lms_lessons), never here.
+backend:
+  name: github
+  repo: thirayume/MyCourse
+  branch: main
+  commit_messages:
+    create: 'content: create {{collection}} “{{slug}}”'
+    update: 'content: update {{collection}} “{{slug}}”'
+    delete: 'content: delete {{collection}} “{{slug}}”'
+    uploadMedia: 'content: upload “{{path}}”'
+    deleteMedia: 'content: delete “{{path}}”'
+site_url: https://thirayume.github.io/MyCourse/
+display_url: https://thirayume.github.io/MyCourse/
+logo:
+  src: ../favicon.ico
+# Uploaded images land beside the Day 0 content; paths are stored relative to content_base.
+media_folder: courses/smart-teacher-day0/assets/uploads
+public_folder: assets/uploads
+# Leave unused optional keys out of the JSON (a module item is either src or activity).
+output:
+  omit_empty_optional_fields: true
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+- name: catalog
+  label: Course catalog
+  editor:
+    preview: false
+  files:
+  - name: catalog
+    label: Catalog (tracks & courses)
+    file: courses/catalog.json
+    format: json
+    fields:
+    - { name: version, label: Version, widget: number, value_type: int }
+    - { name: content_base, label: Content base folder, widget: string, hint: 'Lesson / cover paths are relative to this folder.' }
+    - { name: line, label: LINE OA (enrol link), widget: string }
+    - name: tracks
+      label: Tracks
+      widget: list
+      summary: '{{fields.k}} — {{fields.name}}'
+      fields:
+      - { name: k, label: Key, widget: string, hint: 'Short id used by courses (e.g. edu)' }
+      - { name: name, label: Name (EN), widget: string }
+      - { name: th, label: Name (TH), widget: string }
+      - { name: icon, label: Icon, widget: string }
+      - { name: d_th, label: Description (TH), widget: text }
+      - { name: d_en, label: Description (EN), widget: text }
+    - name: courses
+      label: Courses
+      widget: list
+      summary: '{{fields.order}} · {{fields.slug}} — {{fields.title}} ({{fields.status}})'
+      fields:
+      - { name: slug, label: Slug, widget: string, pattern: ['^[a-z0-9-]+$', 'lowercase, digits, hyphens'] }
+      - { name: track, label: Track, widget: select, options: [citizen, edu, gov, health, msme] }
+      - { name: order, label: Order, widget: number, value_type: int }
+      - { name: title, label: Title (TH), widget: string }
+      - { name: title_en, label: Title (EN), widget: string }
+      - { name: summary, label: Summary, widget: text }
+      - { name: level, label: Level, widget: string }
+      - { name: audience, label: Audience, widget: string }
+      - { name: duration, label: Duration, widget: string }
+      - { name: access, label: Access, widget: select, options: [free, paid], default: free, hint: 'paid = lessons are served from Neon; keep their bodies out of this repo.' }
+      - { name: status, label: Status, widget: select, options: [open, soon], default: soon }
+      - { name: price, label: Price (THB), widget: number, value_type: int, required: false }
+      - { name: cover, label: Cover image, widget: image, required: false }
+      - { name: featured, label: Featured, widget: boolean, default: false }
+      - { name: skills, label: Skills, widget: list, required: false }
+      - { name: outcomes, label: Outcomes, widget: list, required: false }
+      - name: modules
+        label: Modules
+        widget: list
+        summary: '{{fields.title}}'
+        fields:
+        - { name: title, label: Title (TH), widget: string }
+        - { name: title_en, label: Title (EN), widget: string, required: false }
+        - name: items
+          label: Items
+          widget: list
+          summary: '{{fields.src}}{{fields.activity}}'
+          hint: 'Fill ONE of: lesson file (e.g. content/day0.md) or activity.'
+          fields:
+          - { name: src, label: Lesson file, widget: string, required: false }
+          - { name: activity, label: Activity, widget: select, options: [bug-spotter, ar-lab, skills], required: false }
+      - { name: app, label: App folder, widget: string, required: false, hint: 'e.g. courses/smart-teacher-day0/ — leave empty if none' }
+
+- name: library
+  label: Lesson library (manifest)
+  editor:
+    preview: false
+  files:
+  - name: manifest
+    label: Lesson list (Day 0 app & prompts)
+    file: courses/smart-teacher-day0/content/manifest.json
+    format: json
+    fields:
+    - name: entries
+      label: Lessons
+      widget: list
+      root: true
+      summary: '{{fields.order}} · {{fields.title}}'
+      fields:
+      - { name: title, label: Title, widget: string }
+      - { name: file, label: File, widget: string, hint: 'e.g. content/day0.md' }
+      - { name: icon, label: Icon (Font Awesome), widget: string, required: false }
+      - { name: category, label: Category, widget: string, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: order, label: Order, widget: number, value_type: int }
+      - { name: group, label: Group, widget: string, required: false }
+      - { name: tracks, label: Tracks, widget: select, multiple: true, options: [citizen, edu, gov, health, msme], required: false }
+      - { name: library, label: Show in prompt library, widget: boolean, required: false }
+      - { name: mission, label: Mission no., widget: number, value_type: int, required: false }
+      - { name: time, label: Time, widget: string, required: false }
+      - { name: draft, label: Draft (hide), widget: boolean, required: false }
+
+- name: lessons
+  label: Lessons (markdown)
+  folder: courses/smart-teacher-day0/content
+  extension: md
+  format: frontmatter
+  create: true
+  delete: false
+  identifier_field: title
+  slug: '{{fields.title}}'
+  summary: '{{slug}}'
+  editor:
+    preview: false
+  fields:
+  - { name: title, label: Title (file name for new lessons), widget: string, required: false, hint: 'Optional. The page strips this header; the lesson title comes from its first heading.' }
+  - { name: body, label: Lesson, widget: markdown }

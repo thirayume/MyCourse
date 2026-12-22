@@ -118,6 +118,7 @@ function splitTitle(text) {
   return m ? { code: m[1], name: m[2].trim() } : { code: "", name: text };
 }
 function parsePack(md, pack) {
+  md = md.replace(/^\uFEFF?---\r?\n(?:[\s\S]*?\r?\n)?---\r?\n?/, "");  // CMS front matter, if any
   const lines = md.replace(/\r/g, "").split("\n");
   const units = [], pre = { blocks: [] };
   let h1 = "", cur = null, head = "", fence = null, lang = "", buf = [];

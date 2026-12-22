@@ -171,6 +171,7 @@ EMOJI = re.compile("[\U0001F000-\U0001FFFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D
 
 
 def count_cards(md):
+    md = re.sub(r"\A\ufeff?---\r?\n(?:.*?\r?\n)?---\r?\n?", "", md, flags=re.S)  # CMS front matter, if any
     units, pre, cur, fence, lang = [], [], None, None, ""
     for line in md.replace("\r", "").split("\n"):
         if fence:

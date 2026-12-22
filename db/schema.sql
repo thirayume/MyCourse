@@ -142,3 +142,24 @@ create policy read_enrolled on public.lms_lessons for select to authenticated
 drop policy if exists admin_write on public.lms_lessons;
 create policy admin_write on public.lms_lessons for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
+
+-- ---------------------------------------------------------------- admin: learner overview (admin hub → Learners)
+-- Reads neon_auth."user" + everyone's progress, so it runs as the owner and returns nothing to non-admins.
+create or replace function public.admin_learners()
+returns table (user_id text, name text, email text, joined_at timestamptz, last_active timestamptz,
+               lessons_done bigint, courses jsonb)
+language sql stable security definer
+set search_path = pg_catalog, public
+as $$
+  select u.id::text, u.name, u.email, u."createdAt",
+         (select max(p.done_at) from public.lms_progress p where p.user_id = u.id::text),
+         (select count(*) from public.lms_progress p where p.user_id = u.id::text),
+         (select coalesce(jsonb_object_agg(x.course_slug, x.n), '{}'::jsonb)
+            from (select p.course_slug, count(*) as n from public.lms_progress p
+                  where p.user_id = u.id::text group by p.course_slug) x)
+  from neon_auth."user" u
+  where public.is_admin()
+  order by u."createdAt" desc;
+$$;
+revoke all on function public.admin_learners() from public;
+grant execute on function public.admin_learners() to authenticated;

@@ -372,7 +372,7 @@ async function openDocumentByFile(file,find=''){
 }
 async function fetchMarkdown(file){
   if(!file)return; currentDocPath=file; $('loading-indicator')?.classList.remove('hidden'); if($('markdown-output'))$('markdown-output').innerHTML='';
-  try{ const res=await fetch(file+'?t='+Date.now()); if(!res.ok)throw new Error('ไม่สามารถโหลด '+file); rawMarkdownCache=await res.text(); applyFiltersAndRender(); }
+  try{ const res=await fetch(file+'?t='+Date.now()); if(!res.ok)throw new Error('ไม่สามารถโหลด '+file); rawMarkdownCache=(await res.text()).replace(/^\uFEFF?---\r?\n(?:[\s\S]*?\r?\n)?---\r?\n?/,''); applyFiltersAndRender(); }
   catch(err){ if($('markdown-output'))$('markdown-output').innerHTML=`<div class="notice">${escapeHtml(err.message)}</div>`; }
   finally{$('loading-indicator')?.classList.add('hidden');}
 }

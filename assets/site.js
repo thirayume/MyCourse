@@ -23,7 +23,7 @@
       "sw.certs": "All Certificates", "sw.certs.d": "ใบประกาศและรางวัลทั้งหมด", "sw.btn": "สลับเว็บไซต์",
       "line": "สอบถามทาง LINE", "theme": "สลับโหมดสว่าง/มืด", "menu": "เมนู", "lang": "Switch to English",
       "foot.line": "LINE OA", "foot.privacy": "ความเป็นส่วนตัว", "foot.terms": "เงื่อนไขการใช้งาน", "copied": "คัดลอกแล้ว", "copy": "คัดลอก",
-      "acct.in": "เข้าสู่ระบบ", "acct.out": "ออกจากระบบ", "acct.tip": "เข้าสู่ระบบด้วย Google เพื่อเก็บความคืบหน้าไว้ทุกอุปกรณ์"
+      "acct.admin": "ผู้ดูแลระบบ", "acct.in": "เข้าสู่ระบบ", "acct.out": "ออกจากระบบ", "acct.tip": "เข้าสู่ระบบด้วย Google เพื่อเก็บความคืบหน้าไว้ทุกอุปกรณ์"
     },
     en: {
       "nav.back": "Portfolio", "nav.courses": "All courses", "nav.prompts": "Prompt Library", "nav.tools": "Tools", "nav.my": "My learning", "nav.home": "LMS home", "mega.all": "Browse all courses", "mega.n": "{n} courses",
@@ -33,7 +33,7 @@
       "sw.certs": "All Certificates", "sw.certs.d": "Every certificate and award", "sw.btn": "Switch site",
       "line": "Ask on LINE", "theme": "Toggle light/dark", "menu": "Menu", "lang": "เปลี่ยนเป็นภาษาไทย",
       "foot.line": "LINE OA", "foot.privacy": "Privacy", "foot.terms": "Terms", "copied": "Copied", "copy": "Copy",
-      "acct.in": "Sign in", "acct.out": "Sign out", "acct.tip": "Sign in with Google to keep your progress on every device"
+      "acct.admin": "Admin", "acct.in": "Sign in", "acct.out": "Sign out", "acct.tip": "Sign in with Google to keep your progress on every device"
     }
   };
 
@@ -95,6 +95,7 @@
       '<nav class="aq-nav" id="site-nav" aria-label="LMS">' + nav +
         '<a class="site-nav-line" href="' + LINE + '" target="_blank" rel="noopener" data-i18n="line"></a></nav>' +
       '<div class="aq-tools">' +
+        '<a class="aq-btn aq-btn--sm site-admin" id="site-admin" href="' + portfolio + 'admin/#courses" hidden data-i18n="acct.admin"></a>' +
         '<button class="aq-btn aq-btn--sm site-acct" type="button" id="site-acct" hidden></button>' +
         '<a class="aq-btn aq-btn--sm site-line" href="' + LINE + '" target="_blank" rel="noopener">' + ICON.chat + '<span data-i18n="line"></span></a>' +
         '<div class="aq-switcher"><button class="aq-iconbtn" type="button" data-aq-switcher-btn aria-haspopup="true" aria-expanded="false" data-i18n-aria="sw.btn" title="Switch site">' + ICON.grid + '</button>' +
@@ -150,7 +151,8 @@
   /* Neon sign-in (shared with the portfolio). Off until DB_URL is set in assets/aqua/thy-neon.js. */
   var acct = { enabled: false, user: null };
   function acctUi() {
-    var b = document.getElementById("site-acct"); if (!b) return;
+    var b = document.getElementById("site-acct"), a = document.getElementById("site-admin"); if (!b) return;
+    if (a) a.hidden = !(acct.enabled && acct.isAdmin);
     b.hidden = !acct.enabled; if (b.hidden) return;
     var who = acct.user && (acct.user.name || acct.user.email || "");
     b.textContent = acct.user ? SITE.t("acct.out") : SITE.t("acct.in");

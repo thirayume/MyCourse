@@ -1,0 +1,59 @@
+# Regenerate the static LMS pages whenever the catalog or lessons change (e.g. a save in /admin).
+# Generated files are committed back to main; GitHub Pages then publishes them.
+name: Build course pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "courses/catalog.json"
+      - "courses/smart-teacher-day0/content/**"
+      - "tools/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build pages, stats and sitemap
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python tools/build_pages.py
+
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A   # a clean checkout: only build_pages.py output can have changed
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"; echo "PUSHED=0" >> "$GITHUB_ENV"; exit 0
+          fi
+          git commit -m "build: regenerate course pages"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && break
+            sleep 5
+          done
+          echo "PUSHED=1" >> "$GITHUB_ENV"
+
+      - name: Ask GitHub Pages to publish the new commit
+        if: env.PUSHED == '1'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
