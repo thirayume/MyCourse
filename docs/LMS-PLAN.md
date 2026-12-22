@@ -106,6 +106,18 @@ Neon มีแค่ฐานข้อมูล Postgres แบบ serverless �
 
 ช่วงเริ่มต้นใช้ระหว่างรอได้ (Phase 0): สมัครผ่าน LINE OA → โอน PromptPay → ส่ง "รหัสเปิดคอร์ส" ให้ผู้เรียน (ทำมือ)
 
+### การเข้าระบบหลังบ้าน (admin) — ผู้ใช้ขอ 22 ธ.ค. 2026
+
+เงื่อนไข: เข้าได้เฉพาะบัญชี Google ของเจ้าของ **2 บัญชี** เท่านั้น ถ้าใช้ Google ไม่ได้ ให้ใช้รหัสผ่าน + แอป Authenticator (TOTP)
+รายชื่ออีเมลที่อนุญาต **ห้ามเขียนลง repo** (ทั้งสอง repo เป็นสาธารณะ) — เก็บเป็น secret `ADMIN_EMAILS` ของ Worker เท่านั้น
+
+| ส่วน | ปัจจุบัน | แนวทาง |
+|---|---|---|
+| Portfolio `/admin` (Sveltia CMS) | เข้าด้วยบัญชี GitHub — บันทึกได้เฉพาะบัญชีที่มีสิทธิ์เขียน repo (คือเจ้าของคนเดียว) | **ทันที:** เปิด 2FA ของ GitHub ด้วยแอป Authenticator (= รหัสผ่าน + TOTP) · **ถ้าต้องการ Google:** ย้ายเว็บไปโดเมนของตัวเองที่ผ่าน Cloudflare แล้วครอบ `/admin` ด้วย Cloudflare Access (Google login + allowlist 2 อีเมล, ฟรีถึง 50 ผู้ใช้) — Sveltia ยังต้องล็อกอิน GitHub ต่ออีกชั้นเพื่อ commit |
+| LMS admin (Phase 2–3: คำสั่งซื้อ ผู้เรียน คอร์ส) | ยังไม่มี | Google OAuth ผ่าน Neon Auth / Auth.js บน Cloudflare Worker · Worker ตรวจ `email_verified` และอีเมลต้องอยู่ใน `ADMIN_EMAILS` ทุก request ฝั่ง server (ไม่เชื่อค่าจากเบราว์เซอร์) · สำรอง: รหัสผ่าน (hash argon2/bcrypt) + TOTP เก็บใน Neon · session cookie `HttpOnly; Secure; SameSite=Lax` · log การเข้าใช้ใน `audit_log` |
+
+งานที่ผู้ใช้ทำเอง: สร้าง OAuth Client ใน Google Cloud Console, ตั้ง secret `ADMIN_EMAILS` / `GOOGLE_CLIENT_SECRET` ใน Worker, เปิด 2FA ของ GitHub
+
 ## 6. Phases
 
 1. **Phase 1 — IA และดีไซน์ (static, ทำได้ทันที)**
