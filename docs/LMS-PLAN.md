@@ -164,4 +164,4 @@ A course with `status: "soon"` can already carry `modules`. Then:
 
 To open one: set `status` to `"open"` in `courses/catalog.json`, remove `"draft": true` from its manifest entry, then run `python tools/build_pages.py`.
 
-Drafts on 22 Dec 2026: `ai-for-msme` (msme-business-ai.md, SME1–SME6), `ai-in-healthcare` (health-ai-practice.md, HC1–HC6), `digital-citizen-ai-safety` (citizen-digital-safety.md, DC1–DC6).
+Opened on 22 Dec 2026 (all 17 courses now open): `ai-for-msme` (msme-business-ai.md, SME1–SME6), `ai-in-healthcare` (health-ai-practice.md, HC1–HC6), `digital-citizen-ai-safety` (citizen-digital-safety.md, DC1–DC6). Sample files are in `courses/smart-teacher-day0/assets/examples/{msme,health,citizen}/`, covers in `assets/covers/`.

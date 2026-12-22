@@ -367,8 +367,7 @@
     "library": true,
     "tracks": [
       "msme"
-    ],
-    "draft": true
+    ]
   },
   {
     "title": "AI ในงานสาธารณสุข — สื่อสาร คัดกรอง ข้อมูลปลอดภัย",
@@ -388,8 +387,7 @@
     "library": true,
     "tracks": [
       "health"
-    ],
-    "draft": true
+    ]
   },
   {
     "title": "พลเมืองดิจิทัลในยุค AI — ข่าวปลอม Deepfake มิจฉาชีพ",
@@ -409,7 +407,6 @@
     "library": true,
     "tracks": [
       "citizen"
-    ],
-    "draft": true
+    ]
   }
 ]

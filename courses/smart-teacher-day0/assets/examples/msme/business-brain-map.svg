@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="'Noto Sans Thai','Leelawadee UI','Sarabun',Tahoma,sans-serif">
+  <title>Business Brain — ข้อมูล 6 ส่วนที่ AI ควรรู้เกี่ยวกับร้าน (Prompt SME1)</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06131A"/><stop offset="1" stop-color="#0E3440"/></linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="24" fill="url(#bg)"/>
+  <g stroke="#85CED1" stroke-width="2" stroke-dasharray="6 6" opacity=".6">
+    <line x1="480" y1="270" x2="190" y2="130"/><line x1="480" y1="270" x2="480" y2="95"/><line x1="480" y1="270" x2="770" y2="130"/>
+    <line x1="480" y1="270" x2="190" y2="410"/><line x1="480" y1="270" x2="480" y2="445"/><line x1="480" y1="270" x2="770" y2="410"/>
+  </g>
+  <circle cx="480" cy="270" r="92" fill="#85CED1"/>
+  <text x="480" y="262" text-anchor="middle" font-size="28" font-weight="700" fill="#06131A">Business</text>
+  <text x="480" y="296" text-anchor="middle" font-size="28" font-weight="700" fill="#06131A">Brain</text>
+  <g font-size="17" text-anchor="middle">
+    <g transform="translate(190,130)"><rect x="-120" y="-42" width="240" height="84" rx="16" fill="#123C48" stroke="#B8F2F5"/><text y="-8" fill="#B8F2F5" font-weight="700">1 · ร้านนี้คือใคร</text><text y="20" fill="#E6F6F7" font-size="14">2 บรรทัดที่บอกตัวตน</text></g>
+    <g transform="translate(480,95)"><rect x="-120" y="-42" width="240" height="84" rx="16" fill="#123C48" stroke="#B8F2F5"/><text y="-8" fill="#B8F2F5" font-weight="700">2 · สินค้าและราคา</text><text y="20" fill="#E6F6F7" font-size="14">ตารางที่ห้ามแต่งเพิ่ม</text></g>
+    <g transform="translate(770,130)"><rect x="-120" y="-42" width="240" height="84" rx="16" fill="#123C48" stroke="#B8F2F5"/><text y="-8" fill="#B8F2F5" font-weight="700">3 · ลูกค้าและปัญหา</text><text y="20" fill="#E6F6F7" font-size="14">ใครซื้อ ซื้อเพราะอะไร</text></g>
+    <g transform="translate(190,410)"><rect x="-120" y="-42" width="240" height="84" rx="16" fill="#123C48" stroke="#B8F2F5"/><text y="-8" fill="#B8F2F5" font-weight="700">4 · น้ำเสียงแบรนด์</text><text y="20" fill="#E6F6F7" font-size="14">คำที่ใช้ / คำที่ห้ามใช้</text></g>
+    <g transform="translate(480,445)"><rect x="-120" y="-42" width="240" height="84" rx="16" fill="#123C48" stroke="#B8F2F5"/><text y="-8" fill="#B8F2F5" font-weight="700">5 · นโยบายร้าน</text><text y="20" fill="#E6F6F7" font-size="14">ส่ง · คืน · ชำระเงิน</text></g>
+    <g transform="translate(770,410)"><rect x="-120" y="-42" width="240" height="84" rx="16" fill="#123C48" stroke="#B8F2F5"/><text y="-8" fill="#B8F2F5" font-weight="700">6 · ข้อมูลที่ยังขาด</text><text y="20" fill="#E6F6F7" font-size="14">ให้ AI ถามก่อนเดา</text></g>
+  </g>
+</svg>

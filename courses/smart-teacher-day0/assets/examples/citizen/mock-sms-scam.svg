@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="'Noto Sans Thai','Leelawadee UI','Sarabun',Tahoma,sans-serif">
+  <title>SMS หลอกลวงจำลอง — ใช้ฝึกหาสัญญาณเตือน</title>
+  <rect width="900" height="560" fill="#EAF6F7"/>
+  <!-- phone -->
+  <rect x="60" y="30" width="330" height="500" rx="40" fill="#0B1F27"/>
+  <rect x="76" y="60" width="298" height="446" rx="22" fill="#F7FAFB"/>
+  <rect x="180" y="40" width="90" height="10" rx="5" fill="#1E3540"/>
+  <rect x="76" y="60" width="298" height="58" rx="22" fill="#DDEDEF"/>
+  <rect x="76" y="96" width="298" height="22" fill="#DDEDEF"/>
+  <circle cx="110" cy="89" r="16" fill="#9FB8BE"/>
+  <text x="136" y="86" font-size="15" font-weight="700" fill="#0B1F27">TH-Parce1</text>
+  <text x="136" y="104" font-size="11" fill="#5B7077">ข้อความ · วันนี้ 19:42</text>
+  <rect x="92" y="138" width="262" height="206" rx="16" fill="#E4E9EB"/>
+  <text font-size="15" fill="#0B1F27">
+    <tspan x="108" y="166">[แจ้งเตือน] พัสดุของคุณ</tspan>
+    <tspan x="108" y="190">ค้างส่ง เนื่องจากที่อยู่ไม่ครบ</tspan>
+    <tspan x="108" y="214">กรุณาชำระค่าธรรมเนียม 29 บาท</tspan>
+    <tspan x="108" y="238">และยืนยันข้อมูลบัตรภายใน 2 ชม.</tspan>
+    <tspan x="108" y="262">มิฉะนั้นพัสดุจะถูกตีกลับ</tspan>
+  </text>
+  <text x="108" y="292" font-size="14" fill="#1F6FEB" text-decoration="underline">http://th-parcel-pay.invalid/x7</text>
+  <text x="108" y="324" font-size="12" fill="#5B7077">ตอบกลับ STOP เพื่อยกเลิก</text>
+  <rect x="92" y="456" width="262" height="36" rx="18" fill="#fff" stroke="#C9D6D9"/>
+  <text x="110" y="479" font-size="13" fill="#9AA9AD">ข้อความ</text>
+  <!-- callouts -->
+  <g font-size="16" fill="#06131A">
+    <text x="440" y="70" font-size="22" font-weight="700">ลองหาสัญญาณเตือนให้ครบ</text>
+    <text x="440" y="98" font-size="14" fill="#3B5960">ข้อความจำลองสำหรับ Prompt DC2 · ลิงก์เปิดไม่ได้</text>
+    <g transform="translate(440,130)"><circle r="15" cx="15" cy="0" fill="#85CED1"/><text x="15" y="6" text-anchor="middle" font-weight="700">1</text><text x="42" y="6">ชื่อผู้ส่ง “Parce1” ใช้เลข 1 แทนตัว l</text></g>
+    <g transform="translate(440,180)"><circle r="15" cx="15" cy="0" fill="#85CED1"/><text x="15" y="6" text-anchor="middle" font-weight="700">2</text><text x="42" y="6">เร่งเวลา “ภายใน 2 ชม.” + ขู่ว่าพัสดุจะถูกตีกลับ</text></g>
+    <g transform="translate(440,230)"><circle r="15" cx="15" cy="0" fill="#85CED1"/><text x="15" y="6" text-anchor="middle" font-weight="700">3</text><text x="42" y="6">ขอข้อมูลบัตร เพื่อจ่ายเงินแค่ 29 บาท</text></g>
+    <g transform="translate(440,280)"><circle r="15" cx="15" cy="0" fill="#85CED1"/><text x="15" y="6" text-anchor="middle" font-weight="700">4</text><text x="42" y="6">ลิงก์ไม่ใช่เว็บไซต์ทางการของบริษัทขนส่ง</text></g>
+    <g transform="translate(440,330)"><circle r="15" cx="15" cy="0" fill="#85CED1"/><text x="15" y="6" text-anchor="middle" font-weight="700">5</text><text x="42" y="6">เราไม่ได้รอพัสดุอยู่ / ไม่ระบุเลขพัสดุ</text></g>
+    <rect x="440" y="380" width="410" height="120" rx="16" fill="#06131A"/>
+    <text x="462" y="416" fill="#B8F2F5" font-weight="700">ทำอย่างไรดี</text>
+    <text x="462" y="446" fill="#fff" font-size="15">ไม่กดลิงก์ · ไม่ตอบกลับ · เช็กพัสดุในแอป</text>
+    <text x="462" y="472" fill="#fff" font-size="15">หรือเว็บไซต์ของบริษัทขนส่งที่เราเปิดเอง</text>
+  </g>
+</svg>

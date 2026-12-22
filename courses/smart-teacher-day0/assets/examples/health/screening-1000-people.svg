@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="'Noto Sans Thai','Leelawadee UI','Sarabun',Tahoma,sans-serif">
+  <title>ผู้ป่วย 1,000 คน · ความชุก 20% · Sensitivity 90% · Specificity 85% (ตัวเลขจำลอง, Prompt HC4)</title>
+  <rect width="1000" height="520" rx="24" fill="#F4FAFB"/>
+  <text x="40" y="54" font-size="24" font-weight="700" fill="#06131A">ถ้าคัดกรองผู้ป่วยเบาหวาน 1,000 คน ด้วย AI ตัวนี้</text>
+  <text x="40" y="84" font-size="15" fill="#3B5960">สมมติความชุก 20% · Sensitivity 90% · Specificity 85% (ตัวเลขจำลอง) · 1 ช่อง = 10 คน</text>
+  <text x="40" y="128" font-size="17" font-weight="700" fill="#06131A">มีภาวะจริง 200 คน</text>
+  <g>
+    <rect x="40" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="64" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="88" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="112" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="136" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="160" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="184" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="208" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="232" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="256" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="280" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="304" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="328" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="352" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="376" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="400" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="424" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="448" y="142" width="20" height="20" rx="4" fill="#1C7479"/>
+    <rect x="472" y="142" width="20" height="20" rx="4" fill="#fff" stroke="#C0392B" stroke-width="2.5"/>
+    <rect x="496" y="142" width="20" height="20" rx="4" fill="#fff" stroke="#C0392B" stroke-width="2.5"/>
+  </g>
+  <text x="40" y="214" font-size="17" font-weight="700" fill="#06131A">ไม่มีภาวะ 800 คน</text>
+  <g>
+    <rect x="40" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="64" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="88" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="112" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="136" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="160" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="184" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="208" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="232" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="256" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="280" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="304" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="328" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="352" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="376" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="400" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="424" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="448" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="472" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="496" y="228" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="40" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="64" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="88" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="112" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="136" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="160" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="184" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="208" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="232" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="256" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="280" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="304" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="328" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="352" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="376" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="400" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="424" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="448" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="472" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="496" y="252" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="40" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="64" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="88" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="112" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="136" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="160" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="184" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="208" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="232" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="256" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="280" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="304" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="328" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="352" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="376" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="400" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="424" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="448" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="472" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="496" y="276" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="40" y="300" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="64" y="300" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="88" y="300" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="112" y="300" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="136" y="300" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="160" y="300" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="184" y="300" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="208" y="300" width="20" height="20" rx="4" fill="#CFE3E6"/>
+    <rect x="232" y="300" width="20" height="20" rx="4" fill="#F5B041"/>
+    <rect x="256" y="300" width="20" height="20" rx="4" fill="#F5B041"/>
+    <rect x="280" y="300" width="20" height="20" rx="4" fill="#F5B041"/>
+    <rect x="304" y="300" width="20" height="20" rx="4" fill="#F5B041"/>
+    <rect x="328" y="300" width="20" height="20" rx="4" fill="#F5B041"/>
+    <rect x="352" y="300" width="20" height="20" rx="4" fill="#F5B041"/>
+    <rect x="376" y="300" width="20" height="20" rx="4" fill="#F5B041"/>
+    <rect x="400" y="300" width="20" height="20" rx="4" fill="#F5B041"/>
+    <rect x="424" y="300" width="20" height="20" rx="4" fill="#F5B041"/>
+    <rect x="448" y="300" width="20" height="20" rx="4" fill="#F5B041"/>
+    <rect x="472" y="300" width="20" height="20" rx="4" fill="#F5B041"/>
+    <rect x="496" y="300" width="20" height="20" rx="4" fill="#F5B041"/>
+  </g>
+  <g font-size="15">
+    <rect x="560" y="128" width="16" height="16" rx="3" fill="#1C7479"/><text x="584" y="142" fill="#06131A"><tspan font-weight="700">180 คน</tspan> AI แจ้งเตือนถูก → ส่งพบจักษุแพทย์</text>
+    <rect x="560" y="160" width="16" height="16" rx="3" fill="#fff" stroke="#C0392B" stroke-width="2.5"/><text x="584" y="174" fill="#C0392B"><tspan font-weight="700">20 คน</tspan> AI พลาด (ผลลบลวง)</text>
+    <rect x="560" y="214" width="16" height="16" rx="3" fill="#CFE3E6"/><text x="584" y="228" fill="#06131A"><tspan font-weight="700">680 คน</tspan> AI บอกปกติ ถูกต้อง</text>
+    <rect x="560" y="246" width="16" height="16" rx="3" fill="#F5B041"/><text x="584" y="260" fill="#9A5B00"><tspan font-weight="700">120 คน</tspan> AI แจ้งเตือนเกิน (ผลบวกลวง)</text>
+  </g>
+  <rect x="40" y="356" width="920" height="128" rx="16" fill="#06131A"/>
+  <text font-size="16" fill="#fff">
+    <tspan x="66" y="392">AI แจ้งเตือนทั้งหมด 180 + 120 = <tspan fill="#B8F2F5" font-weight="700">300 คน</tspan> · มีภาวะจริงเพียง 180 คน = <tspan fill="#B8F2F5" font-weight="700">60%</tspan> ของผู้ที่ถูกแจ้งเตือน</tspan>
+    <tspan x="66" y="424">ผู้ที่มีภาวะแต่ AI พลาด <tspan fill="#F5B7B1" font-weight="700">20 คน</tspan> — มีขั้นตอนอะไรช่วยจับกลุ่มนี้?</tspan>
+    <tspan x="66" y="456">จักษุแพทย์มาเดือนละครั้ง — รับคิว 300 คนต่อปีไหวไหม?</tspan>
+  </text>
+</svg>

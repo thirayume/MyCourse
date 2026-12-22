@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="'Noto Sans Thai','Leelawadee UI','Sarabun',Tahoma,sans-serif">
+  <title>พลเมืองดิจิทัลยุค AI</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06131A"/><stop offset="1" stop-color="#13344A"/></linearGradient>
+    <radialGradient id="glow" cx=".78" cy=".2" r=".7"><stop offset="0" stop-color="#B8F2F5" stop-opacity=".35"/><stop offset="1" stop-color="#B8F2F5" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+  <g fill="none" stroke="#85CED1" stroke-opacity=".18" stroke-width="2">
+    <path d="M0 610 C 260 560, 420 680, 700 620 S 1120 560, 1280 610"/>
+    <path d="M0 655 C 300 610, 460 720, 760 660 S 1140 610, 1280 655"/>
+  </g>
+  <g transform="translate(840,150)">
+    <path d="M150 0 L300 55 V190 C300 300 220 370 150 400 C80 370 0 300 0 190 V55 Z" fill="#0E3440" stroke="#85CED1" stroke-width="4"/>
+    <rect x="95" y="95" width="110" height="200" rx="18" fill="#123C48" stroke="#B8F2F5" stroke-width="3"/>
+    <rect x="110" y="120" width="80" height="130" rx="6" fill="#B8F2F5" opacity=".9"/>
+    <path d="M150 140 L180 195 H120 Z" fill="#F5B041" stroke="#06131A" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="147" y="158" width="6" height="20" rx="3" fill="#06131A"/><circle cx="150" cy="186" r="3.5" fill="#06131A"/>
+    <rect x="118" y="212" width="64" height="8" rx="4" fill="#1C7479"/><rect x="118" y="228" width="44" height="8" rx="4" fill="#1C7479"/>
+    <circle cx="150" cy="272" r="9" fill="none" stroke="#B8F2F5" stroke-width="3"/>
+    <g transform="translate(250,280)"><circle r="56" fill="none" stroke="#F2FBFC" stroke-width="10"/><line x1="40" y1="40" x2="88" y2="88" stroke="#F2FBFC" stroke-width="14" stroke-linecap="round"/></g>
+  </g>
+  <text x="88" y="150" font-size="30" letter-spacing="6" fill="#85CED1" font-weight="700">AI FOR DIGITAL CITIZEN</text>
+  <text x="88" y="238" font-size="68" font-weight="700" fill="#F2FBFC">พลเมืองดิจิทัลยุค AI</text>
+  <text x="88" y="300" font-size="32" fill="#B8F2F5">ข่าวปลอม · Deepfake · มิจฉาชีพ</text>
+  <text x="88" y="560" font-size="24" fill="#85CED1" opacity=".8">THIRAYUME · My Courses</text>
+</svg>

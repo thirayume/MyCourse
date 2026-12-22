@@ -301,7 +301,6 @@
   R.track = function (el, k) {
     var tr = trackOf(k); if (tIndex(k) < 0) { el.innerHTML = '<p class="site-empty">' + t("l.notfound") + "</p>"; return; }
     var list = CAT.courses.filter(function (c) { return c.track === k; }).sort(byOrder);
-    document.title = tr.name + " — " + document.title;
     el.innerHTML = crumbs([[t("l.all"), U.catalog()], [tr.name]]) +
       '<section class="lms-trhero aq-glass tile--' + k + '">' + svg(tr.icon, "tile-ic") + '<div><div class="aq-eyebrow">' + esc(tr.name) + " · " + t("l.courses", list.length) + "</div>" +
         "<h1>" + esc(trName(tr)) + '</h1><p class="aq-lead">' + esc(en() ? tr.d_en : tr.d_th) + "</p></div></section>" +

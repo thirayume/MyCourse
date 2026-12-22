@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="'Noto Sans Thai','Leelawadee UI','Sarabun',Tahoma,sans-serif">
+  <title>AI สำหรับธุรกิจ MSME</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06131A"/><stop offset="1" stop-color="#0F3A45"/></linearGradient>
+    <radialGradient id="glow" cx=".78" cy=".2" r=".7"><stop offset="0" stop-color="#B8F2F5" stop-opacity=".35"/><stop offset="1" stop-color="#B8F2F5" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+  <g fill="none" stroke="#85CED1" stroke-opacity=".18" stroke-width="2">
+    <path d="M0 610 C 260 560, 420 680, 700 620 S 1120 560, 1280 610"/>
+    <path d="M0 655 C 300 610, 460 720, 760 660 S 1140 610, 1280 655"/>
+  </g>
+  <g transform="translate(820,250)">
+    <rect x="0" y="60" width="300" height="230" rx="18" fill="#0E3440" stroke="#85CED1" stroke-width="3"/>
+    <path d="M-20 70 L20 0 H280 L320 70 Z" fill="#85CED1"/>
+    <path d="M20 70 v14 a26 26 0 0 0 52 0 v-14 M72 70 v14 a26 26 0 0 0 52 0 v-14 M124 70 v14 a26 26 0 0 0 52 0 v-14 M176 70 v14 a26 26 0 0 0 52 0 v-14 M228 70 v14 a26 26 0 0 0 52 0 v-14" fill="#B8F2F5" stroke="#06131A" stroke-width="2"/>
+    <rect x="30" y="140" width="110" height="150" rx="8" fill="#123C48" stroke="#85CED1" stroke-width="2"/>
+    <rect x="165" y="140" width="105" height="80" rx="8" fill="#B8F2F5" opacity=".85"/>
+    <polyline points="175,205 200,185 222,195 258,158" fill="none" stroke="#06131A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(190,-70)"><rect width="170" height="70" rx="20" fill="#F2FBFC"/><path d="M40 70 l-10 22 l30 -22" fill="#F2FBFC"/><circle cx="55" cy="35" r="7" fill="#1C7479"/><circle cx="85" cy="35" r="7" fill="#1C7479"/><circle cx="115" cy="35" r="7" fill="#1C7479"/></g>
+  </g>
+  <text x="88" y="150" font-size="30" letter-spacing="6" fill="#85CED1" font-weight="700">AI FOR MSME</text>
+  <text x="88" y="238" font-size="68" font-weight="700" fill="#F2FBFC">AI สำหรับธุรกิจ MSME</text>
+  <text x="88" y="300" font-size="32" fill="#B8F2F5">ขาย · ตอบลูกค้า · งานหลังบ้าน</text>
+  <text x="88" y="560" font-size="24" fill="#85CED1" opacity=".8">THIRAYUME · My Courses</text>
+</svg>
