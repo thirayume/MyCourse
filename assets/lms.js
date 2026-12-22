@@ -106,8 +106,48 @@
     all: function () { try { return JSON.parse(localStorage.getItem(PKEY) || "{}"); } catch (e) { return {}; } },
     save: function (a) { try { localStorage.setItem(PKEY, JSON.stringify(a)); } catch (e) {} },
     get: function (slug) { return P.all()[slug] || { done: {}, last: "", ts: 0 }; },
-    set: function (slug, fn) { var a = P.all(); a[slug] = a[slug] || { done: {}, last: "", ts: 0 }; fn(a[slug]); a[slug].ts = Date.now(); P.save(a); }
+    set: function (slug, fn) {
+      var a = P.all(); a[slug] = a[slug] || { done: {}, last: "", ts: 0 };
+      var before = Object.assign({}, a[slug].done);
+      fn(a[slug]); a[slug].ts = Date.now(); P.save(a); Sync.diff(slug, before, a[slug].done);
+    }
   };
+
+  /* ---------- progress sync (Neon lms_progress; RLS = own rows only) ----------
+     localStorage stays the source the UI reads. When signed in: pull + merge once, push what the
+     server lacks, then mirror every tick/untick. Signed out or Neon off = local only, as before. */
+  var Sync = {
+    on: false, redraw: null,
+    db: function () { return Sync.on && window.ThyNeon && ThyNeon.db; },
+    diff: function (slug, before, after) {
+      var db = Sync.db(); if (!db) return;
+      var add = Object.keys(after).filter(function (k) { return !before[k]; }).map(function (k) { return { course_slug: slug, lesson_key: k, done_at: new Date(after[k]).toISOString() }; });
+      var del = Object.keys(before).filter(function (k) { return !after[k]; });
+      if (add.length) db.from("lms_progress").upsert(add, { onConflict: "user_id,course_slug,lesson_key", ignoreDuplicates: true }).then(Sync.warn);
+      if (del.length) db.from("lms_progress").delete().eq("course_slug", slug).in("lesson_key", del).then(Sync.warn);
+    },
+    clear: function () { var db = Sync.db(); if (db) db.from("lms_progress").delete().neq("course_slug", "").then(Sync.warn); },
+    warn: function (r) { if (r && r.error) console.warn("[lms] progress sync:", r.error.message); },
+    merge: function () {
+      var db = Sync.db(); if (!db) return;
+      db.from("lms_progress").select("course_slug,lesson_key,done_at").then(function (r) {
+        if (r.error) return Sync.warn(r);
+        var a = P.all(), have = {}, changed = false;
+        (r.data || []).forEach(function (row) {
+          have[row.course_slug + "\u0000" + row.lesson_key] = 1;
+          var c = a[row.course_slug] = a[row.course_slug] || { done: {}, last: "", ts: 0 };
+          if (!c.done[row.lesson_key]) { var t = Date.parse(row.done_at) || Date.now(); c.done[row.lesson_key] = t; c.ts = Math.max(c.ts || 0, t); changed = true; }
+        });
+        var up = [];
+        Object.keys(a).forEach(function (slug) { Object.keys(a[slug].done || {}).forEach(function (k) {
+          if (!have[slug + "\u0000" + k]) up.push({ course_slug: slug, lesson_key: k, done_at: new Date(a[slug].done[k]).toISOString() });
+        }); });
+        if (up.length) db.from("lms_progress").upsert(up, { onConflict: "user_id,course_slug,lesson_key", ignoreDuplicates: true }).then(Sync.warn);
+        if (changed) { P.save(a); if (Sync.redraw) Sync.redraw(); }
+      });
+    }
+  };
+  document.addEventListener("thy-neon:change", function (e) { Sync.on = !!(e.detail && e.detail.user); if (Sync.on) Sync.merge(); });
 
   /* ---------- markdown → lessons ---------- */
   var deEmoji = function (s) { return String(s).replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu, "").replace(/\s+/g, " ").trim(); };
@@ -368,7 +408,7 @@
         var s = el.querySelector('[data-slug-n="' + c.slug + '"]'); if (s) s.textContent = t("l.progress").replace("{d}", Math.min(d, n)).replace("{n}", n);
       });
     });
-    var r = $("#lreset", el); if (r) r.onclick = function () { if (confirm(t("l.reset") + "?")) { P.save({}); R.my(el); } };
+    var r = $("#lreset", el); if (r) r.onclick = function () { if (confirm(t("l.reset") + "?")) { P.save({}); Sync.clear(); R.my(el); } };
   };
 
   /* ---------- player ---------- */
@@ -485,6 +525,7 @@
       var el = document.getElementById("app");
       SITE.catalog().then(function (cat) {
         CAT = cat; R[kind](el, arg);
+        if (kind !== "learn") Sync.redraw = function () { R[kind](el, arg); };
         window.addEventListener("site:lang", function () { if (kind === "learn") location.reload(); else R[kind](el, arg); });
       }).catch(function (e) { console.error(e); el.innerHTML = '<p class="site-empty">' + t("l.err") + "</p>"; });
     },
