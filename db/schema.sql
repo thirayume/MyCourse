@@ -163,3 +163,32 @@ as $$
 $$;
 revoke all on function public.admin_learners() from public;
 grant execute on function public.admin_learners() to authenticated;
+
+-- ---------------------------------------------------------------- festive days on the portfolio (admin hub → เทศกาล)
+-- Public read: visitors' browsers use Neon Auth's anonymous token (role anonymous). Never put private text in override.
+create table if not exists public.site_festive_control (
+  id            text primary key check (id ~ '^[a-z0-9_-]{2,40}$'),   -- event id in assets/festive/calendar.js, or _all
+  status        text not null default 'auto' check (status in ('auto','suspended')),
+  approved_year int,                                                   -- royal and estimated days show only for this year
+  override      jsonb not null default '{}'::jsonb check (jsonb_typeof(override) = 'object'),
+  updated_at    timestamptz not null default now()
+);
+create table if not exists public.site_festive_review (
+  id text primary key, note text not null, updated_at timestamptz not null default now()
+);
+alter table public.site_festive_control enable row level security;
+alter table public.site_festive_review  enable row level security;
+revoke all on public.site_festive_control, public.site_festive_review from public, anonymous;
+grant usage on schema public to anonymous;
+grant select on public.site_festive_control to anonymous;
+grant select, insert, update, delete on public.site_festive_control, public.site_festive_review to authenticated;
+drop policy if exists read_all on public.site_festive_control;
+create policy read_all on public.site_festive_control for select to anonymous, authenticated using (true);
+drop policy if exists admin_insert on public.site_festive_control;
+create policy admin_insert on public.site_festive_control for insert to authenticated with check (public.is_admin());
+drop policy if exists admin_update on public.site_festive_control;
+create policy admin_update on public.site_festive_control for update to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists admin_delete on public.site_festive_control;
+create policy admin_delete on public.site_festive_control for delete to authenticated using (public.is_admin());
+drop policy if exists admin_all on public.site_festive_review;
+create policy admin_all on public.site_festive_review for all to authenticated using (public.is_admin()) with check (public.is_admin());
