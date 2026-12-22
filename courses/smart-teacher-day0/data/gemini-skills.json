@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "title": "Gemini Skills",
+  "description": "รวม Gemini Skills สำหรับ Workshop และงานสร้างสรรค์ แยกตามกลุ่มคอร์ส คลิกเพื่อเปิดใน Gemini (แท็บใหม่)",
+  "updated": "2026-12-22",
+  "items": [
+    {
+      "id": "storyboard-health",
+      "title": "Storyboard สุขภาพ",
+      "description": "Skill สำหรับช่วยวางแนวทางและ Storyboard คอนเทนต์/วิดีโอด้านสุขภาพ",
+      "category": "Storyboard",
+      "icon": "fa-heart-pulse",
+      "url": "https://gemini.google.com/gem/1WkYeQX7HvB_LtVpbRbjxFIMCsXbp_2Q0?usp=sharing",
+      "order": 10,
+      "enabled": true,
+      "tracks": [
+        "health"
+      ]
+    },
+    {
+      "id": "storyboard-cooking-video",
+      "title": "Storyboard วิดีโอทำอาหาร",
+      "description": "Skill สำหรับออกแบบ Storyboard และลำดับฉากสำหรับวิดีโอทำอาหาร",
+      "category": "Storyboard",
+      "icon": "fa-utensils",
+      "url": "https://gemini.google.com/gem/1pieOp950AdKEQyI3ih8UIII3e0y_ETIR?usp=sharing",
+      "order": 20,
+      "enabled": true,
+      "tracks": [
+        "msme"
+      ]
+    },
+    {
+      "id": "suno-music",
+      "title": "Suno Music",
+      "description": "Skill สำหรับสร้างเพลงด้วย AI",
+      "category": "Music",
+      "icon": "fa-music",
+      "url": "https://gemini.google.com/gem/1pieOp950AdKEQyI3ih8UIII3e0y_ETIR?usp=sharing",
+      "order": 30,
+      "enabled": false,
+      "tracks": [
+        "msme"
+      ],
+      "note": "ปิดไว้ก่อน: URL ซ้ำกับ storyboard-cooking-video — ใส่ลิงก์ Suno Music Skill ที่ถูกต้องแล้วเปลี่ยน enabled เป็น true"
+    }
+  ]
+}

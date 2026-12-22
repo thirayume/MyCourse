@@ -133,3 +133,12 @@ html:not([data-theme="light"]) .markdown-body table tr:nth-child(2n) { backgroun
 @media (max-width: 560px) { .aq-brand .sub { display: none; } }
 @media (max-width: 560px) { #site-top .aq-switcher { display: none; } }
 @media (max-width: 430px) { #site-top .aq-back span:not([aria-hidden]) { display: none; } #site-top .aq-back { padding-right: 10px; } }
+
+/* course mode (?course=<slug>): banner above the sub-course's document list */
+.course-banner { display: grid; gap: 6px; margin: 0 0 14px; padding: 14px; border-radius: 14px;
+  background: linear-gradient(140deg, rgba(133,206,209,.16), rgba(237,175,173,.10)); border: 1px solid var(--line, #e2ebf5); }
+.course-banner-track { font-size: .66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent, #1E6B70); }
+.course-banner strong { font-size: 1rem; line-height: 1.35; color: var(--ink, #173a5d); }
+.course-banner small { color: var(--mut, #71859b); }
+.course-banner-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.course-banner-links .chip-filter { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }

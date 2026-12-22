@@ -10,7 +10,10 @@
       "Overview"
     ],
     "order": 0,
-    "group": "DAY 0 — WORKSHOP MAP"
+    "group": "DAY 0 — WORKSHOP MAP",
+    "tracks": [
+      "edu"
+    ]
   },
   {
     "title": "M1 — AI Safety & Fact Check",
@@ -26,7 +29,11 @@
     "group": "MISSIONS 1–6",
     "mission": 1,
     "time": "00:00–00:20",
-    "library": true
+    "library": true,
+    "tracks": [
+      "citizen",
+      "edu"
+    ]
   },
   {
     "title": "M2 — Prompt Power",
@@ -42,7 +49,10 @@
     "group": "MISSIONS 1–6",
     "mission": 2,
     "time": "00:20–01:00",
-    "library": true
+    "library": true,
+    "tracks": [
+      "edu"
+    ]
   },
   {
     "title": "M3 — Visual Story",
@@ -58,7 +68,11 @@
     "group": "MISSIONS 1–6",
     "mission": 3,
     "time": "01:00–01:40",
-    "library": true
+    "library": true,
+    "tracks": [
+      "edu",
+      "health"
+    ]
   },
   {
     "title": "M4 — Web Game",
@@ -74,7 +88,10 @@
     "group": "MISSIONS 1–6",
     "mission": 4,
     "time": "01:50–02:35",
-    "library": true
+    "library": true,
+    "tracks": [
+      "edu"
+    ]
   },
   {
     "title": "M5 — AR Challenge",
@@ -90,7 +107,10 @@
     "group": "MISSIONS 1–6",
     "mission": 5,
     "time": "02:35–03:25",
-    "library": true
+    "library": true,
+    "tracks": [
+      "edu"
+    ]
   },
   {
     "title": "M6 — Test & Teach Back",
@@ -106,7 +126,10 @@
     "group": "MISSIONS 1–6",
     "mission": 6,
     "time": "03:25–04:00",
-    "library": true
+    "library": true,
+    "tracks": [
+      "edu"
+    ]
   },
   {
     "title": "Facilitator Guide — DAY 0",
@@ -118,7 +141,10 @@
       "Workshop"
     ],
     "order": 70,
-    "group": "TRAINER & REFERENCE"
+    "group": "TRAINER & REFERENCE",
+    "tracks": [
+      "edu"
+    ]
   },
   {
     "title": "Checklist — AI Safety / Ethics / PDPA",
@@ -132,10 +158,69 @@
       "Privacy"
     ],
     "order": 80,
-    "group": "TRAINER & REFERENCE"
+    "group": "TRAINER & REFERENCE",
+    "tracks": [
+      "citizen",
+      "health",
+      "gov",
+      "edu"
+    ],
+    "library": false
   },
   {
-    "title": "Extension — Marketing & Brand Strategy",
+    "title": "AI สำหรับครูผู้สอน — Active Teaching",
+    "file": "content/edu-teaching.md",
+    "icon": "fa-person-chalkboard",
+    "category": "AI for Edu",
+    "tags": [
+      "Lesson Plan",
+      "Worksheet",
+      "Exam",
+      "Parent Report"
+    ],
+    "order": 100,
+    "group": "AI FOR EDU",
+    "library": true,
+    "tracks": [
+      "edu"
+    ]
+  },
+  {
+    "title": "งานบริหารและสนับสนุนสถานศึกษา",
+    "file": "content/edu-school-admin.md",
+    "icon": "fa-school",
+    "category": "AI for Edu",
+    "tags": [
+      "Memo",
+      "Project",
+      "Meeting"
+    ],
+    "order": 110,
+    "group": "AI FOR EDU",
+    "library": true,
+    "tracks": [
+      "edu",
+      "gov"
+    ]
+  },
+  {
+    "title": "งานวิชาการและวัดผล",
+    "file": "content/edu-assessment.md",
+    "icon": "fa-chart-column",
+    "category": "AI for Edu",
+    "tags": [
+      "Assessment",
+      "Critical Thinking"
+    ],
+    "order": 120,
+    "group": "AI FOR EDU",
+    "library": true,
+    "tracks": [
+      "edu"
+    ]
+  },
+  {
+    "title": "Marketing & Brand Strategy",
     "file": "content/prompt-marketing-brand-pack.md",
     "icon": "fa-chart-line",
     "category": "Business",
@@ -146,12 +231,15 @@
       "Persona",
       "USP"
     ],
-    "order": 90,
-    "group": "EXTENSION / BUSINESS",
-    "library": true
+    "order": 200,
+    "group": "AI FOR MSME",
+    "library": true,
+    "tracks": [
+      "msme"
+    ]
   },
   {
-    "title": "Extension — Web & Landing Page / Claude Artifacts",
+    "title": "Web & Landing Page / Claude Artifacts",
     "file": "content/prompt-web-landing-pack.md",
     "icon": "fa-window-maximize",
     "category": "Creative",
@@ -163,12 +251,15 @@
       "Tailwind",
       "GitHub Pages"
     ],
-    "order": 92,
-    "group": "CREATIVE PRODUCTION",
-    "library": true
+    "order": 210,
+    "group": "AI FOR MSME",
+    "library": true,
+    "tracks": [
+      "msme"
+    ]
   },
   {
-    "title": "Extension — Music & MV Production",
+    "title": "Music & MV Production",
     "file": "content/prompt-music-mv-pack.md",
     "icon": "fa-music",
     "category": "Creative",
@@ -180,12 +271,15 @@
       "Video",
       "Creative"
     ],
-    "order": 95,
-    "group": "CREATIVE PRODUCTION",
-    "library": true
+    "order": 220,
+    "group": "AI FOR MSME",
+    "library": true,
+    "tracks": [
+      "msme"
+    ]
   },
   {
-    "title": "BONUS — Google Flow: Thai Infinite Challenge",
+    "title": "Bonus — Google Flow: Thai Infinite Challenge",
     "file": "content/prompt-google-flow-bonus.md",
     "icon": "fa-wand-magic-sparkles",
     "category": "Creative",
@@ -196,30 +290,63 @@
       "Challenge",
       "Bonus"
     ],
-    "order": 98,
-    "group": "CREATIVE PRODUCTION",
-    "library": true
+    "order": 230,
+    "group": "AI FOR MSME",
+    "library": true,
+    "tracks": [
+      "msme",
+      "health"
+    ]
   },
   {
-    "title": "DAY 1 — AI เพื่อการศึกษา",
-    "file": "content/day1-education.md",
-    "icon": "fa-graduation-cap",
-    "category": "Day 1",
+    "title": "AI ผู้ช่วยงานประจำ — เสียง ภาพ รายงานเหตุ",
+    "file": "content/gov-everyday-work.md",
+    "icon": "fa-microphone-lines",
+    "category": "AI for Government",
     "tags": [
-      "Education"
+      "Voice",
+      "Photo",
+      "Incident Report"
     ],
-    "order": 100,
-    "group": "NEXT DAYS"
+    "order": 300,
+    "group": "AI FOR GOVERNMENT",
+    "library": true,
+    "tracks": [
+      "gov"
+    ]
   },
   {
-    "title": "DAY 2 — AI เพื่อการทำงานประจำ",
-    "file": "content/day2-workplace.md",
-    "icon": "fa-briefcase",
-    "category": "Day 2",
+    "title": "หนังสือราชการและรายงานการประชุม",
+    "file": "content/gov-official-docs.md",
+    "icon": "fa-landmark",
+    "category": "AI for Government",
     "tags": [
-      "Workplace"
+      "Official Letter",
+      "Meeting",
+      "Executive Summary"
     ],
-    "order": 110,
-    "group": "NEXT DAYS"
+    "order": 310,
+    "group": "AI FOR GOVERNMENT",
+    "library": true,
+    "tracks": [
+      "gov"
+    ]
+  },
+  {
+    "title": "AI เพื่อการตัดสินใจและกำกับงาน",
+    "file": "content/gov-executive-review.md",
+    "icon": "fa-scale-balanced",
+    "category": "AI for Government",
+    "tags": [
+      "Decision Brief",
+      "Pre-sign Check",
+      "Critical Questions"
+    ],
+    "order": 320,
+    "group": "AI FOR GOVERNMENT",
+    "library": true,
+    "tracks": [
+      "gov"
+    ]
   }
 ]

@@ -61,3 +61,27 @@ html[data-theme="light"] .course .cover span{color:#1C7479}
   .site-hero .ctas,.site-chips{justify-content:flex-start}.site-count{text-align:left}.gcard{padding:20px 18px 18px}
   .site-chips{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(-1 * clamp(18px,3vw,32px));margin-right:calc(-1 * clamp(18px,3vw,32px));padding:2px clamp(18px,3vw,32px) 6px;scrollbar-width:none}
   .site-chips::-webkit-scrollbar{display:none}.site-chips .aq-chip{flex:0 0 auto}}
+
+/* course groups (tracks) on the course list */
+.site-chips--sub{margin-top:10px}
+.site-chips--sub .aq-chip{font-size:13px;padding-top:6px;padding-bottom:6px;opacity:.9}
+.aq-chip .n{display:inline-block;min-width:1.6em;margin-left:4px;padding:0 6px;border-radius:99px;font-size:.78em;background:rgba(133,206,209,.18);text-align:center}
+.track-sec{padding-top:34px;scroll-margin-top:80px}
+.track-head{max-width:760px}
+.track-head .aq-h2{margin:6px 0 6px}
+.track-head .aq-lead{margin:0;text-align:left}
+.track-sec .site-grid{padding:18px 0 28px}
+#grid > .track-sec:last-child .site-grid{padding-bottom:90px}
+.course .cover span small{display:block;margin-bottom:8px;font-size:11px;letter-spacing:.16em;opacity:.75}
+.course .cover--msme{background:linear-gradient(140deg,#0E3B44,#1E6B70 55%,#3E8E92)}
+.course .cover--health{background:linear-gradient(140deg,#3A1F2B,#8A4B57 55%,#EDAFAD)}
+.course .cover--edu{background:linear-gradient(140deg,#0B2A44,#24527A 55%,#85CED1)}
+.course .cover--citizen{background:linear-gradient(140deg,#1C2340,#46508A 55%,#9AA8D8)}
+.course .cover--gov{background:linear-gradient(140deg,#102A3A,#2F5161 55%,#B7C9C4)}
+.course .cover[class*="cover--"] span{color:#F2FBFB}
+html[data-theme="light"] .course .cover--msme{background:linear-gradient(140deg,#BFE7EA,#DDF2F1 60%,#F4FBFA)}
+html[data-theme="light"] .course .cover--health{background:linear-gradient(140deg,#F6D3D1,#FBE6E3 60%,#FFF6F3)}
+html[data-theme="light"] .course .cover--edu{background:linear-gradient(140deg,#C9E2F2,#E1EFF8 60%,#F5FAFD)}
+html[data-theme="light"] .course .cover--citizen{background:linear-gradient(140deg,#D6DCF2,#E8ECF8 60%,#F7F8FD)}
+html[data-theme="light"] .course .cover--gov{background:linear-gradient(140deg,#D5E3DF,#E8F0EC 60%,#F7FAF8)}
+html[data-theme="light"] .course .cover[class*="cover--"] span{color:#102A3A}

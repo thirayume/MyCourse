@@ -5,22 +5,40 @@
 ## โครงสร้าง (ธ.ค. 2026)
 
 ```text
-index.html                      หน้ารายการคอร์ส (อ่าน courses/index.json + course.md ของแต่ละคอร์ส)
-prompts.html                    Prompt Library — แยกการ์ดจาก prompt-*.md ที่ manifest ตั้ง library: true (Template | ตัวอย่าง + Copy)
-tools.html                      Gemini Gems (data/special-gemini-gems.json) + ตัวอย่างแอป 3 ตัว
+index.html                      หน้ารายการคอร์ส จัดเป็น 5 กลุ่ม (track) — อ่าน courses/index.json + course.md ของแต่ละคอร์ส (?track=gov ฯลฯ)
+prompts.html                    Prompt Library — แยกการ์ดจากไฟล์ที่ manifest ตั้ง library: true กรองตามกลุ่ม (tracks) และชุด (?track= & ?pack=)
+tools.html                      Gemini Skills (courses/smart-teacher-day0/data/gemini-skills.json) + ตัวอย่างแอป 3 ตัว
 assets/site.js, site.css        แถบบนร่วม (← Portfolio · คอร์ส · Prompt Library · เครื่องมือ · สลับเว็บไซต์ · ธีม · TH/EN) + footer
 assets/aqua/                    ธีม Aqua Splash — คัดลอกจาก repo portfolio ด้วย cv_build/sync_aqua_theme.py ห้ามแก้ที่นี่
 courses/index.json              ลำดับ slug ของคอร์สที่แสดง
-courses/<slug>/course.md        ข้อมูลคอร์ส (front-matter: title, title_en, summary, level, audience,
-                                duration, access = free|paid, status = open|soon, cover, url, order)
-courses/smart-teacher-day0/     คอร์สแรก = แอป AI Workshop Hub เดิมทั้งชุด (Day 0, Bug Spotter, AR Lab)
+courses/<slug>/course.md        ข้อมูลคอร์ส (front-matter: title, title_en, track, summary, level, audience,
+                                duration, access = free|paid, status = open|soon, cover, url, order,
+                                docs = รายการไฟล์ content/*.md คั่นด้วย comma, skills = id ของ Gemini Skill, view = game)
+courses/<slug>/index.html       หน้า redirect สั้น ๆ ไป ../smart-teacher-day0/?course=<slug> (ลิงก์สวยสำหรับแชร์)
+courses/smart-teacher-day0/     แอป AI Workshop Hub = ตัวอ่านเนื้อหากลางของทุกคอร์ส (Day 0, Bug Spotter, AR Lab, Gemini Skills)
+                                ?course=<slug> แสดงเฉพาะเอกสารของคอร์สนั้น; ไม่มีพารามิเตอร์ = คลังเนื้อหาทั้งหมด
 examples/*.html                 หน้า redirect ไปตำแหน่งใหม่ (กันลิงก์/QR เดิมเสีย)
 service-worker.js               ล้าง service worker เดิมของ root แล้วถอนตัวเอง
 ```
 
 - ลิงก์เดิม `/ai2026/#game`, `?room=PIN-xxxx`, `?doc=...` จะถูกส่งต่อไป `courses/smart-teacher-day0/` อัตโนมัติ
 - **ห้ามใส่เนื้อหาคอร์สเสียเงินใน repo นี้** (GitHub Pages เป็นสาธารณะ) — คอร์ส `access: paid` มีแค่การ์ดและปุ่มสมัครทาง LINE OA
-- เพิ่มคอร์สใหม่: สร้าง `courses/<slug>/course.md` แล้วเพิ่ม slug ใน `courses/index.json`
+- เพิ่มคอร์สใหม่: สร้าง `courses/<slug>/course.md` (+ `index.html` redirect) แล้วเพิ่ม slug ใน `courses/index.json`
+
+### กลุ่มคอร์ส (track)
+
+| track | ชื่อ | คอร์สย่อย |
+|---|---|---|
+| `msme` | AI for MSME | กลยุทธ์แบรนด์ · Landing Page (Claude Artifacts) · เพลงแบรนด์ + MV · AI for MSME (เร็วๆ นี้) |
+| `health` | AI for Healthcare | สื่อสุขศึกษาด้วย AI · AI ในงานสาธารณสุข (เร็วๆ นี้) |
+| `edu` | AI for Edu | Day 0 Workshop · ครูยุค AI · เกมการเรียนรู้และ AR · Visual Story · งานบริหารสถานศึกษาและวัดผล |
+| `citizen` | AI for Digital Citizen | รู้ทัน AI (Safety/Fact Check/PDPA) · เกม AI Bug Spotter · พลเมืองดิจิทัล (เร็วๆ นี้) |
+| `gov` | AI for Government | ผู้ช่วยงานประจำ · หนังสือราชการและรายงานการประชุม · การตัดสินใจและกำกับงาน |
+
+- เอกสารใน `content/manifest.json` มี `tracks: [...]` (เอกสารเดียวอยู่ได้หลายกลุ่ม) — ใช้กรองใน Prompt Library
+- Day 1 / Day 2 เดิมถูกแยกเป็น `edu-teaching.md`, `edu-school-admin.md`, `edu-assessment.md`, `gov-everyday-work.md`,
+  `gov-official-docs.md`, `gov-executive-review.md` — ลิงก์เก่า `?doc=content/day1-education.md` / `day2-workplace.md` ถูก alias ไปไฟล์ใหม่
+- Gemini Gems เปลี่ยนชื่อเป็น **Gemini Skills** (`data/gemini-skills.json`) — ลิงก์ `#gems` เดิมยังใช้ได้ และมี `#skills`
 
 ---
 
@@ -80,8 +98,8 @@ Landscape Phone : height <= 520px
 │  ├─ day0.md
 │  ├─ prompt-cards.md
 │  ├─ facilitator-guide.md
-│  ├─ day1-education.md
-│  └─ day2-workplace.md
+│  ├─ edu-teaching.md · edu-school-admin.md · edu-assessment.md   (เดิม day1-education.md)
+│  └─ gov-everyday-work.md · gov-official-docs.md · gov-executive-review.md   (เดิม day2-workplace.md)
 ├─ data/
 │  └─ spot-the-bug.json
 ├─ examples/
@@ -342,7 +360,7 @@ v4.10:
 - Bonus Prompt มี Asset ดาวน์โหลด + Prompt ฉบับเต็มในหน้าเดียว
 
 
-## v4.11 — Special Gemini Gems
+## v4.11 — Special Gemini Gems (v5: เปลี่ยนเป็น Gemini Skills — `data/gemini-skills.json`)
 
 เพิ่มเมนูหลัก **Special Gemini Gems** แบบ Data-driven
 
