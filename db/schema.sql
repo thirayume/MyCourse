@@ -19,6 +19,15 @@ create table if not exists app_private.admins (
   created_at timestamptz not null default now()
 );
 
+-- the caller's user id (JWT `sub`). The auth schema belongs to cloud_admin and cannot be granted to
+-- `authenticated`, so policies and defaults go through this definer wrapper instead of auth.user_id().
+create or replace function public.uid() returns text
+language sql stable security definer
+set search_path = pg_catalog
+as $$ select auth.user_id() $$;
+revoke all on function public.uid() from public;
+grant execute on function public.uid() to authenticated;
+
 -- true when the caller is a signed-in admin with a verified email (Google sign-in verifies it)
 create or replace function public.is_admin() returns boolean
 language sql stable security definer
@@ -60,7 +69,7 @@ create table if not exists public.site_private_documents (
 
 -- ---------------------------------------------------------------- LMS: lesson progress (one row per completed lesson)
 create table if not exists public.lms_progress (
-  user_id     text not null default auth.user_id(),
+  user_id     text not null default public.uid(),
   course_slug text not null,
   lesson_key  text not null,
   done_at     timestamptz not null default now(),
@@ -101,6 +110,7 @@ alter table public.site_private_documents enable row level security;
 alter table public.lms_progress           enable row level security;
 alter table public.lms_enrollments        enable row level security;
 alter table public.lms_lessons            enable row level security;
+alter table public.lms_progress alter column user_id set default public.uid();   -- for databases created before uid()
 
 drop policy if exists admin_all on public.site_private_projects;
 create policy admin_all on public.site_private_projects for all to authenticated
@@ -112,11 +122,11 @@ create policy admin_all on public.site_private_documents for all to authenticate
 
 drop policy if exists own_rows on public.lms_progress;
 create policy own_rows on public.lms_progress for all to authenticated
-  using (user_id = auth.user_id()) with check (user_id = auth.user_id());
+  using (user_id = public.uid()) with check (user_id = public.uid());
 
 drop policy if exists read_own on public.lms_enrollments;
 create policy read_own on public.lms_enrollments for select to authenticated
-  using (user_id = auth.user_id() or public.is_admin());
+  using (user_id = public.uid() or public.is_admin());
 drop policy if exists admin_write on public.lms_enrollments;
 create policy admin_write on public.lms_enrollments for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
@@ -127,7 +137,7 @@ create policy read_enrolled on public.lms_lessons for select to authenticated
     preview
     or public.is_admin()
     or exists (select 1 from public.lms_enrollments e
-               where e.user_id = auth.user_id() and e.course_slug = lms_lessons.course_slug and e.status = 'active')
+               where e.user_id = public.uid() and e.course_slug = lms_lessons.course_slug and e.status = 'active')
   );
 drop policy if exists admin_write on public.lms_lessons;
 create policy admin_write on public.lms_lessons for all to authenticated
