@@ -34,6 +34,7 @@ jobs:
       - name: Build pages, stats and sitemap
         env:
           PYTHONIOENCODING: utf-8
+          PYTHONDONTWRITEBYTECODE: "1"
         run: python tools/build_pages.py
 
       - name: Commit generated files
