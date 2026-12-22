@@ -20,13 +20,13 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://thirayume.github.io/ai2026/"
+SITE = "https://thirayume.github.io/MyCourse/"
 CAT = json.load(open(os.path.join(ROOT, "courses", "catalog.json"), encoding="utf-8"))
 RESERVED = {"smart-teacher-day0"}  # the Day 0 workshop app lives here; never overwrite it
 
 e = lambda s: html.escape(str(s or ""), quote=True)
 
-# Old links to the Day 0 app (/ai2026/#game, ?room=, ?doc=) and the old ?track= course list.
+# Old links to the Day 0 app (/MyCourse/#game, ?room=, ?doc=) and the old ?track= course list.
 HOME_FWD = """<script>
 (function () {
   function fwd() {

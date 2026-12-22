@@ -13,7 +13,7 @@ PORTFOLIO = "https://thirayume.github.io/#contact"
 PRIVACY_TH = f"""
 <h1>นโยบายความเป็นส่วนตัว</h1>
 <p class="lms-doc__meta">ปรับปรุงล่าสุด {UPDATED_TH}</p>
-<p>นโยบายนี้อธิบายว่าเว็บไซต์ My Courses (thirayume.github.io/ai2026) จัดการข้อมูลของคุณอย่างไร ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)
+<p>นโยบายนี้อธิบายว่าเว็บไซต์ My Courses (thirayume.github.io/MyCourse) จัดการข้อมูลของคุณอย่างไร ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)
 ผู้ควบคุมข้อมูลคือ <b>ถิรายุ มีฤกษ์สม</b> เจ้าของและผู้ดูแลเว็บไซต์</p>
 
 <h2>สรุปสั้น ๆ</h2>
@@ -64,7 +64,7 @@ PRIVACY_TH = f"""
 PRIVACY_EN = f"""
 <h1>Privacy notice</h1>
 <p class="lms-doc__meta">Last updated {UPDATED_EN}</p>
-<p>This notice explains how the My Courses website (thirayume.github.io/ai2026) handles your data under Thailand's Personal Data Protection Act B.E. 2562 (PDPA).
+<p>This notice explains how the My Courses website (thirayume.github.io/MyCourse) handles your data under Thailand's Personal Data Protection Act B.E. 2562 (PDPA).
 The data controller is <b>Thirayu Meererksom</b>, who owns and runs the site.</p>
 
 <h2>In short</h2>

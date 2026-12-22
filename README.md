@@ -1,4 +1,4 @@
-# My Courses — thirayume.github.io/ai2026
+# My Courses — thirayume.github.io/MyCourse
 
 หน้ารายการคอร์สของ Thirayu Meererksom (เดิมคือ AI Workshop Hub) — เชื่อมกับ Portfolio ที่ https://thirayume.github.io/
 
@@ -30,7 +30,7 @@ docs/LMS-PLAN.md                แผนพัฒนา LMS เต็มรู�
 
 - บทเรียน = ไฟล์ `content/*.md` ที่ถูกแบ่งตามหัวข้อการ์ด (`# M03 — …`, `## Card 01 — …`, `## A1 — …`)
   รหัสบทเรียน `<ชื่อไฟล์>.<รหัสการ์ด>` เช่น `prompt-marketing-brand-pack.M03` (ใช้เป็น key ความคืบหน้าและลิงก์จาก Prompt Library)
-- ลิงก์เดิม `/ai2026/#game`, `?room=PIN-xxxx`, `?doc=...` → `courses/smart-teacher-day0/`; `/ai2026/?track=x` → `courses/?track=x`
+- ลิงก์เดิม `/MyCourse/#game`, `?room=PIN-xxxx`, `?doc=...` → `courses/smart-teacher-day0/`; `/MyCourse/?track=x` → `courses/?track=x`
 - **ห้ามใส่เนื้อหาคอร์สเสียเงินใน repo นี้** (GitHub Pages เป็นสาธารณะ) — คอร์ส `access: paid` มีแค่หน้ารายละเอียดและปุ่มสมัครทาง LINE OA
 - เพิ่มคอร์สใหม่: เพิ่ม entry ใน `courses/catalog.json` แล้วรัน `python tools/build_pages.py`
 

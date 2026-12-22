@@ -1,7 +1,7 @@
 /* ai2026 — shared chrome: frosted top bar (← Portfolio, brand, Courses · Prompt Library · Tools,
    sub-site switcher, theme, TH/EN) + footer. Plain script, load AFTER assets/aqua/aqua-ui.js.
    Links are computed from this script's own URL, so the site works under any sub-path
-   (/ai2026/, /ai2026/courses/<slug>/, a fork, or localhost).
+   (/MyCourse/, /MyCourse/courses/<slug>/, a fork, or localhost).
    Page usage:  <header id="site-top" data-page="courses|prompts|tools|course"></header>
                 <footer id="site-foot"></footer>
    Exposes window.SITE = { base, portfolio, lang, t(key), extend(dict), apply(scope), url(path) }
@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   var me = document.currentScript;
-  var base = new URL("../", me.src).href;          // .../ai2026/
+  var base = new URL("../", me.src).href;          // .../MyCourse/
   var portfolio = new URL("../", base).href;       // .../
   var LINE = "https://lin.ee/O83WAG3";
   var root = document.documentElement;
